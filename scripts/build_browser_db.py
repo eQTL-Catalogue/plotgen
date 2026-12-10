@@ -10,7 +10,20 @@ Two steps:
   3. Put each dataset's plot file (<dataset_id>.sqlite, from the same run directory as the
      chosen QTS file) into <output-root>/<run-name>/plot_data/, hard-linked by default, so the
      build directory is everything the browser host needs. Datasets without a plot file are
-     left out of the build.
+     left out of the build, except plotless datasets (below).
+
+Plotless datasets (microarray, aptamer, single-cell; QTS*.sqlite files written by
+make_plotless_qts.py under --plotless-dirs) go into data.sqlite without a plot file. Their
+plot_variant must be NULL (the browser then shows no plot); studyLocusId uses the credible
+set's top-PIP variant instead (ties: smallest variant id).
+
+Open Targets ids (--ot-credible-sets): Open Targets 26.12 (gentropy v4) hashes its credible set id from
+the locus bounds and its own lead variant, which is not always our top-PIP variant, and it leaves out
+some credible sets (lead p >= 0.001, MHC, ...). So instead of computing the id, the build looks it up in
+Open Targets' credible_set table: a credible set matches when the Open Targets studyId has the same
+dataset (qts..._qtd..._ prefix), ends with the cleaned molecular_trait_id, and the Open Targets lead
+variant is one of the credible set's variants. Matched credible sets get Open Targets' id as
+studyLocusId and its studyId as OTAR_studyId; unmatched ones get NULL in both (no link).
 
 Columns added or replaced compared to the pipeline's credible_set_table
 (see the browser's DATA_PIPELINE.md):
@@ -98,13 +111,19 @@ OTAR_STUDY_ID_SQL = f"""
 """
 # gentropy generate_identifier(["studyId", "variantId", "finemappingMethod"]):
 # md5 of the plain concatenation, NULL -> 'None'; variantId is the lead variant without 'chr'.
-STUDY_LOCUS_ID_SQL = """
+def study_locus_id_sql(variant_column: str) -> str:
+    return f"""
     md5(
         coalesce(OTAR_studyId, 'None')
-        || coalesce(replace(plot_variant, 'chr', ''), 'None')
+        || coalesce(replace({variant_column}, 'chr', ''), 'None')
         || 'SuSie'
     )
 """
+
+
+STUDY_LOCUS_ID_SQL = study_locus_id_sql("plot_variant")
+# Plotless datasets have no plot_variant: the lead variant is the top-PIP variant of the credible set
+LEAD_VARIANT_SQL = "first_value(variant) OVER (PARTITION BY credible_set ORDER BY pip DESC, variant)"
 
 SQLITE_INDEXES = (
     "CREATE INDEX idx_molecular_trait_id ON credible_set_table(molecular_trait_id);",
@@ -141,6 +160,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--input-dirs", nargs="+", default=[],
                         help="Directories searched recursively for QTS*.sqlite files.")
+    parser.add_argument("--plotless-dirs", nargs="+", default=[],
+                        help="Directories with QTS*.sqlite files of datasets without plots (from make_plotless_qts.py). "
+                             "They are inputs too; their datasets need no plot file and must have NULL plot_variant.")
     parser.add_argument("--exclude", nargs="+", default=[], metavar="PATTERN",
                         help="Skip input sqlite files whose full path matches a shell pattern, "
                              "e.g. '*/INTERVAL*' ('*' also matches '/').")
@@ -163,11 +185,15 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--plot-files", choices=("hardlink", "symlink", "copy", "none"), default="hardlink",
                         help="How per-dataset plot sqlites are put into <run-name>/plot_data/ (default: hardlink; "
                              "uses no extra space and copies of the build directory contain real files).")
+    parser.add_argument("--ot-credible-sets",
+                        help="Open Targets credible_set parquet (file, directory or glob), e.g. "
+                             "platform/26.12/output/credible_set/ from the EBI FTP. studyLocusId/OTAR_studyId "
+                             "are then taken from it (NULL when Open Targets has no matching credible set).")
     parser.add_argument("--threads", type=int, help="DuckDB threads.")
     parser.add_argument("--memory-limit", help="DuckDB memory limit, e.g. 32GB.")
     args = parser.parse_args(argv)
-    if not args.input_dirs and not args.input_list:
-        parser.error("give --input-dirs and/or --input-list")
+    if not args.input_dirs and not args.input_list and not args.plotless_dirs:
+        parser.error("give --input-dirs, --input-list and/or --plotless-dirs")
     return args
 
 
@@ -287,6 +313,17 @@ def select_latest(entries: Sequence[dict]) -> Tuple[Dict[str, dict], Dict[str, L
     return chosen, skipped, warnings
 
 
+def plotless_dataset_ids(chosen: Dict[str, dict], entries: Sequence[dict], plotless_paths: Sequence[Path]) -> set:
+    """Datasets taken from a plotless file. A dataset found in both a plotless and a plotted file is an error."""
+    plotless_sources = {str(p) for p in plotless_paths}
+    plotless_ids = {d for d, e in chosen.items() if e["source"] in plotless_sources}
+    clashes = sorted({e["dataset_id"] for e in entries
+                      if e["dataset_id"] in plotless_ids and e["source"] not in plotless_sources})
+    if clashes:
+        raise ValidationError(f"Datasets in both plotless and plotted inputs: {clashes}")
+    return plotless_ids
+
+
 def find_plot_files(chosen: Dict[str, dict]) -> Tuple[Dict[str, Path], List[str]]:
     """Plot sqlite per dataset, taken from the run that produced the chosen QTS file.
 
@@ -393,7 +430,20 @@ def check_against_metadata(chosen: Dict[str, dict], meta: Dict[str, dict], drop_
 
 # ---------------------------------------------------------------- step 1: per-dataset parquet cache
 
-def enriched_select(source_relation: str, dataset_id: str) -> str:
+def enriched_select(source_relation: str, dataset_id: str, plotless: bool = False) -> str:
+    if plotless:
+        return f"""
+        WITH joined AS (
+            SELECT src.* EXCLUDE (study_label, dataset_label),
+                   meta.study_label, meta.dataset_label, meta.sample_group
+            FROM {source_relation} AS src JOIN meta USING (dataset_id)
+            WHERE src.dataset_id = {sql_str(dataset_id)}
+        ), with_study_id AS (
+            SELECT *, {OTAR_STUDY_ID_SQL} AS OTAR_studyId, {LEAD_VARIANT_SQL} AS lead_variant FROM joined
+        )
+        SELECT {", ".join(OUTPUT_COLUMNS[:-1])}, {study_locus_id_sql("lead_variant")} AS studyLocusId
+        FROM with_study_id
+    """
     return f"""
         WITH joined AS (
             SELECT src.* EXCLUDE (study_label, dataset_label),
@@ -408,18 +458,21 @@ def enriched_select(source_relation: str, dataset_id: str) -> str:
     """
 
 
-def cache_key(entry: dict, meta_row: dict) -> dict:
-    return {
+def cache_key(entry: dict, meta_row: dict, plotless: bool = False) -> dict:
+    key = {
         "format_version": CACHE_FORMAT_VERSION,
         "source": entry["source"],
         "source_mtime_ns": entry["mtime_ns"],
         "source_size": entry["size"],
         "metadata": meta_row,
     }
+    if plotless:  # only added for plotless datasets, so keys of plotted datasets stay as before
+        key["plotless"] = True
+    return key
 
 
 def update_cache(con: duckdb.DuckDBPyConnection, cache_dir: Path, chosen: Dict[str, dict],
-                 meta: Dict[str, dict]) -> Dict[str, dict]:
+                 meta: Dict[str, dict], plotless_ids: frozenset = frozenset()) -> Dict[str, dict]:
     """Write <cache_dir>/datasets/<dataset_id>.parquet where needed. Returns cache info per dataset."""
     datasets_dir = cache_dir / "datasets"
     datasets_dir.mkdir(parents=True, exist_ok=True)
@@ -427,7 +480,7 @@ def update_cache(con: duckdb.DuckDBPyConnection, cache_dir: Path, chosen: Dict[s
     info: Dict[str, dict] = {}
     pending: Dict[str, List[str]] = defaultdict(list)
     for dataset_id, entry in chosen.items():
-        key = cache_key(entry, meta[dataset_id])
+        key = cache_key(entry, meta[dataset_id], dataset_id in plotless_ids)
         info_path = datasets_dir / f"{dataset_id}.json"
         if info_path.is_file() and (datasets_dir / f"{dataset_id}.parquet").is_file():
             cached_info = json.loads(info_path.read_text(encoding="utf-8"))
@@ -457,12 +510,13 @@ def update_cache(con: duckdb.DuckDBPyConnection, cache_dir: Path, chosen: Dict[s
             parquet_path = datasets_dir / f"{dataset_id}.parquet"
             tmp_path = datasets_dir / f"{dataset_id}.parquet.tmp"
             con.execute(
-                f"COPY ({enriched_select('src', dataset_id)}) TO {sql_str(str(tmp_path))} "
+                f"COPY ({enriched_select('src', dataset_id, dataset_id in plotless_ids)}) TO {sql_str(str(tmp_path))} "
                 "(FORMAT parquet, COMPRESSION zstd);"
             )
             n_rows = con.execute(f"SELECT count(*) FROM read_parquet({sql_str(str(tmp_path))});").fetchone()[0]
             os.replace(tmp_path, parquet_path)
-            dataset_info = {"key": cache_key(chosen[dataset_id], meta[dataset_id]), "n_rows": n_rows}
+            dataset_info = {"key": cache_key(chosen[dataset_id], meta[dataset_id], dataset_id in plotless_ids),
+                            "n_rows": n_rows}
             (datasets_dir / f"{dataset_id}.json").write_text(json.dumps(dataset_info, indent=1), encoding="utf-8")
             info[dataset_id] = {**dataset_info, "rebuilt": True}
         con.execute("DROP TABLE src;")
@@ -471,15 +525,80 @@ def update_cache(con: duckdb.DuckDBPyConnection, cache_dir: Path, chosen: Dict[s
 
 # ---------------------------------------------------------------- step 2: assemble data.sqlite
 
-def validate_final(con: duckdb.DuckDBPyConnection) -> List[str]:
+# Open Targets cleans the trait in its studyId per character (gentropy v4 clean_strings_from_symbols)
+OT_TRAIT_SQL = "regexp_replace(lower(molecular_trait_id), '[^a-z0-9_-]', '_', 'g')"
+
+
+def ot_parquet_glob(location: str) -> str:
+    path = Path(location)
+    if path.is_dir():
+        return str(path / "*.parquet")
+    if not any(ch in location for ch in "*?[") and not path.is_file():
+        raise ValidationError(f"Open Targets credible set file does not exist: {location}")
+    return location
+
+
+def match_open_targets(con: duckdb.DuckDBPyConnection, location: str) -> None:
+    """Create table ot_match (dataset_id, credible_set, ot_id, ot_study_id): at most one Open Targets
+    credible set per credible set and vice versa. When several candidates match, the one whose Open
+    Targets lead has the highest PIP in our credible set wins (ties: smallest id)."""
+    con.execute(
+        f"""
+        CREATE OR REPLACE TABLE ot_cs AS
+        SELECT upper(regexp_extract(studyId, '^qts[0-9]+_(qtd[0-9]+)_', 1)) AS dataset_id, id, studyId, leadVariantId
+        FROM read_parquet({sql_str(ot_parquet_glob(location))})
+        WHERE regexp_matches(studyId, '^qts[0-9]+_qtd[0-9]+_');
+        """
+    )
+    con.execute(
+        f"""
+        CREATE OR REPLACE TABLE ot_candidates AS
+        WITH members AS (
+            SELECT dataset_id, credible_set, {OT_TRAIT_SQL} AS trait, replace(variant, 'chr', '') AS variant,
+                   max(pip) AS pip
+            FROM final_cached GROUP BY ALL
+        )
+        SELECT m.dataset_id, m.credible_set, o.id AS ot_id, o.studyId AS ot_study_id, m.pip
+        FROM members AS m
+        JOIN ot_cs AS o ON o.dataset_id = m.dataset_id AND o.leadVariantId = m.variant
+                        AND ends_with(o.studyId, '_' || m.trait);
+        """
+    )
+    con.execute(
+        """
+        CREATE OR REPLACE TABLE ot_match AS
+        WITH best_for_ot AS (
+            SELECT * FROM ot_candidates
+            QUALIFY row_number() OVER (PARTITION BY ot_id ORDER BY pip DESC, dataset_id, credible_set) = 1
+        )
+        SELECT dataset_id, credible_set, ot_id, ot_study_id FROM best_for_ot
+        QUALIFY row_number() OVER (PARTITION BY dataset_id, credible_set ORDER BY pip DESC, ot_id) = 1;
+        """
+    )
+
+
+def validate_final(con: duckdb.DuckDBPyConnection, plotless_ids: frozenset = frozenset(),
+                   ot_ids_optional: bool = False) -> List[str]:
     """Raise on hard failures, return warnings."""
     errors = []
+    not_null = [c for c in NOT_NULL_COLUMNS
+                if not (ot_ids_optional and c in ("OTAR_studyId", "studyLocusId"))]
+    plotless_list = "[" + ", ".join(sql_str(d) for d in sorted(plotless_ids)) + "]::VARCHAR[]"
     null_counts = con.execute(
-        "SELECT " + ", ".join(f"count(*) FILTER (WHERE {c} IS NULL)" for c in NOT_NULL_COLUMNS) + " FROM final;"
+        "SELECT " + ", ".join(
+            f"count(*) FILTER (WHERE {c} IS NULL AND NOT list_contains({plotless_list}, dataset_id))"
+            if c == "plot_variant" else f"count(*) FILTER (WHERE {c} IS NULL)"
+            for c in not_null
+        ) + " FROM final;"
     ).fetchone()
-    for column, n_null in zip(NOT_NULL_COLUMNS, null_counts):
+    for column, n_null in zip(not_null, null_counts):
         if n_null:
             errors.append(f"{n_null} rows with NULL {column}")
+    n_plotless_with_variant = con.execute(
+        f"SELECT count(*) FROM final WHERE plot_variant IS NOT NULL AND list_contains({plotless_list}, dataset_id);"
+    ).fetchone()[0]
+    if n_plotless_with_variant:
+        errors.append(f"{n_plotless_with_variant} rows of plotless datasets with a plot_variant")
 
     inconsistent = con.execute(
         """
@@ -496,7 +615,7 @@ def validate_final(con: duckdb.DuckDBPyConnection) -> List[str]:
 
     shared_ids = con.execute(
         """
-        SELECT studyLocusId FROM final GROUP BY 1
+        SELECT studyLocusId FROM final WHERE studyLocusId IS NOT NULL GROUP BY 1
         HAVING count(DISTINCT (dataset_id, credible_set)) > 1 LIMIT 10;
         """
     ).fetchall()
@@ -577,7 +696,27 @@ def write_manifest(path: Path, chosen: Dict[str, dict], skipped: Dict[str, List[
 def write_report(con: duckdb.DuckDBPyConnection, path: Path, args: argparse.Namespace, input_paths: Sequence[Path],
                  chosen: Dict[str, dict], skipped: Dict[str, List[dict]], meta: Dict[str, dict],
                  cache_info: Dict[str, dict], dropped: Sequence[str], warnings: Sequence[str], n_written: int,
-                 plot_files: Dict[str, Path], missing_plots: Sequence[str], excluded_paths: Sequence[Path]) -> None:
+                 plot_files: Dict[str, Path], missing_plots: Sequence[str], excluded_paths: Sequence[Path],
+                 plotless_ids: frozenset = frozenset()) -> None:
+    ot_lines = []
+    if args.ot_credible_sets:
+        overall = con.execute(
+            "SELECT count(DISTINCT (dataset_id, credible_set)), "
+            "count(DISTINCT (dataset_id, credible_set)) FILTER (WHERE studyLocusId IS NOT NULL) FROM final;"
+        ).fetchone()
+        per_study = con.execute(
+            "SELECT study_label, quantification_method, count(DISTINCT credible_set_key), "
+            "count(DISTINCT credible_set_key) FILTER (WHERE studyLocusId IS NOT NULL) "
+            "FROM (SELECT *, dataset_id || '/' || credible_set AS credible_set_key FROM final) GROUP BY ALL ORDER BY ALL;"
+        ).fetchall()
+        ot_lines = [
+            f"Open Targets credible sets: {args.ot_credible_sets}",
+            f"  matched {overall[1]} of {overall[0]} credible sets ({100 * overall[1] / max(overall[0], 1):.1f}%); "
+            "unmatched ones have NULL studyLocusId/OTAR_studyId",
+            "  per study and quantification method (study_label, quant_method, credible sets, matched, %):",
+            *[f"  {label}\t{quant}\t{n}\t{m}\t{100 * m / max(n, 1):.1f}" for label, quant, n, m in per_study],
+            "",
+        ]
     n_source_rows = sum(e["n_rows"] for e in chosen.values())
     n_rebuilt = sum(1 for i in cache_info.values() if i["rebuilt"])
     label_changes = [
@@ -591,7 +730,7 @@ def write_report(con: duckdb.DuckDBPyConnection, path: Path, args: argparse.Name
     ).fetchall()
     examples = con.execute(
         "SELECT dataset_id, credible_set, OTAR_studyId, plot_variant, studyLocusId "
-        "FROM final USING SAMPLE 5 ROWS;"
+        "FROM (SELECT * FROM final WHERE studyLocusId IS NOT NULL) USING SAMPLE 5 ROWS;"
     ).fetchall()
 
     lines = [
@@ -606,6 +745,8 @@ def write_report(con: duckdb.DuckDBPyConnection, path: Path, args: argparse.Name
         f"Rows written: {n_written} (exact duplicate rows removed: {n_source_rows - n_written})",
         f"Plot files in plot_data/ ({args.plot_files}): {len(plot_files)}, "
         f"{sum(p.stat().st_size for p in plot_files.values()) / 1e9:.1f} GB",
+        f"Plotless datasets (no plot file, plot_variant NULL): {len(plotless_ids)}"
+        + (f" from --plotless-dirs {' '.join(args.plotless_dirs)}" if args.plotless_dirs else ""),
         "",
         "Warnings:",
         *([f"  {w}" for w in warnings] or ["  none"]),
@@ -624,6 +765,10 @@ def write_report(con: duckdb.DuckDBPyConnection, path: Path, args: argparse.Name
         "Datasets left out (no plot file):",
         *([f"  {d}" for d in missing_plots] or ["  none"]),
         "",
+        "Plotless datasets:",
+        *([f"  {d}" for d in sorted(plotless_ids)] or ["  none"]),
+        "",
+        *ot_lines,
         "Rows per study and quantification method (study_label, quant_method, datasets, rows):",
         *["  " + "\t".join(str(v) for v in row) for row in per_quant],
         "",
@@ -655,7 +800,9 @@ def build(args: argparse.Namespace) -> Path:
     work_dir = partial_dir / "work"
     work_dir.mkdir(parents=True)
 
-    input_paths, excluded_paths = collect_input_paths(args.input_dirs, args.input_list, args.exclude)
+    input_paths, excluded_paths = collect_input_paths(
+        [*args.input_dirs, *args.plotless_dirs], args.input_list, args.exclude)
+    plotless_paths = collect_input_paths(args.plotless_dirs, None, args.exclude)[0] if args.plotless_dirs else []
     log(f"{len(input_paths)} input sqlite files ({len(excluded_paths)} excluded)")
     entries = load_inventory(cache_dir, input_paths)
     chosen, skipped, warnings = select_latest(entries)
@@ -681,19 +828,34 @@ def build(args: argparse.Namespace) -> Path:
         dropped = check_against_metadata(chosen, meta, args.drop_missing_datasets)
         if not chosen:
             raise ValidationError("No datasets left to write")
-        plot_files, missing_plots = ({}, []) if args.plot_files == "none" else find_plot_files(chosen)
+        plotless_ids = frozenset(plotless_dataset_ids(chosen, entries, plotless_paths))
+        log(f"{len(plotless_ids)} plotless datasets")
+        plotted = {d: e for d, e in chosen.items() if d not in plotless_ids}
+        plot_files, missing_plots = ({}, []) if args.plot_files == "none" else find_plot_files(plotted)
         if missing_plots:
             log(f"WARNING: leaving out {len(missing_plots)} datasets without a plot file: {' '.join(missing_plots)}")
             for dataset_id in missing_plots:
                 del chosen[dataset_id]
             if not chosen:
                 raise ValidationError("No datasets left to write")
-        cache_info = update_cache(con, cache_dir, chosen, meta)
+        cache_info = update_cache(con, cache_dir, chosen, meta, plotless_ids)
 
         parquet_list = ", ".join(sql_str(str(cache_dir / "datasets" / f"{d}.parquet")) for d in sorted(chosen))
-        con.execute(f"CREATE VIEW final AS SELECT * FROM read_parquet([{parquet_list}]);")
+        con.execute(f"CREATE VIEW final_cached AS SELECT * FROM read_parquet([{parquet_list}]);")
+        if args.ot_credible_sets:
+            log(f"Matching credible sets to Open Targets: {args.ot_credible_sets}")
+            match_open_targets(con, args.ot_credible_sets)
+            con.execute(
+                """
+                CREATE VIEW final AS
+                SELECT f.* REPLACE (m.ot_study_id AS OTAR_studyId, m.ot_id AS studyLocusId)
+                FROM final_cached AS f LEFT JOIN ot_match AS m USING (dataset_id, credible_set);
+                """
+            )
+        else:
+            con.execute("CREATE VIEW final AS SELECT * FROM final_cached;")
         log("Validating")
-        warnings += validate_final(con)
+        warnings += validate_final(con, plotless_ids, ot_ids_optional=bool(args.ot_credible_sets))
         for warning in warnings:
             log(f"WARNING: {warning}")
 
@@ -706,7 +868,7 @@ def build(args: argparse.Namespace) -> Path:
             place_plot_files(plot_files, partial_dir / "plot_data", args.plot_files)
         write_manifest(partial_dir / "manifest.tsv", chosen, skipped, cache_info, plot_files)
         write_report(con, partial_dir / "report.txt", args, input_paths, chosen, skipped, meta, cache_info,
-                     dropped, warnings, n_written, plot_files, missing_plots, excluded_paths)
+                     dropped, warnings, n_written, plot_files, missing_plots, excluded_paths, plotless_ids)
     finally:
         con.close()
 

@@ -118,7 +118,7 @@ class FormulaTests(unittest.TestCase):
         self.assertEqual(self.dataset_label("CD4+ T cell", "anti-CD3-CD28_4h"), "CD4+ T cell:anti-CD3-CD28_4h")
 
 
-class EndToEndTests(unittest.TestCase):
+class BuildFixture(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self.tmp.name)
@@ -161,6 +161,8 @@ class EndToEndTests(unittest.TestCase):
         header = lines[0].split("\t")
         return {row.split("\t")[0]: dict(zip(header, row.split("\t"))) for row in lines[1:]}
 
+
+class EndToEndTests(BuildFixture):
     def test_build(self):
         self.assertEqual(self.run_build(), 0)
         columns = [row[1] for row in self.query("PRAGMA table_info(credible_set_table);")]
@@ -280,6 +282,121 @@ class EndToEndTests(unittest.TestCase):
         write_qts_sqlite(self.inputs / "run2" / "QTS000015" / "QTS000015.sqlite", EXON_CS + [conflicting],
                          mtime=2_000_000)
         self.assertEqual(self.run_build(), 1)
+
+
+class PlotlessTests(BuildFixture):
+    """Datasets from --plotless-dirs: no plot file, NULL plot_variant, studyLocusId from the top-PIP variant."""
+
+    def setUp(self):
+        super().setUp()
+        self.plotless = self.dir / "coverage_plots" / "plotless"
+        # Two credible sets of the same trait; L1 has a PIP tie broken by the smaller variant id
+        self.plotless_rows = [
+            credible_set_row("QTD009999", "ge", "ENSG00000112164", v, cs, pip, None, study_id="QTS000099",
+                             study_label="SomeStudy", dataset_label="Tcell_stim")
+            for v, cs, pip in [("chr6_300_A_G", "QTD009999_ENSG00000112164_L1", 0.4),
+                               ("chr6_200_A_G", "QTD009999_ENSG00000112164_L1", 0.4),
+                               ("chr6_100_A_G", "QTD009999_ENSG00000112164_L1", 0.2),
+                               ("chr6_900_C_T", "QTD009999_ENSG00000112164_L2", 0.7),
+                               ("chr6_800_C_T", "QTD009999_ENSG00000112164_L2", 0.3)]
+        ]
+        write_qts_sqlite(self.plotless / "QTS000099" / "QTS000099.sqlite", self.plotless_rows)
+
+    def test_plotless_dataset_written_without_plot(self):
+        self.assertEqual(self.run_build("--plotless-dirs", str(self.plotless)), 0)
+        rows = self.query(
+            "SELECT credible_set, plot_variant, OTAR_studyId, studyLocusId, dataset_label FROM credible_set_table "
+            "WHERE dataset_id = 'QTD009999' ORDER BY credible_set, variant;")
+        self.assertEqual(len(rows), 5)
+        self.assertEqual({r[1] for r in rows}, {None})
+        self.assertEqual({r[4] for r in rows}, {"CD4+ T cell:anti-CD3-CD28_4h"})
+        study_id = "somestudy_ge_tcell_stim_ensg00000112164"
+        self.assertEqual({r[2] for r in rows}, {study_id})
+        expected = {
+            "QTD009999_ENSG00000112164_L1": hashlib.md5(f"{study_id}6_200_A_GSuSie".encode()).hexdigest(),
+            "QTD009999_ENSG00000112164_L2": hashlib.md5(f"{study_id}6_900_C_TSuSie".encode()).hexdigest(),
+        }
+        self.assertEqual({(r[0], r[3]) for r in rows}, set(expected.items()))
+        # Plotted datasets unchanged and still with plot files; the plotless one has none
+        self.assertEqual(sorted(p.name for p in (self.root / "test_run" / "plot_data").iterdir()),
+                         ["QTD000117.sqlite", "QTD000119.sqlite"])
+        manifest = self.manifest()
+        self.assertEqual(manifest["QTD009999"]["plot_file"], "")
+        self.assertNotEqual(manifest["QTD000117"]["plot_file"], "")
+        report = (self.root / "test_run" / "report.txt").read_text()
+        self.assertIn("Plotless datasets:\n  QTD009999", report)
+        self.assertIn("Datasets left out (no plot file):\n  none", report)
+
+    def test_plotless_dir_inside_input_dirs(self):
+        # coverage_plots/plotless is also found by --input-dirs coverage_plots; still treated as plotless
+        self.assertEqual(self.run_build("--plotless-dirs", str(self.plotless)), 0)
+        self.assertEqual(self.query("SELECT count(*) FROM credible_set_table WHERE dataset_id = 'QTD009999';"), [(5,)])
+
+    def test_without_flag_plotless_dataset_left_out(self):
+        self.assertEqual(self.run_build(), 0)
+        self.assertEqual(self.query("SELECT count(*) FROM credible_set_table WHERE dataset_id = 'QTD009999';"), [(0,)])
+        self.assertIn("Datasets left out (no plot file):\n  QTD009999",
+                      (self.root / "test_run" / "report.txt").read_text())
+
+    def test_plotless_with_plot_variant_fails(self):
+        rows = [r[:16] + ("chr6_300_A_G",) for r in self.plotless_rows]
+        write_qts_sqlite(self.plotless / "QTS000099" / "QTS000099.sqlite", rows)
+        self.assertEqual(self.run_build("--plotless-dirs", str(self.plotless)), 1)
+
+    def test_plotted_dataset_with_null_plot_variant_still_fails(self):
+        rows = [r[:16] + (None,) for r in EXON_CS]
+        write_qts_sqlite(self.inputs / "run2" / "QTS000015" / "QTS000015.sqlite", rows, mtime=2_000_000)
+        self.assertEqual(self.run_build("--plotless-dirs", str(self.plotless)), 1)
+
+    def test_dataset_in_plotless_and_plotted_inputs_fails(self):
+        write_qts_sqlite(self.inputs / "run3" / "QTS000099" / "QTS000099.sqlite",
+                         [r[:16] + ("chr6_300_A_G",) for r in self.plotless_rows], mtime=1_000_000)
+        self.assertEqual(self.run_build("--plotless-dirs", str(self.plotless)), 1)
+
+    def write_ot_parquet(self, rows):
+        path = self.dir / "ot" / "credible_set.parquet"
+        path.parent.mkdir(exist_ok=True)
+        con = duckdb.connect()
+        con.execute("CREATE TABLE t (id VARCHAR, studyId VARCHAR, leadVariantId VARCHAR, studyType VARCHAR)")
+        con.executemany("INSERT INTO t VALUES (?, ?, ?, ?)", rows)
+        con.execute(f"COPY t TO '{path}' (FORMAT parquet)")
+        con.close()
+        return path
+
+    def test_open_targets_ids(self):
+        exon_study = "qts000015_qtd000117_gtex_v10_exon_thyroid_ensg00000112164_6_6_39065711_39065829"
+        sc_study = "qts000099_qtd009999_somestudy_ge_tcell_stim_ensg00000112164"
+        ot = self.write_ot_parquet([
+            # OT lead is not our top-PIP variant: still matched
+            ("ot_exon", exon_study, "6_39042071_A_G", "eqtl"),
+            # Two OT credible sets whose leads are both in L1 with the same PIP: smallest id wins
+            ("ot_b", sc_study, "6_300_A_G", "sceqtl"),
+            ("ot_a", sc_study, "6_200_A_G", "sceqtl"),
+            # L2 lead not in our credible set, other dataset prefix, GWAS row: no match
+            ("ot_wrong_lead", sc_study, "6_901_C_T", "sceqtl"),
+            ("ot_other_dataset", "qts000015_qtd000119_x_ensg00000112164", "6_900_C_T", "eqtl"),
+            ("gwas", "GCST1", "6_39042070_T_C", "gwas"),
+        ])
+        self.assertEqual(self.run_build("--plotless-dirs", str(self.plotless), "--ot-credible-sets", str(ot)), 0)
+        rows = dict(self.query(
+            "SELECT DISTINCT credible_set, studyLocusId || '|' || OTAR_studyId FROM credible_set_table;"))
+        self.assertEqual(rows["QTD000117_cs1"], f"ot_exon|{exon_study}")
+        self.assertEqual(rows["QTD009999_ENSG00000112164_L1"], f"ot_a|{sc_study}")
+        self.assertIsNone(rows["QTD009999_ENSG00000112164_L2"])
+        self.assertIsNone(rows["QTD000119_cs1"])
+        report = (self.root / "test_run" / "report.txt").read_text()
+        self.assertIn("matched 2 of 4 credible sets (50.0%)", report)
+
+    def test_open_targets_file_missing_fails(self):
+        self.assertEqual(self.run_build("--ot-credible-sets", str(self.dir / "missing.parquet")), 1)
+
+    def test_plotted_cache_reused_when_plotless_added(self):
+        self.assertEqual(self.run_build(run_name="first"), 0)
+        self.assertEqual(self.run_build("--plotless-dirs", str(self.plotless), run_name="second"), 0)
+        manifest = self.manifest("second")
+        self.assertEqual(manifest["QTD000117"]["from_cache"], "yes")
+        self.assertEqual(manifest["QTD000119"]["from_cache"], "yes")
+        self.assertEqual(manifest["QTD009999"]["from_cache"], "no")
 
 
 if __name__ == "__main__":
