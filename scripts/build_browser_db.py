@@ -17,6 +17,11 @@ make_plotless_qts.py under --plotless-dirs) go into data.sqlite without a plot f
 plot_variant must be NULL (the browser then shows no plot); studyLocusId uses the credible
 set's top-PIP variant instead (ties: smallest variant id).
 
+Credible sets of plotted datasets that have no row in their plot file (e.g. chrX ones whose plots
+could not be made) can be listed with --no-plot-list: their plot_variant is set to NULL in
+data.sqlite, so the browser treats them like plotless records instead of waiting for plot data.
+Make the list from find_missing_plots.py output (no_plot_row/no_plot_file) of the build before.
+
 Open Targets ids (--ot-credible-sets): Open Targets 26.12 (gentropy v4) hashes its credible set id from
 the locus bounds and its own lead variant, which is not always our top-PIP variant, and it leaves out
 some credible sets (lead p >= 0.001, MHC, ...). So instead of computing the id, the build looks it up in
@@ -163,6 +168,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument("--plotless-dirs", nargs="+", default=[],
                         help="Directories with QTS*.sqlite files of datasets without plots (from make_plotless_qts.py). "
                              "They are inputs too; their datasets need no plot file and must have NULL plot_variant.")
+    parser.add_argument("--no-plot-list",
+                        help="TSV with dataset_id and credible_set columns (others ignored): credible sets with no "
+                             "plot row. Their plot_variant is written as NULL so the browser shows no plot.")
     parser.add_argument("--exclude", nargs="+", default=[], metavar="PATTERN",
                         help="Skip input sqlite files whose full path matches a shell pattern, "
                              "e.g. '*/INTERVAL*' ('*' also matches '/').")
@@ -577,6 +585,17 @@ def match_open_targets(con: duckdb.DuckDBPyConnection, location: str) -> None:
     )
 
 
+def load_no_plot_list(con: duckdb.DuckDBPyConnection, path: str) -> None:
+    """Table no_plot(dataset_id, credible_set) from a TSV with those columns."""
+    con.execute(
+        f"""
+        CREATE TABLE no_plot AS
+        SELECT DISTINCT dataset_id, credible_set
+        FROM read_csv({sql_str(path)}, delim = '\t', header = true, all_varchar = true);
+        """
+    )
+
+
 def validate_final(con: duckdb.DuckDBPyConnection, plotless_ids: frozenset = frozenset(),
                    ot_ids_optional: bool = False) -> List[str]:
     """Raise on hard failures, return warnings."""
@@ -643,7 +662,8 @@ def validate_final(con: duckdb.DuckDBPyConnection, plotless_ids: frozenset = fro
     return warnings
 
 
-def write_sqlite(con: duckdb.DuckDBPyConnection, output_path: Path, sqlite_tmp_dir: Path) -> int:
+def write_sqlite(con: duckdb.DuckDBPyConnection, output_path: Path, sqlite_tmp_dir: Path,
+                 no_plot_pairs: Sequence[tuple] = (), n_no_plot_rows: int = 0) -> int:
     log(f"Writing {output_path}")
     sqlite_types = {"VARCHAR": "TEXT", "BIGINT": "INTEGER", "DOUBLE": "FLOAT"}
     column_defs = ",\n".join(
@@ -672,6 +692,15 @@ def write_sqlite(con: duckdb.DuckDBPyConnection, output_path: Path, sqlite_tmp_d
     for statement in SQLITE_INDEXES:
         log(statement)
         conn.execute(statement)
+    if no_plot_pairs:
+        # Uses idx_credible_set; credible sets listed with --no-plot-list are shown without a plot
+        before = conn.total_changes
+        conn.executemany("UPDATE credible_set_table SET plot_variant = NULL WHERE credible_set = ? AND dataset_id = ?;",
+                         [(cs, d) for d, cs in no_plot_pairs])
+        n_updated = conn.total_changes - before
+        log(f"Set plot_variant to NULL in {n_updated} rows of {len(no_plot_pairs)} --no-plot-list credible sets")
+        if n_updated != n_no_plot_rows:
+            raise ValidationError(f"--no-plot-list: updated {n_updated} rows, expected {n_no_plot_rows}")
     conn.execute("ANALYZE;")
     conn.commit()
     n_rows = conn.execute("SELECT count(*) FROM credible_set_table;").fetchone()[0]
@@ -697,7 +726,7 @@ def write_report(con: duckdb.DuckDBPyConnection, path: Path, args: argparse.Name
                  chosen: Dict[str, dict], skipped: Dict[str, List[dict]], meta: Dict[str, dict],
                  cache_info: Dict[str, dict], dropped: Sequence[str], warnings: Sequence[str], n_written: int,
                  plot_files: Dict[str, Path], missing_plots: Sequence[str], excluded_paths: Sequence[Path],
-                 plotless_ids: frozenset = frozenset()) -> None:
+                 plotless_ids: frozenset = frozenset(), no_plot_counts: Optional[tuple] = None) -> None:
     ot_lines = []
     if args.ot_credible_sets:
         overall = con.execute(
@@ -747,6 +776,8 @@ def write_report(con: duckdb.DuckDBPyConnection, path: Path, args: argparse.Name
         f"{sum(p.stat().st_size for p in plot_files.values()) / 1e9:.1f} GB",
         f"Plotless datasets (no plot file, plot_variant NULL): {len(plotless_ids)}"
         + (f" from --plotless-dirs {' '.join(args.plotless_dirs)}" if args.plotless_dirs else ""),
+        *([f"Credible sets without a plot row (plot_variant NULL, --no-plot-list {args.no_plot_list}): "
+           f"{no_plot_counts[1]} of {no_plot_counts[0]} listed found"] if no_plot_counts else []),
         "",
         "Warnings:",
         *([f"  {w}" for w in warnings] or ["  none"]),
@@ -854,12 +885,28 @@ def build(args: argparse.Namespace) -> Path:
             )
         else:
             con.execute("CREATE VIEW final AS SELECT * FROM final_cached;")
+        # --no-plot-list is applied to data.sqlite after writing (a join in the big write crashed DuckDB)
+        no_plot_counts, no_plot_pairs, n_no_plot_rows = None, [], 0
+        if args.no_plot_list:
+            load_no_plot_list(con, args.no_plot_list)
+            no_plot_pairs = con.execute(
+                "SELECT dataset_id, credible_set FROM no_plot "
+                "WHERE (dataset_id, credible_set) IN (SELECT DISTINCT dataset_id, credible_set FROM final);"
+            ).fetchall()
+            n_no_plot_rows = con.execute(
+                "SELECT count(*) FROM final JOIN no_plot USING (dataset_id, credible_set);").fetchone()[0]
+            no_plot_counts = (con.execute("SELECT count(*) FROM no_plot;").fetchone()[0], len(no_plot_pairs))
+            log(f"--no-plot-list: {no_plot_counts[1]} of {no_plot_counts[0]} listed credible sets found "
+                f"({n_no_plot_rows} rows); their plot_variant will be set to NULL")
+            if no_plot_counts[1] < no_plot_counts[0]:
+                warnings.append(f"--no-plot-list: {no_plot_counts[0] - no_plot_counts[1]} listed credible sets "
+                                "not in the build")
         log("Validating")
         warnings += validate_final(con, plotless_ids, ot_ids_optional=bool(args.ot_credible_sets))
         for warning in warnings:
             log(f"WARNING: {warning}")
 
-        n_written = write_sqlite(con, partial_dir / "data.sqlite", work_dir)
+        n_written = write_sqlite(con, partial_dir / "data.sqlite", work_dir, no_plot_pairs, n_no_plot_rows)
         n_expected = sum(i["n_rows"] for i in cache_info.values())
         if n_written != n_expected:
             raise ValidationError(f"Wrote {n_written} rows, expected {n_expected}")
@@ -868,7 +915,8 @@ def build(args: argparse.Namespace) -> Path:
             place_plot_files(plot_files, partial_dir / "plot_data", args.plot_files)
         write_manifest(partial_dir / "manifest.tsv", chosen, skipped, cache_info, plot_files)
         write_report(con, partial_dir / "report.txt", args, input_paths, chosen, skipped, meta, cache_info,
-                     dropped, warnings, n_written, plot_files, missing_plots, excluded_paths, plotless_ids)
+                     dropped, warnings, n_written, plot_files, missing_plots, excluded_paths, plotless_ids,
+                     no_plot_counts)
     finally:
         con.close()
 

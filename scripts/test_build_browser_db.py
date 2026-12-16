@@ -399,5 +399,35 @@ class PlotlessTests(BuildFixture):
         self.assertEqual(manifest["QTD009999"]["from_cache"], "no")
 
 
+class NoPlotListTests(BuildFixture):
+    """--no-plot-list: listed credible sets of plotted datasets get NULL plot_variant, nothing else changes."""
+
+    def write_list(self, *pairs):
+        path = self.dir / "no_plot.tsv"
+        path.write_text("dataset_id\tcredible_set\tquantification_method\n"
+                        + "".join(f"{d}\t{cs}\tx\n" for d, cs in pairs), encoding="utf-8")
+        return str(path)
+
+    def test_listed_credible_set_gets_null_plot_variant(self):
+        listed = self.write_list(("QTD000119", "QTD000119_cs1"), ("QTD000119", "QTD000119_not_there"))
+        self.assertEqual(self.run_build("--no-plot-list", listed), 0)
+        rows = self.query("SELECT dataset_id, credible_set, plot_variant, studyLocusId FROM credible_set_table "
+                          "ORDER BY dataset_id, variant;")
+        self.assertEqual([(r[0], r[2]) for r in rows],
+                         [("QTD000117", "chr6_39042070_T_C"), ("QTD000117", "chr6_39042070_T_C"),
+                          ("QTD000119", None)])
+        self.assertTrue(all(r[3] for r in rows))  # studyLocusId kept
+        # The dataset keeps its plot file; the stale list entry is reported
+        self.assertEqual(sorted(p.name for p in (self.root / "test_run" / "plot_data").iterdir()),
+                         ["QTD000117.sqlite", "QTD000119.sqlite"])
+        report = (self.root / "test_run" / "report.txt").read_text()
+        self.assertIn("1 of 2 listed found", report)
+        self.assertIn("--no-plot-list: 1 listed credible sets not in the build", report)
+
+    def test_without_list_plot_variant_kept(self):
+        self.assertEqual(self.run_build(), 0)
+        self.assertEqual(self.query("SELECT count(*) FROM credible_set_table WHERE plot_variant IS NULL;"), [(0,)])
+
+
 if __name__ == "__main__":
     unittest.main()
