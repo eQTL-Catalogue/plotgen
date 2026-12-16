@@ -73,7 +73,11 @@ def main():
     parser.add_argument("--plot-variant-db", "--qts-sqlite", dest="plot_variant_db", required=True,
                         help="sqlite with credible_set_table whose plot_variant values are kept: the release "
                              "data.sqlite, or the study sqlite the browser DB build uses.")
-    parser.add_argument("--coverage-dir", required=True, help="Folder with <qtl_group>_chrX.parquet files.")
+    parser.add_argument("--coverage-dir", help="Folder with <qtl_group>_chrX.parquet files. Omit to keep the input "
+                                                "row's coverage_path (when that parquet already has chrX).")
+    parser.add_argument("--credible-sets", help="File with one credible_set id per line (e.g. QTD000233_ENST..._L1): "
+                                                "keep only these chrX credible sets, for datasets whose other chrX "
+                                                "credible sets already have plots.")
     parser.add_argument("--sumstats-root", required=True, help="Folder with the extracted chrX sumstats batches.")
     parser.add_argument("--replace", nargs=2, action="append", default=[], metavar=("OLD", "NEW"),
                         help="Replace OLD with NEW in all path columns (for moved folders). Repeatable.")
@@ -100,6 +104,10 @@ def main():
     pattern = re.compile(r"^.*/r8_run_folders/qtlmap/([^/]+)/sumstats_batches/")
     not_found = []
     kept_rows = []
+    wanted, found = None, set()
+    if args.credible_sets:
+        with open(args.credible_sets) as handle:
+            wanted = {line.strip() for line in handle if line.strip()}
     qts = sqlite3.connect(f"file:{args.plot_variant_db}?mode=ro", uri=True)
     for row in rows:
         for old, new in args.replace:
@@ -107,6 +115,10 @@ def main():
                 row[column] = row[column].replace(old, new)
         table = pq.read_table(row["credible_sets_file"])
         chrx = table.filter(pc.equal(table["chromosome"], "X"))
+        if wanted is not None:
+            ids = pc.binary_join_element_wise(row["dataset_id"], chrx["cs_id"], "_")
+            chrx = chrx.filter(pc.is_in(ids, value_set=pa.array(sorted(wanted))))
+            found.update(row["dataset_id"] + "_" + cs for cs in chrx["cs_id"].to_pylist())
         if chrx.num_rows == 0:
             print(f"{row['dataset_id']} {row['quant_method']}: no chrX credible sets, skipped")
             continue
@@ -121,7 +133,8 @@ def main():
               f"({len(set(chrx['cs_id'].to_pylist()))} credible sets); dropped {n_dropped} tied top-PIP rows "
               f"in {n_tied} credible sets to keep the existing plot_variant")
         row["credible_sets_file"] = cs_path
-        row["coverage_path"] = os.path.join(args.coverage_dir, f"{row['qtl_group']}_chrX.parquet")
+        if args.coverage_dir:
+            row["coverage_path"] = os.path.join(args.coverage_dir, f"{row['qtl_group']}_chrX.parquet")
         for column in ("exon_summ_stats_files", "all_summ_stats_files"):
             row[column] = pattern.sub(lambda m: f"{args.sumstats_root}/{m.group(1)}/sumstats_batches/", row[column])
         not_found += [f"{row['dataset_id']} {c}: {row[c]}" for c in PATH_COLUMNS if not os.path.exists(row[c])]
@@ -132,6 +145,10 @@ def main():
         writer.writeheader()
         writer.writerows(kept_rows)
     print(f"Wrote {out_tsv} ({len(kept_rows)} datasets)")
+    if wanted is not None:
+        print(f"--credible-sets: {len(found)} of {len(wanted)} listed chrX credible sets found")
+        for cs in sorted(wanted - found)[:20]:
+            print("  not found: " + cs)
     print("Paths that do not exist (yet):" if not_found else "All paths exist.")
     for line in not_found:
         print("  " + line)
