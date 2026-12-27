@@ -24,3 +24,4 @@ test_data_legacy/*
 data/*
 __pycache__/
 tmp/
+boxplot_stats_reports/
