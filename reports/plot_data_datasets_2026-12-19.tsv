@@ -1,0 +1,1367 @@
+study_label	study_id	dataset_id	dataset_name	quant_method	study_type	release	in_browser	credible_sets	credible_sets_without_plot	credible_sets_without_exon_panel	comments
+Alasoo_2018	QTS000001	QTD000001	Alasoo_2018 — macrophage	ge	bulk	r8	yes, with plots	1712	0	306	
+Alasoo_2018	QTS000001	QTD000002	Alasoo_2018 — macrophage	exon	bulk	r8	yes, with plots	1639	0	0	
+Alasoo_2018	QTS000001	QTD000003	Alasoo_2018 — macrophage	tx	bulk	r8	yes, with plots	1612	0	335	
+Alasoo_2018	QTS000001	QTD000004	Alasoo_2018 — macrophage	txrev	bulk	r8	yes, with plots	1796	0	364	
+Alasoo_2018	QTS000001	QTD000005	Alasoo_2018 — macrophage	leafcutter	bulk	r8	yes, with plots	997	0	160	
+Alasoo_2018	QTS000001	QTD000006	Alasoo_2018 — macrophage (IFNg_18h)	ge	bulk	r8	yes, with plots	1609	0	272	
+Alasoo_2018	QTS000001	QTD000007	Alasoo_2018 — macrophage (IFNg_18h)	exon	bulk	r8	yes, with plots	1434	0	0	
+Alasoo_2018	QTS000001	QTD000008	Alasoo_2018 — macrophage (IFNg_18h)	tx	bulk	r8	yes, with plots	1490	0	303	
+Alasoo_2018	QTS000001	QTD000009	Alasoo_2018 — macrophage (IFNg_18h)	txrev	bulk	r8	yes, with plots	1786	0	351	
+Alasoo_2018	QTS000001	QTD000010	Alasoo_2018 — macrophage (IFNg_18h)	leafcutter	bulk	r8	yes, with plots	994	0	151	
+Alasoo_2018	QTS000001	QTD000011	Alasoo_2018 — macrophage (Salmonella_5h)	ge	bulk	r8	yes, with plots	1083	0	187	
+Alasoo_2018	QTS000001	QTD000012	Alasoo_2018 — macrophage (Salmonella_5h)	exon	bulk	r8	yes, with plots	1085	0	0	
+Alasoo_2018	QTS000001	QTD000013	Alasoo_2018 — macrophage (Salmonella_5h)	tx	bulk	r8	yes, with plots	1169	0	266	
+Alasoo_2018	QTS000001	QTD000014	Alasoo_2018 — macrophage (Salmonella_5h)	txrev	bulk	r8	yes, with plots	1352	0	282	
+Alasoo_2018	QTS000001	QTD000015	Alasoo_2018 — macrophage (Salmonella_5h)	leafcutter	bulk	r8	yes, with plots	847	0	118	
+Alasoo_2018	QTS000001	QTD000016	Alasoo_2018 — macrophage (IFNg_18h+Salmonella_5h)	ge	bulk	r8	yes, with plots	1087	0	180	
+Alasoo_2018	QTS000001	QTD000017	Alasoo_2018 — macrophage (IFNg_18h+Salmonella_5h)	exon	bulk	r8	yes, with plots	981	0	0	
+Alasoo_2018	QTS000001	QTD000018	Alasoo_2018 — macrophage (IFNg_18h+Salmonella_5h)	tx	bulk	r8	yes, with plots	922	0	191	
+Alasoo_2018	QTS000001	QTD000019	Alasoo_2018 — macrophage (IFNg_18h+Salmonella_5h)	txrev	bulk	r8	yes, with plots	1174	0	262	
+Alasoo_2018	QTS000001	QTD000020	Alasoo_2018 — macrophage (IFNg_18h+Salmonella_5h)	leafcutter	bulk	r8	yes, with plots	787	0	94	
+Alasoo_2018	QTS000001	QTD001026	Alasoo_2018 — macrophage	majiq	bulk	r8	yes, with plots	2351	0	575	
+Alasoo_2018	QTS000001	QTD001027	Alasoo_2018 — macrophage (IFNg_18h)	majiq	bulk	r8	yes, with plots	2325	0	521	
+Alasoo_2018	QTS000001	QTD001028	Alasoo_2018 — macrophage (Salmonella_5h)	majiq	bulk	r8	yes, with plots	1870	0	400	
+Alasoo_2018	QTS000001	QTD001029	Alasoo_2018 — macrophage (IFNg_18h+Salmonella_5h)	majiq	bulk	r8	yes, with plots	1793	0	358	
+BLUEPRINT	QTS000002	QTD000021	BLUEPRINT — monocyte	ge	bulk	r8	yes, with plots	10133	0	1621	
+BLUEPRINT	QTS000002	QTD000022	BLUEPRINT — monocyte	exon	bulk	r8	yes, with plots	6569	0	0	
+BLUEPRINT	QTS000002	QTD000023	BLUEPRINT — monocyte	tx	bulk	r8	yes, with plots	4252	0	1008	
+BLUEPRINT	QTS000002	QTD000024	BLUEPRINT — monocyte	txrev	bulk	r8	yes, with plots	5529	0	1236	
+BLUEPRINT	QTS000002	QTD000025	BLUEPRINT — monocyte	leafcutter	bulk	r8	yes, with plots	1452	0	221	
+BLUEPRINT	QTS000002	QTD000026	BLUEPRINT — neutrophil	ge	bulk	r8	yes, with plots	8326	0	1370	
+BLUEPRINT	QTS000002	QTD000027	BLUEPRINT — neutrophil	exon	bulk	r8	yes, with plots	5146	0	0	
+BLUEPRINT	QTS000002	QTD000028	BLUEPRINT — neutrophil	tx	bulk	r8	yes, with plots	3122	0	763	
+BLUEPRINT	QTS000002	QTD000029	BLUEPRINT — neutrophil	txrev	bulk	r8	yes, with plots	4127	0	941	
+BLUEPRINT	QTS000002	QTD000030	BLUEPRINT — neutrophil	leafcutter	bulk	r8	yes, with plots	1227	0	192	
+BLUEPRINT	QTS000002	QTD000031	BLUEPRINT — CD4+ T cell	ge	bulk	r8	yes, with plots	8356	0	1431	
+BLUEPRINT	QTS000002	QTD000032	BLUEPRINT — CD4+ T cell	exon	bulk	r8	yes, with plots	5440	0	0	
+BLUEPRINT	QTS000002	QTD000033	BLUEPRINT — CD4+ T cell	tx	bulk	r8	yes, with plots	4216	0	991	
+BLUEPRINT	QTS000002	QTD000034	BLUEPRINT — CD4+ T cell	txrev	bulk	r8	yes, with plots	4819	0	1079	
+BLUEPRINT	QTS000002	QTD000035	BLUEPRINT — CD4+ T cell	leafcutter	bulk	r8	yes, with plots	3608	0	507	
+BLUEPRINT	QTS000002	QTD001220	BLUEPRINT — monocyte	majiq	bulk	r8	yes, with plots	11119	0	2810	
+BLUEPRINT	QTS000002	QTD001221	BLUEPRINT — neutrophil	majiq	bulk	r8	yes, with plots	11783	0	2923	
+BLUEPRINT	QTS000002	QTD001222	BLUEPRINT — CD4+ T cell	majiq	bulk	r8	yes, with plots	11639	0	2587	
+Bossini-Castillo_2019	QTS000003	QTD000036	Bossini-Castillo_2019 — regulatory T cell	ge	bulk	r8	yes, with plots	3702	0	665	
+Bossini-Castillo_2019	QTS000003	QTD000037	Bossini-Castillo_2019 — regulatory T cell	exon	bulk	r8	yes, with plots	3050	0	0	
+Bossini-Castillo_2019	QTS000003	QTD000038	Bossini-Castillo_2019 — regulatory T cell	tx	bulk	r8	yes, with plots	2085	0	484	
+Bossini-Castillo_2019	QTS000003	QTD000039	Bossini-Castillo_2019 — regulatory T cell	txrev	bulk	r8	yes, with plots	2527	0	506	
+Bossini-Castillo_2019	QTS000003	QTD000040	Bossini-Castillo_2019 — regulatory T cell	leafcutter	bulk	r8	yes, with plots	2217	0	323	
+Bossini-Castillo_2019	QTS000003	QTD001223	Bossini-Castillo_2019 — regulatory T cell	majiq	bulk	r8	yes, with plots	5088	0	1026	
+Braineac2	QTS000004	QTD000041	Braineac2 — brain (putamen)	ge	bulk	r8	yes, with plots	789	0	137	
+Braineac2	QTS000004	QTD000042	Braineac2 — brain (putamen)	exon	bulk	r8	yes, with plots	726	0	0	
+Braineac2	QTS000004	QTD000043	Braineac2 — brain (putamen)	tx	bulk	r8	yes, with plots	391	0	97	
+Braineac2	QTS000004	QTD000044	Braineac2 — brain (putamen)	txrev	bulk	r8	yes, with plots	481	0	108	
+Braineac2	QTS000004	QTD000045	Braineac2 — brain (putamen)	leafcutter	bulk	r8	yes, with plots	366	0	70	
+Braineac2	QTS000004	QTD000046	Braineac2 — brain (substantia nigra)	ge	bulk	r8	yes, with plots	109	0	13	
+Braineac2	QTS000004	QTD000047	Braineac2 — brain (substantia nigra)	exon	bulk	r8	yes, with plots	102	0	0	
+Braineac2	QTS000004	QTD000048	Braineac2 — brain (substantia nigra)	tx	bulk	r8	yes, with plots	113	0	22	
+Braineac2	QTS000004	QTD000049	Braineac2 — brain (substantia nigra)	txrev	bulk	r8	yes, with plots	150	0	19	
+Braineac2	QTS000004	QTD000050	Braineac2 — brain (substantia nigra)	leafcutter	bulk	r8	yes, with plots	84	0	9	
+Braineac2	QTS000004	QTD001224	Braineac2 — brain (putamen)	majiq	bulk	r8	yes, with plots	476	0	112	
+Braineac2	QTS000004	QTD001225	Braineac2 — brain (substantia nigra)	majiq	bulk	r8	yes, with plots	102	0	15	
+BrainSeq	QTS000005	QTD000051	BrainSeq — brain (DLPFC)	ge	bulk	r8	yes, with plots	12253	0	2002	
+BrainSeq	QTS000005	QTD000052	BrainSeq — brain (DLPFC)	exon	bulk	r8	yes, with plots	11316	0	0	
+BrainSeq	QTS000005	QTD000053	BrainSeq — brain (DLPFC)	tx	bulk	r8	yes, with plots	10231	0	2337	
+BrainSeq	QTS000005	QTD000054	BrainSeq — brain (DLPFC)	txrev	bulk	r8	yes, with plots	11031	0	2469	
+BrainSeq	QTS000005	QTD000055	BrainSeq — brain (DLPFC)	leafcutter	bulk	r8	yes, with plots	6782	0	963	
+BrainSeq	QTS000005	QTD001226	BrainSeq — brain (DLPFC)	majiq	bulk	r8	yes, with plots	21098	0	5334	
+CAP	QTS000006	QTD000056	CAP — LCL	ge	bulk	r8	yes, with plots	1944	0	340	
+CAP	QTS000006	QTD000057	CAP — LCL	exon	bulk	r8	yes, with plots	2231	0	0	
+CAP	QTS000006	QTD000058	CAP — LCL	tx	bulk	r8	yes, with plots	2173	0	511	
+CAP	QTS000006	QTD000059	CAP — LCL	txrev	bulk	r8	yes, with plots	2546	0	520	
+CAP	QTS000006	QTD000060	CAP — LCL	leafcutter	bulk	r8	yes, with plots	1840	0	296	
+CAP	QTS000006	QTD000061	CAP — LCL (statin)	ge	bulk	r8	yes, with plots	1910	0	342	
+CAP	QTS000006	QTD000062	CAP — LCL (statin)	exon	bulk	r8	yes, with plots	2146	0	0	
+CAP	QTS000006	QTD000063	CAP — LCL (statin)	tx	bulk	r8	yes, with plots	2100	0	490	
+CAP	QTS000006	QTD000064	CAP — LCL (statin)	txrev	bulk	r8	yes, with plots	2522	0	510	
+CAP	QTS000006	QTD000065	CAP — LCL (statin)	leafcutter	bulk	r8	yes, with plots	1834	0	294	
+CAP	QTS000006	QTD001227	CAP — LCL	majiq	bulk	r8	yes, with plots	3812	0	877	
+CAP	QTS000006	QTD001228	CAP — LCL (statin)	majiq	bulk	r8	yes, with plots	3780	0	884	
+CEDAR	QTS000007	QTD000066	CEDAR — CD8+ T cell	microarray	bulk	r8	yes, without plots	2675	2675		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000067	CEDAR — CD4+ T cell	microarray	bulk	r8	yes, without plots	3286	3286		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000068	CEDAR — transverse colon	microarray	bulk	r8	yes, without plots	2174	2174		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000069	CEDAR — monocyte	microarray	bulk	r8	yes, without plots	3263	3263		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000070	CEDAR — neutrophil	microarray	bulk	r8	yes, without plots	3189	3189		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000071	CEDAR — platelet	microarray	bulk	r8	yes, without plots	667	667		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000072	CEDAR — rectum	microarray	bulk	r8	yes, without plots	1644	1644		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000073	CEDAR — B cell	microarray	bulk	r8	yes, without plots	1748	1748		no plots by design (microarray, bulk)
+CEDAR	QTS000007	QTD000074	CEDAR — ileum	microarray	bulk	r8	yes, without plots	985	985		no plots by design (microarray, bulk)
+CommonMind	QTS000008	QTD000075	CommonMind — brain (DLPFC)	ge	bulk	r8	no				not re-processed for r8, left out of the browser
+CommonMind	QTS000008	QTD000076	CommonMind — brain (DLPFC)	exon	bulk	r8	no				not re-processed for r8, left out of the browser
+CommonMind	QTS000008	QTD000077	CommonMind — brain (DLPFC)	tx	bulk	r8	no				not re-processed for r8, left out of the browser
+CommonMind	QTS000008	QTD000078	CommonMind — brain (DLPFC)	txrev	bulk	r8	no				not re-processed for r8, left out of the browser
+CommonMind	QTS000008	QTD000079	CommonMind — brain (DLPFC)	leafcutter	bulk	r8	no				not re-processed for r8, left out of the browser
+Fairfax_2012	QTS000009	QTD000080	Fairfax_2012 — B cell	microarray	bulk	r8	yes, without plots	3915	3915		no plots by design (microarray, bulk)
+Fairfax_2014	QTS000010	QTD000081	Fairfax_2014 — monocyte	microarray	bulk	r8	yes, without plots	6472	6472		no plots by design (microarray, bulk)
+Fairfax_2014	QTS000010	QTD000082	Fairfax_2014 — monocyte (IFNg_24h)	microarray	bulk	r8	yes, without plots	6803	6803		no plots by design (microarray, bulk)
+Fairfax_2014	QTS000010	QTD000083	Fairfax_2014 — monocyte (LPS_2h)	microarray	bulk	r8	yes, without plots	4481	4481		no plots by design (microarray, bulk)
+Fairfax_2014	QTS000010	QTD000084	Fairfax_2014 — monocyte (LPS_24h)	microarray	bulk	r8	yes, without plots	5841	5841		no plots by design (microarray, bulk)
+FUSION	QTS000011	QTD000085	FUSION — muscle	ge	bulk	r8	yes, with plots	9914	0	1677	
+FUSION	QTS000011	QTD000086	FUSION — muscle	exon	bulk	r8	yes, with plots	8057	0	0	
+FUSION	QTS000011	QTD000087	FUSION — muscle	tx	bulk	r8	yes, with plots	6834	0	1496	
+FUSION	QTS000011	QTD000088	FUSION — muscle	txrev	bulk	r8	yes, with plots	7818	0	1726	
+FUSION	QTS000011	QTD000089	FUSION — muscle	leafcutter	bulk	r8	yes, with plots	5167	0	723	
+FUSION	QTS000011	QTD000090	FUSION — adipose	ge	bulk	r8	yes, with plots	11123	0	1788	
+FUSION	QTS000011	QTD000091	FUSION — adipose	exon	bulk	r8	yes, with plots	9798	0	0	
+FUSION	QTS000011	QTD000092	FUSION — adipose	tx	bulk	r8	yes, with plots	8871	0	1945	
+FUSION	QTS000011	QTD000093	FUSION — adipose	txrev	bulk	r8	yes, with plots	9478	0	2142	
+FUSION	QTS000011	QTD000094	FUSION — adipose	leafcutter	bulk	r8	yes, with plots	5943	0	884	
+FUSION	QTS000011	QTD001230	FUSION — muscle	majiq	bulk	r8	yes, with plots	17656	0	4750	
+FUSION	QTS000011	QTD001231	FUSION — adipose	majiq	bulk	r8	yes, with plots	21931	0	5727	
+GENCORD	QTS000012	QTD000095	GENCORD — LCL	ge	bulk	r8	yes, with plots	4206	0	706	
+GENCORD	QTS000012	QTD000096	GENCORD — LCL	exon	bulk	r8	yes, with plots	3317	0	0	
+GENCORD	QTS000012	QTD000097	GENCORD — LCL	tx	bulk	r8	yes, with plots	1966	0	425	
+GENCORD	QTS000012	QTD000098	GENCORD — LCL	txrev	bulk	r8	yes, with plots	2447	0	513	
+GENCORD	QTS000012	QTD000099	GENCORD — LCL	leafcutter	bulk	r8	yes, with plots	768	0	124	
+GENCORD	QTS000012	QTD000100	GENCORD — fibroblast	ge	bulk	r8	yes, with plots	3149	0	522	
+GENCORD	QTS000012	QTD000101	GENCORD — fibroblast	exon	bulk	r8	yes, with plots	1958	0	0	
+GENCORD	QTS000012	QTD000102	GENCORD — fibroblast	tx	bulk	r8	yes, with plots	1270	0	287	
+GENCORD	QTS000012	QTD000103	GENCORD — fibroblast	txrev	bulk	r8	yes, with plots	1660	0	364	
+GENCORD	QTS000012	QTD000104	GENCORD — fibroblast	leafcutter	bulk	r8	yes, with plots	492	0	84	
+GENCORD	QTS000012	QTD000105	GENCORD — T cell	ge	bulk	r8	yes, with plots	3735	0	639	
+GENCORD	QTS000012	QTD000106	GENCORD — T cell	exon	bulk	r8	yes, with plots	2921	0	0	
+GENCORD	QTS000012	QTD000107	GENCORD — T cell	tx	bulk	r8	yes, with plots	1807	0	408	
+GENCORD	QTS000012	QTD000108	GENCORD — T cell	txrev	bulk	r8	yes, with plots	2180	0	474	
+GENCORD	QTS000012	QTD000109	GENCORD — T cell	leafcutter	bulk	r8	yes, with plots	623	0	103	
+GENCORD	QTS000012	QTD001232	GENCORD — LCL	majiq	bulk	r8	yes, with plots	1225	0	280	
+GENCORD	QTS000012	QTD001233	GENCORD — fibroblast	majiq	bulk	r8	yes, with plots	834	0	228	
+GENCORD	QTS000012	QTD001234	GENCORD — T cell	majiq	bulk	r8	yes, with plots	1003	0	280	
+GEUVADIS	QTS000013	QTD000110	GEUVADIS — LCL	ge	bulk	r8	yes, with plots	10510	0	1779	
+GEUVADIS	QTS000013	QTD000111	GEUVADIS — LCL	exon	bulk	r8	yes, with plots	8075	0	0	
+GEUVADIS	QTS000013	QTD000112	GEUVADIS — LCL	tx	bulk	r8	yes, with plots	7086	0	1660	
+GEUVADIS	QTS000013	QTD000113	GEUVADIS — LCL	txrev	bulk	r8	yes, with plots	8094	0	1759	
+GEUVADIS	QTS000013	QTD000114	GEUVADIS — LCL	leafcutter	bulk	r8	yes, with plots	4121	0	629	
+GEUVADIS	QTS000013	QTD001199	GEUVADIS — LCL	majiq	bulk	r8	yes, with plots	10442	0	2633	
+Gilchrist_2021	QTS000014	QTD000115	Gilchrist_2021 — NK cell	microarray	bulk	r8	yes, without plots	4419	4419		no plots by design (microarray, bulk)
+GTEx_v10	QTS000015	QTD000116	GTEx_v10 — adipose	ge	bulk	r8	yes, with plots	14380	0	2476	
+GTEx_v10	QTS000015	QTD000117	GTEx_v10 — adipose	exon	bulk	r8	yes, with plots	13643	0	0	
+GTEx_v10	QTS000015	QTD000118	GTEx_v10 — adipose	tx	bulk	r8	yes, with plots	12496	0	2723	
+GTEx_v10	QTS000015	QTD000119	GTEx_v10 — adipose	txrev	bulk	r8	yes, with plots	15052	0	3259	
+GTEx_v10	QTS000015	QTD000120	GTEx_v10 — adipose	leafcutter	bulk	r8	yes, with plots	8168	0	1239	
+GTEx_v10	QTS000015	QTD000121	GTEx_v10 — adipose (visceral)	ge	bulk	r8	yes, with plots	10836	0	1874	
+GTEx_v10	QTS000015	QTD000122	GTEx_v10 — adipose (visceral)	exon	bulk	r8	yes, with plots	10735	0	0	
+GTEx_v10	QTS000015	QTD000123	GTEx_v10 — adipose (visceral)	tx	bulk	r8	yes, with plots	9510	0	2143	
+GTEx_v10	QTS000015	QTD000124	GTEx_v10 — adipose (visceral)	txrev	bulk	r8	yes, with plots	11270	0	2465	
+GTEx_v10	QTS000015	QTD000125	GTEx_v10 — adipose (visceral)	leafcutter	bulk	r8	yes, with plots	6345	0	994	
+GTEx_v10	QTS000015	QTD000126	GTEx_v10 — adrenal gland	ge	bulk	r8	yes, with plots	6321	0	1097	
+GTEx_v10	QTS000015	QTD000127	GTEx_v10 — adrenal gland	exon	bulk	r8	yes, with plots	6129	0	0	
+GTEx_v10	QTS000015	QTD000128	GTEx_v10 — adrenal gland	tx	bulk	r8	yes, with plots	5468	0	1293	
+GTEx_v10	QTS000015	QTD000129	GTEx_v10 — adrenal gland	txrev	bulk	r8	yes, with plots	5966	0	1400	
+GTEx_v10	QTS000015	QTD000130	GTEx_v10 — adrenal gland	leafcutter	bulk	r8	yes, with plots	3267	0	524	
+GTEx_v10	QTS000015	QTD000131	GTEx_v10 — artery (aorta)	ge	bulk	r8	yes, with plots	11332	0	1875	
+GTEx_v10	QTS000015	QTD000132	GTEx_v10 — artery (aorta)	exon	bulk	r8	yes, with plots	10323	0	0	
+GTEx_v10	QTS000015	QTD000133	GTEx_v10 — artery (aorta)	tx	bulk	r8	yes, with plots	8536	0	2007	
+GTEx_v10	QTS000015	QTD000134	GTEx_v10 — artery (aorta)	txrev	bulk	r8	yes, with plots	10005	0	2244	
+GTEx_v10	QTS000015	QTD000135	GTEx_v10 — artery (aorta)	leafcutter	bulk	r8	yes, with plots	5411	0	837	
+GTEx_v10	QTS000015	QTD000136	GTEx_v10 — artery (coronary)	ge	bulk	r8	yes, with plots	4883	0	869	
+GTEx_v10	QTS000015	QTD000137	GTEx_v10 — artery (coronary)	exon	bulk	r8	yes, with plots	5298	0	0	
+GTEx_v10	QTS000015	QTD000138	GTEx_v10 — artery (coronary)	tx	bulk	r8	yes, with plots	4733	0	1111	
+GTEx_v10	QTS000015	QTD000139	GTEx_v10 — artery (coronary)	txrev	bulk	r8	yes, with plots	5279	0	1217	
+GTEx_v10	QTS000015	QTD000140	GTEx_v10 — artery (coronary)	leafcutter	bulk	r8	yes, with plots	3132	0	497	
+GTEx_v10	QTS000015	QTD000141	GTEx_v10 — artery (tibial)	ge	bulk	r8	yes, with plots	14391	0	2423	
+GTEx_v10	QTS000015	QTD000142	GTEx_v10 — artery (tibial)	exon	bulk	r8	yes, with plots	12981	0	0	
+GTEx_v10	QTS000015	QTD000143	GTEx_v10 — artery (tibial)	tx	bulk	r8	yes, with plots	11192	0	2532	
+GTEx_v10	QTS000015	QTD000144	GTEx_v10 — artery (tibial)	txrev	bulk	r8	yes, with plots	13584	0	2994	
+GTEx_v10	QTS000015	QTD000145	GTEx_v10 — artery (tibial)	leafcutter	bulk	r8	yes, with plots	7490	0	1150	
+GTEx_v10	QTS000015	QTD000146	GTEx_v10 — brain (amygdala)	ge	bulk	r8	yes, with plots	3829	0	654	
+GTEx_v10	QTS000015	QTD000147	GTEx_v10 — brain (amygdala)	exon	bulk	r8	yes, with plots	3600	0	0	
+GTEx_v10	QTS000015	QTD000148	GTEx_v10 — brain (amygdala)	tx	bulk	r8	yes, with plots	2748	0	630	
+GTEx_v10	QTS000015	QTD000149	GTEx_v10 — brain (amygdala)	txrev	bulk	r8	yes, with plots	2900	0	691	
+GTEx_v10	QTS000015	QTD000150	GTEx_v10 — brain (amygdala)	leafcutter	bulk	r8	yes, with plots	1268	0	187	
+GTEx_v10	QTS000015	QTD000151	GTEx_v10 — brain (anterior cingulate cortex)	ge	bulk	r8	yes, with plots	5916	0	968	
+GTEx_v10	QTS000015	QTD000152	GTEx_v10 — brain (anterior cingulate cortex)	exon	bulk	r8	yes, with plots	5431	0	0	
+GTEx_v10	QTS000015	QTD000153	GTEx_v10 — brain (anterior cingulate cortex)	tx	bulk	r8	yes, with plots	4077	0	965	
+GTEx_v10	QTS000015	QTD000154	GTEx_v10 — brain (anterior cingulate cortex)	txrev	bulk	r8	yes, with plots	4234	0	1021	
+GTEx_v10	QTS000015	QTD000155	GTEx_v10 — brain (anterior cingulate cortex)	leafcutter	bulk	r8	yes, with plots	1966	0	292	
+GTEx_v10	QTS000015	QTD000156	GTEx_v10 — brain (caudate)	ge	bulk	r8	yes, with plots	7634	0	1219	
+GTEx_v10	QTS000015	QTD000157	GTEx_v10 — brain (caudate)	exon	bulk	r8	yes, with plots	7093	0	0	
+GTEx_v10	QTS000015	QTD000158	GTEx_v10 — brain (caudate)	tx	bulk	r8	yes, with plots	5073	0	1171	
+GTEx_v10	QTS000015	QTD000159	GTEx_v10 — brain (caudate)	txrev	bulk	r8	yes, with plots	5508	0	1294	
+GTEx_v10	QTS000015	QTD000160	GTEx_v10 — brain (caudate)	leafcutter	bulk	r8	yes, with plots	2603	0	399	
+GTEx_v10	QTS000015	QTD000161	GTEx_v10 — brain (cerebellum)	ge	bulk	r8	yes, with plots	10619	0	1721	
+GTEx_v10	QTS000015	QTD000162	GTEx_v10 — brain (cerebellum)	exon	bulk	r8	yes, with plots	9077	0	0	
+GTEx_v10	QTS000015	QTD000163	GTEx_v10 — brain (cerebellum)	tx	bulk	r8	yes, with plots	6784	0	1565	
+GTEx_v10	QTS000015	QTD000164	GTEx_v10 — brain (cerebellum)	txrev	bulk	r8	yes, with plots	7371	0	1707	
+GTEx_v10	QTS000015	QTD000165	GTEx_v10 — brain (cerebellum)	leafcutter	bulk	r8	yes, with plots	3496	0	535	
+GTEx_v10	QTS000015	QTD000166	GTEx_v10 — brain (cerebellum)	ge	bulk	r8	yes, with plots	10818	0	1761	
+GTEx_v10	QTS000015	QTD000167	GTEx_v10 — brain (cerebellum)	exon	bulk	r8	yes, with plots	8978	0	0	
+GTEx_v10	QTS000015	QTD000168	GTEx_v10 — brain (cerebellum)	tx	bulk	r8	yes, with plots	6882	0	1567	
+GTEx_v10	QTS000015	QTD000169	GTEx_v10 — brain (cerebellum)	txrev	bulk	r8	yes, with plots	7504	0	1741	
+GTEx_v10	QTS000015	QTD000170	GTEx_v10 — brain (cerebellum)	leafcutter	bulk	r8	yes, with plots	3348	0	549	
+GTEx_v10	QTS000015	QTD000171	GTEx_v10 — brain (cortex)	ge	bulk	r8	yes, with plots	7835	0	1249	
+GTEx_v10	QTS000015	QTD000172	GTEx_v10 — brain (cortex)	exon	bulk	r8	yes, with plots	7158	0	0	
+GTEx_v10	QTS000015	QTD000173	GTEx_v10 — brain (cortex)	tx	bulk	r8	yes, with plots	5610	0	1295	
+GTEx_v10	QTS000015	QTD000174	GTEx_v10 — brain (cortex)	txrev	bulk	r8	yes, with plots	5901	0	1332	
+GTEx_v10	QTS000015	QTD000175	GTEx_v10 — brain (cortex)	leafcutter	bulk	r8	yes, with plots	2709	0	399	
+GTEx_v10	QTS000015	QTD000176	GTEx_v10 — brain (DLPFC)	ge	bulk	r8	yes, with plots	7482	0	1219	
+GTEx_v10	QTS000015	QTD000177	GTEx_v10 — brain (DLPFC)	exon	bulk	r8	yes, with plots	6690	0	0	
+GTEx_v10	QTS000015	QTD000178	GTEx_v10 — brain (DLPFC)	tx	bulk	r8	yes, with plots	5175	0	1210	
+GTEx_v10	QTS000015	QTD000179	GTEx_v10 — brain (DLPFC)	txrev	bulk	r8	yes, with plots	5569	0	1300	
+GTEx_v10	QTS000015	QTD000180	GTEx_v10 — brain (DLPFC)	leafcutter	bulk	r8	yes, with plots	2511	0	373	
+GTEx_v10	QTS000015	QTD000181	GTEx_v10 — brain (hippocampus)	ge	bulk	r8	yes, with plots	5238	0	852	
+GTEx_v10	QTS000015	QTD000182	GTEx_v10 — brain (hippocampus)	exon	bulk	r8	yes, with plots	5088	0	0	
+GTEx_v10	QTS000015	QTD000183	GTEx_v10 — brain (hippocampus)	tx	bulk	r8	yes, with plots	3740	0	872	
+GTEx_v10	QTS000015	QTD000184	GTEx_v10 — brain (hippocampus)	txrev	bulk	r8	yes, with plots	3954	0	924	
+GTEx_v10	QTS000015	QTD000185	GTEx_v10 — brain (hippocampus)	leafcutter	bulk	r8	yes, with plots	1937	0	307	
+GTEx_v10	QTS000015	QTD000186	GTEx_v10 — brain (hypothalamus)	ge	bulk	r8	yes, with plots	5457	0	930	
+GTEx_v10	QTS000015	QTD000187	GTEx_v10 — brain (hypothalamus)	exon	bulk	r8	yes, with plots	5635	0	0	
+GTEx_v10	QTS000015	QTD000188	GTEx_v10 — brain (hypothalamus)	tx	bulk	r8	yes, with plots	4277	0	1026	
+GTEx_v10	QTS000015	QTD000189	GTEx_v10 — brain (hypothalamus)	txrev	bulk	r8	yes, with plots	4486	0	1044	
+GTEx_v10	QTS000015	QTD000190	GTEx_v10 — brain (hypothalamus)	leafcutter	bulk	r8	yes, with plots	2213	0	360	
+GTEx_v10	QTS000015	QTD000191	GTEx_v10 — brain (nucleus accumbens)	ge	bulk	r8	yes, with plots	7606	0	1225	
+GTEx_v10	QTS000015	QTD000192	GTEx_v10 — brain (nucleus accumbens)	exon	bulk	r8	yes, with plots	6865	0	0	
+GTEx_v10	QTS000015	QTD000193	GTEx_v10 — brain (nucleus accumbens)	tx	bulk	r8	yes, with plots	4970	0	1175	
+GTEx_v10	QTS000015	QTD000194	GTEx_v10 — brain (nucleus accumbens)	txrev	bulk	r8	yes, with plots	5310	0	1236	
+GTEx_v10	QTS000015	QTD000195	GTEx_v10 — brain (nucleus accumbens)	leafcutter	bulk	r8	yes, with plots	2718	0	391	
+GTEx_v10	QTS000015	QTD000196	GTEx_v10 — brain (putamen)	ge	bulk	r8	yes, with plots	6313	0	1048	
+GTEx_v10	QTS000015	QTD000197	GTEx_v10 — brain (putamen)	exon	bulk	r8	yes, with plots	5665	0	0	
+GTEx_v10	QTS000015	QTD000198	GTEx_v10 — brain (putamen)	tx	bulk	r8	yes, with plots	4008	0	924	
+GTEx_v10	QTS000015	QTD000199	GTEx_v10 — brain (putamen)	txrev	bulk	r8	yes, with plots	4308	0	1062	
+GTEx_v10	QTS000015	QTD000200	GTEx_v10 — brain (putamen)	leafcutter	bulk	r8	yes, with plots	2069	0	297	
+GTEx_v10	QTS000015	QTD000201	GTEx_v10 — brain (spinal cord)	ge	bulk	r8	yes, with plots	5276	0	826	
+GTEx_v10	QTS000015	QTD000202	GTEx_v10 — brain (spinal cord)	exon	bulk	r8	yes, with plots	4828	0	0	
+GTEx_v10	QTS000015	QTD000203	GTEx_v10 — brain (spinal cord)	tx	bulk	r8	yes, with plots	3579	0	834	
+GTEx_v10	QTS000015	QTD000204	GTEx_v10 — brain (spinal cord)	txrev	bulk	r8	yes, with plots	3757	0	872	
+GTEx_v10	QTS000015	QTD000205	GTEx_v10 — brain (spinal cord)	leafcutter	bulk	r8	yes, with plots	1887	0	298	
+GTEx_v10	QTS000015	QTD000206	GTEx_v10 — brain (substantia nigra)	ge	bulk	r8	yes, with plots	3689	0	614	
+GTEx_v10	QTS000015	QTD000207	GTEx_v10 — brain (substantia nigra)	exon	bulk	r8	yes, with plots	3710	0	0	
+GTEx_v10	QTS000015	QTD000208	GTEx_v10 — brain (substantia nigra)	tx	bulk	r8	yes, with plots	2873	0	695	
+GTEx_v10	QTS000015	QTD000209	GTEx_v10 — brain (substantia nigra)	txrev	bulk	r8	yes, with plots	2946	0	704	
+GTEx_v10	QTS000015	QTD000210	GTEx_v10 — brain (substantia nigra)	leafcutter	bulk	r8	yes, with plots	1477	0	236	
+GTEx_v10	QTS000015	QTD000211	GTEx_v10 — breast	ge	bulk	r8	yes, with plots	9642	0	1692	
+GTEx_v10	QTS000015	QTD000212	GTEx_v10 — breast	exon	bulk	r8	yes, with plots	9759	0	0	
+GTEx_v10	QTS000015	QTD000213	GTEx_v10 — breast	tx	bulk	r8	yes, with plots	9301	0	2110	
+GTEx_v10	QTS000015	QTD000214	GTEx_v10 — breast	txrev	bulk	r8	yes, with plots	10714	0	2397	
+GTEx_v10	QTS000015	QTD000215	GTEx_v10 — breast	leafcutter	bulk	r8	yes, with plots	6240	0	1004	
+GTEx_v10	QTS000015	QTD000216	GTEx_v10 — fibroblast	ge	bulk	r8	yes, with plots	15293	0	2469	
+GTEx_v10	QTS000015	QTD000217	GTEx_v10 — fibroblast	exon	bulk	r8	yes, with plots	13144	0	0	
+GTEx_v10	QTS000015	QTD000218	GTEx_v10 — fibroblast	tx	bulk	r8	yes, with plots	11854	0	2576	
+GTEx_v10	QTS000015	QTD000219	GTEx_v10 — fibroblast	txrev	bulk	r8	yes, with plots	14482	0	3003	
+GTEx_v10	QTS000015	QTD000220	GTEx_v10 — fibroblast	leafcutter	bulk	r8	yes, with plots	7075	0	1090	
+GTEx_v10	QTS000015	QTD000221	GTEx_v10 — LCL	ge	bulk	r8	yes, with plots	7900	0	1372	
+GTEx_v10	QTS000015	QTD000222	GTEx_v10 — LCL	exon	bulk	r8	yes, with plots	8334	0	0	
+GTEx_v10	QTS000015	QTD000223	GTEx_v10 — LCL	tx	bulk	r8	yes, with plots	8294	0	1841	
+GTEx_v10	QTS000015	QTD000224	GTEx_v10 — LCL	txrev	bulk	r8	yes, with plots	9935	0	2157	
+GTEx_v10	QTS000015	QTD000225	GTEx_v10 — LCL	leafcutter	bulk	r8	yes, with plots	5515	0	775	
+GTEx_v10	QTS000015	QTD000226	GTEx_v10 — sigmoid colon	ge	bulk	r8	yes, with plots	9567	0	1667	
+GTEx_v10	QTS000015	QTD000227	GTEx_v10 — sigmoid colon	exon	bulk	r8	yes, with plots	8902	0	0	
+GTEx_v10	QTS000015	QTD000228	GTEx_v10 — sigmoid colon	tx	bulk	r8	yes, with plots	8165	0	1892	
+GTEx_v10	QTS000015	QTD000229	GTEx_v10 — sigmoid colon	txrev	bulk	r8	yes, with plots	9211	0	2135	
+GTEx_v10	QTS000015	QTD000230	GTEx_v10 — sigmoid colon	leafcutter	bulk	r8	yes, with plots	5034	0	825	
+GTEx_v10	QTS000015	QTD000231	GTEx_v10 — transverse colon	ge	bulk	r8	yes, with plots	9638	0	1687	
+GTEx_v10	QTS000015	QTD000232	GTEx_v10 — transverse colon	exon	bulk	r8	yes, with plots	9663	0	0	
+GTEx_v10	QTS000015	QTD000233	GTEx_v10 — transverse colon	tx	bulk	r8	yes, with plots	8794	0	2043	
+GTEx_v10	QTS000015	QTD000234	GTEx_v10 — transverse colon	txrev	bulk	r8	yes, with plots	10204	0	2281	
+GTEx_v10	QTS000015	QTD000235	GTEx_v10 — transverse colon	leafcutter	bulk	r8	yes, with plots	5314	0	829	
+GTEx_v10	QTS000015	QTD000236	GTEx_v10 — esophagus (gej)	ge	bulk	r8	yes, with plots	9616	0	1674	
+GTEx_v10	QTS000015	QTD000237	GTEx_v10 — esophagus (gej)	exon	bulk	r8	yes, with plots	8961	0	0	
+GTEx_v10	QTS000015	QTD000238	GTEx_v10 — esophagus (gej)	tx	bulk	r8	yes, with plots	7860	0	1844	
+GTEx_v10	QTS000015	QTD000239	GTEx_v10 — esophagus (gej)	txrev	bulk	r8	yes, with plots	8893	0	1990	
+GTEx_v10	QTS000015	QTD000240	GTEx_v10 — esophagus (gej)	leafcutter	bulk	r8	yes, with plots	4710	0	769	
+GTEx_v10	QTS000015	QTD000241	GTEx_v10 — esophagus (mucosa)	ge	bulk	r8	yes, with plots	12946	0	2212	
+GTEx_v10	QTS000015	QTD000242	GTEx_v10 — esophagus (mucosa)	exon	bulk	r8	yes, with plots	11425	0	0	
+GTEx_v10	QTS000015	QTD000243	GTEx_v10 — esophagus (mucosa)	tx	bulk	r8	yes, with plots	9564	0	2156	
+GTEx_v10	QTS000015	QTD000244	GTEx_v10 — esophagus (mucosa)	txrev	bulk	r8	yes, with plots	11458	0	2494	
+GTEx_v10	QTS000015	QTD000245	GTEx_v10 — esophagus (mucosa)	leafcutter	bulk	r8	yes, with plots	5828	0	906	
+GTEx_v10	QTS000015	QTD000246	GTEx_v10 — esophagus (muscularis)	ge	bulk	r8	yes, with plots	13010	0	2215	
+GTEx_v10	QTS000015	QTD000247	GTEx_v10 — esophagus (muscularis)	exon	bulk	r8	yes, with plots	11773	0	0	
+GTEx_v10	QTS000015	QTD000248	GTEx_v10 — esophagus (muscularis)	tx	bulk	r8	yes, with plots	10196	0	2312	
+GTEx_v10	QTS000015	QTD000249	GTEx_v10 — esophagus (muscularis)	txrev	bulk	r8	yes, with plots	11876	0	2705	
+GTEx_v10	QTS000015	QTD000250	GTEx_v10 — esophagus (muscularis)	leafcutter	bulk	r8	yes, with plots	6168	0	1002	
+GTEx_v10	QTS000015	QTD000251	GTEx_v10 — heart (atrial appendage)	ge	bulk	r8	yes, with plots	9564	0	1593	
+GTEx_v10	QTS000015	QTD000252	GTEx_v10 — heart (atrial appendage)	exon	bulk	r8	yes, with plots	9091	0	0	
+GTEx_v10	QTS000015	QTD000253	GTEx_v10 — heart (atrial appendage)	tx	bulk	r8	yes, with plots	7178	0	1645	
+GTEx_v10	QTS000015	QTD000254	GTEx_v10 — heart (atrial appendage)	txrev	bulk	r8	yes, with plots	8279	0	1837	
+GTEx_v10	QTS000015	QTD000255	GTEx_v10 — heart (atrial appendage)	leafcutter	bulk	r8	yes, with plots	4506	0	686	
+GTEx_v10	QTS000015	QTD000256	GTEx_v10 — heart (left ventricle)	ge	bulk	r8	yes, with plots	8115	0	1359	
+GTEx_v10	QTS000015	QTD000257	GTEx_v10 — heart (left ventricle)	exon	bulk	r8	yes, with plots	7002	0	0	
+GTEx_v10	QTS000015	QTD000258	GTEx_v10 — heart (left ventricle)	tx	bulk	r8	yes, with plots	5162	0	1194	
+GTEx_v10	QTS000015	QTD000259	GTEx_v10 — heart (left ventricle)	txrev	bulk	r8	yes, with plots	6068	0	1359	
+GTEx_v10	QTS000015	QTD000260	GTEx_v10 — heart (left ventricle)	leafcutter	bulk	r8	yes, with plots	3141	0	505	
+GTEx_v10	QTS000015	QTD000261	GTEx_v10 — kidney (cortex)	ge	bulk	r8	yes, with plots	1241	0	215	
+GTEx_v10	QTS000015	QTD000262	GTEx_v10 — kidney (cortex)	exon	bulk	r8	yes, with plots	1614	0	0	
+GTEx_v10	QTS000015	QTD000263	GTEx_v10 — kidney (cortex)	tx	bulk	r8	yes, with plots	1468	0	374	
+GTEx_v10	QTS000015	QTD000264	GTEx_v10 — kidney (cortex)	txrev	bulk	r8	yes, with plots	1566	0	381	
+GTEx_v10	QTS000015	QTD000265	GTEx_v10 — kidney (cortex)	leafcutter	bulk	r8	yes, with plots	963	0	182	
+GTEx_v10	QTS000015	QTD000266	GTEx_v10 — liver	ge	bulk	r8	yes, with plots	4407	0	712	
+GTEx_v10	QTS000015	QTD000267	GTEx_v10 — liver	exon	bulk	r8	yes, with plots	4356	0	0	
+GTEx_v10	QTS000015	QTD000268	GTEx_v10 — liver	tx	bulk	r8	yes, with plots	3555	0	851	
+GTEx_v10	QTS000015	QTD000269	GTEx_v10 — liver	txrev	bulk	r8	yes, with plots	3820	0	914	
+GTEx_v10	QTS000015	QTD000270	GTEx_v10 — liver	leafcutter	bulk	r8	yes, with plots	2261	0	357	
+GTEx_v10	QTS000015	QTD000271	GTEx_v10 — lung	ge	bulk	r8	yes, with plots	11962	0	2044	
+GTEx_v10	QTS000015	QTD000272	GTEx_v10 — lung	exon	bulk	r8	yes, with plots	12091	0	0	
+GTEx_v10	QTS000015	QTD000273	GTEx_v10 — lung	tx	bulk	r8	yes, with plots	10771	0	2379	
+GTEx_v10	QTS000015	QTD000274	GTEx_v10 — lung	txrev	bulk	r8	yes, with plots	12448	0	2744	
+GTEx_v10	QTS000015	QTD000275	GTEx_v10 — lung	leafcutter	bulk	r8	yes, with plots	7230	0	1096	
+GTEx_v10	QTS000015	QTD000276	GTEx_v10 — minor salivary gland	ge	bulk	r8	yes, with plots	3961	0	689	
+GTEx_v10	QTS000015	QTD000277	GTEx_v10 — minor salivary gland	exon	bulk	r8	yes, with plots	4069	0	0	
+GTEx_v10	QTS000015	QTD000278	GTEx_v10 — minor salivary gland	tx	bulk	r8	yes, with plots	3986	0	974	
+GTEx_v10	QTS000015	QTD000279	GTEx_v10 — minor salivary gland	txrev	bulk	r8	yes, with plots	4250	0	1002	
+GTEx_v10	QTS000015	QTD000280	GTEx_v10 — minor salivary gland	leafcutter	bulk	r8	yes, with plots	2398	0	408	
+GTEx_v10	QTS000015	QTD000281	GTEx_v10 — muscle	ge	bulk	r8	yes, with plots	11310	0	1915	
+GTEx_v10	QTS000015	QTD000282	GTEx_v10 — muscle	exon	bulk	r8	yes, with plots	10830	0	0	
+GTEx_v10	QTS000015	QTD000283	GTEx_v10 — muscle	tx	bulk	r8	yes, with plots	9209	0	2085	
+GTEx_v10	QTS000015	QTD000284	GTEx_v10 — muscle	txrev	bulk	r8	yes, with plots	11332	0	2454	
+GTEx_v10	QTS000015	QTD000285	GTEx_v10 — muscle	leafcutter	bulk	r8	yes, with plots	6492	0	979	
+GTEx_v10	QTS000015	QTD000286	GTEx_v10 — tibial nerve	ge	bulk	r8	yes, with plots	18818	0	3083	
+GTEx_v10	QTS000015	QTD000287	GTEx_v10 — tibial nerve	exon	bulk	r8	yes, with plots	16150	0	0	
+GTEx_v10	QTS000015	QTD000288	GTEx_v10 — tibial nerve	tx	bulk	r8	yes, with plots	13974	0	3061	
+GTEx_v10	QTS000015	QTD000289	GTEx_v10 — tibial nerve	txrev	bulk	r8	yes, with plots	16523	0	3603	
+GTEx_v10	QTS000015	QTD000290	GTEx_v10 — tibial nerve	leafcutter	bulk	r8	yes, with plots	8682	0	1328	
+GTEx_v10	QTS000015	QTD000291	GTEx_v10 — ovary	ge	bulk	r8	yes, with plots	4076	0	728	
+GTEx_v10	QTS000015	QTD000292	GTEx_v10 — ovary	exon	bulk	r8	yes, with plots	4445	0	0	
+GTEx_v10	QTS000015	QTD000293	GTEx_v10 — ovary	tx	bulk	r8	yes, with plots	4080	0	1003	
+GTEx_v10	QTS000015	QTD000294	GTEx_v10 — ovary	txrev	bulk	r8	yes, with plots	4175	0	992	
+GTEx_v10	QTS000015	QTD000295	GTEx_v10 — ovary	leafcutter	bulk	r8	yes, with plots	2671	0	452	
+GTEx_v10	QTS000015	QTD000296	GTEx_v10 — pancreas	ge	bulk	r8	yes, with plots	8444	0	1440	
+GTEx_v10	QTS000015	QTD000297	GTEx_v10 — pancreas	exon	bulk	r8	yes, with plots	7200	0	0	
+GTEx_v10	QTS000015	QTD000298	GTEx_v10 — pancreas	tx	bulk	r8	yes, with plots	5602	0	1334	
+GTEx_v10	QTS000015	QTD000299	GTEx_v10 — pancreas	txrev	bulk	r8	yes, with plots	6488	0	1490	
+GTEx_v10	QTS000015	QTD000300	GTEx_v10 — pancreas	leafcutter	bulk	r8	yes, with plots	3096	0	516	
+GTEx_v10	QTS000015	QTD000301	GTEx_v10 — pituitary	ge	bulk	r8	yes, with plots	2136	0	314	
+GTEx_v10	QTS000015	QTD000302	GTEx_v10 — pituitary	exon	bulk	r8	yes, with plots	8464	0	0	
+GTEx_v10	QTS000015	QTD000303	GTEx_v10 — pituitary	tx	bulk	r8	yes, with plots	7279	0	1683	
+GTEx_v10	QTS000015	QTD000304	GTEx_v10 — pituitary	txrev	bulk	r8	yes, with plots	7944	0	1808	
+GTEx_v10	QTS000015	QTD000305	GTEx_v10 — pituitary	leafcutter	bulk	r8	yes, with plots	4611	0	723	
+GTEx_v10	QTS000015	QTD000306	GTEx_v10 — prostate	ge	bulk	r8	yes, with plots	5774	0	1022	
+GTEx_v10	QTS000015	QTD000307	GTEx_v10 — prostate	exon	bulk	r8	yes, with plots	6189	0	0	
+GTEx_v10	QTS000015	QTD000308	GTEx_v10 — prostate	tx	bulk	r8	yes, with plots	5868	0	1407	
+GTEx_v10	QTS000015	QTD000309	GTEx_v10 — prostate	txrev	bulk	r8	yes, with plots	6239	0	1464	
+GTEx_v10	QTS000015	QTD000310	GTEx_v10 — prostate	leafcutter	bulk	r8	yes, with plots	3907	0	638	
+GTEx_v10	QTS000015	QTD000311	GTEx_v10 — skin (suprapubic)	ge	bulk	r8	yes, with plots	13817	0	2332	
+GTEx_v10	QTS000015	QTD000312	GTEx_v10 — skin (suprapubic)	exon	bulk	r8	yes, with plots	12426	0	0	
+GTEx_v10	QTS000015	QTD000313	GTEx_v10 — skin (suprapubic)	tx	bulk	r8	yes, with plots	10985	0	2428	
+GTEx_v10	QTS000015	QTD000314	GTEx_v10 — skin (suprapubic)	txrev	bulk	r8	yes, with plots	12972	0	2860	
+GTEx_v10	QTS000015	QTD000315	GTEx_v10 — skin (suprapubic)	leafcutter	bulk	r8	yes, with plots	7304	0	1093	
+GTEx_v10	QTS000015	QTD000316	GTEx_v10 — skin	ge	bulk	r8	yes, with plots	15821	0	2610	
+GTEx_v10	QTS000015	QTD000317	GTEx_v10 — skin	exon	bulk	r8	yes, with plots	14346	0	0	
+GTEx_v10	QTS000015	QTD000318	GTEx_v10 — skin	tx	bulk	r8	yes, with plots	12740	0	2765	
+GTEx_v10	QTS000015	QTD000319	GTEx_v10 — skin	txrev	bulk	r8	yes, with plots	15254	0	3245	
+GTEx_v10	QTS000015	QTD000320	GTEx_v10 — skin	leafcutter	bulk	r8	yes, with plots	8517	0	1238	
+GTEx_v10	QTS000015	QTD000321	GTEx_v10 — small intestine	ge	bulk	r8	yes, with plots	4139	0	752	
+GTEx_v10	QTS000015	QTD000322	GTEx_v10 — small intestine	exon	bulk	r8	yes, with plots	4531	0	0	
+GTEx_v10	QTS000015	QTD000323	GTEx_v10 — small intestine	tx	bulk	r8	yes, with plots	4556	0	1099	
+GTEx_v10	QTS000015	QTD000324	GTEx_v10 — small intestine	txrev	bulk	r8	yes, with plots	4856	0	1136	
+GTEx_v10	QTS000015	QTD000325	GTEx_v10 — small intestine	leafcutter	bulk	r8	yes, with plots	2701	0	412	
+GTEx_v10	QTS000015	QTD000326	GTEx_v10 — spleen	ge	bulk	r8	yes, with plots	8441	0	1360	
+GTEx_v10	QTS000015	QTD000327	GTEx_v10 — spleen	exon	bulk	r8	yes, with plots	8035	0	0	
+GTEx_v10	QTS000015	QTD000328	GTEx_v10 — spleen	tx	bulk	r8	yes, with plots	6931	0	1613	
+GTEx_v10	QTS000015	QTD000329	GTEx_v10 — spleen	txrev	bulk	r8	yes, with plots	7530	0	1670	
+GTEx_v10	QTS000015	QTD000330	GTEx_v10 — spleen	leafcutter	bulk	r8	yes, with plots	4179	0	656	
+GTEx_v10	QTS000015	QTD000331	GTEx_v10 — stomach	ge	bulk	r8	yes, with plots	7377	0	1307	
+GTEx_v10	QTS000015	QTD000332	GTEx_v10 — stomach	exon	bulk	r8	yes, with plots	7218	0	0	
+GTEx_v10	QTS000015	QTD000333	GTEx_v10 — stomach	tx	bulk	r8	yes, with plots	6462	0	1501	
+GTEx_v10	QTS000015	QTD000334	GTEx_v10 — stomach	txrev	bulk	r8	yes, with plots	7329	0	1674	
+GTEx_v10	QTS000015	QTD000335	GTEx_v10 — stomach	leafcutter	bulk	r8	yes, with plots	3755	0	583	
+GTEx_v10	QTS000015	QTD000336	GTEx_v10 — testis	ge	bulk	r8	yes, with plots	17257	0	2453	
+GTEx_v10	QTS000015	QTD000337	GTEx_v10 — testis	exon	bulk	r8	yes, with plots	17308	0	0	
+GTEx_v10	QTS000015	QTD000338	GTEx_v10 — testis	tx	bulk	r8	yes, with plots	14703	0	3065	
+GTEx_v10	QTS000015	QTD000339	GTEx_v10 — testis	txrev	bulk	r8	yes, with plots	15307	0	3351	
+GTEx_v10	QTS000015	QTD000340	GTEx_v10 — testis	leafcutter	bulk	r8	yes, with plots	14577	0	1761	
+GTEx_v10	QTS000015	QTD000341	GTEx_v10 — thyroid	ge	bulk	r8	yes, with plots	17645	0	2910	
+GTEx_v10	QTS000015	QTD000342	GTEx_v10 — thyroid	exon	bulk	r8	yes, with plots	15883	0	0	
+GTEx_v10	QTS000015	QTD000343	GTEx_v10 — thyroid	tx	bulk	r8	yes, with plots	13534	0	3077	
+GTEx_v10	QTS000015	QTD000344	GTEx_v10 — thyroid	txrev	bulk	r8	yes, with plots	16048	0	3590	
+GTEx_v10	QTS000015	QTD000345	GTEx_v10 — thyroid	leafcutter	bulk	r8	yes, with plots	8795	0	1281	
+GTEx_v10	QTS000015	QTD000346	GTEx_v10 — uterus	ge	bulk	r8	yes, with plots	2717	0	495	
+GTEx_v10	QTS000015	QTD000347	GTEx_v10 — uterus	exon	bulk	r8	yes, with plots	3133	0	0	
+GTEx_v10	QTS000015	QTD000348	GTEx_v10 — uterus	tx	bulk	r8	yes, with plots	3208	0	792	
+GTEx_v10	QTS000015	QTD000349	GTEx_v10 — uterus	txrev	bulk	r8	yes, with plots	3369	0	772	
+GTEx_v10	QTS000015	QTD000350	GTEx_v10 — uterus	leafcutter	bulk	r8	yes, with plots	2011	0	354	
+GTEx_v10	QTS000015	QTD000351	GTEx_v10 — vagina	ge	bulk	r8	yes, with plots	2459	0	454	
+GTEx_v10	QTS000015	QTD000352	GTEx_v10 — vagina	exon	bulk	r8	yes, with plots	2767	0	0	
+GTEx_v10	QTS000015	QTD000353	GTEx_v10 — vagina	tx	bulk	r8	yes, with plots	3128	0	778	
+GTEx_v10	QTS000015	QTD000354	GTEx_v10 — vagina	txrev	bulk	r8	yes, with plots	3309	0	796	
+GTEx_v10	QTS000015	QTD000355	GTEx_v10 — vagina	leafcutter	bulk	r8	yes, with plots	1979	0	358	
+GTEx_v10	QTS000015	QTD000356	GTEx_v10 — blood	ge	bulk	r8	yes, with plots	11067	0	1891	
+GTEx_v10	QTS000015	QTD000357	GTEx_v10 — blood	exon	bulk	r8	yes, with plots	9578	0	0	
+GTEx_v10	QTS000015	QTD000358	GTEx_v10 — blood	tx	bulk	r8	yes, with plots	6660	0	1435	
+GTEx_v10	QTS000015	QTD000359	GTEx_v10 — blood	txrev	bulk	r8	yes, with plots	8150	0	1721	
+GTEx_v10	QTS000015	QTD000360	GTEx_v10 — blood	leafcutter	bulk	r8	yes, with plots	4555	0	677	
+GTEx_v10	QTS000015	QTD000951	GTEx_v10 — adipose	majiq	bulk	r8	yes, with plots	23447	6	6951	6 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000952	GTEx_v10 — adipose (visceral)	majiq	bulk	r8	yes, with plots	16545	1	5045	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000953	GTEx_v10 — adrenal gland	majiq	bulk	r8	yes, with plots	8396	1	2663	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000954	GTEx_v10 — artery (aorta)	majiq	bulk	r8	yes, with plots	14964	4	4396	4 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000955	GTEx_v10 — artery (coronary)	majiq	bulk	r8	yes, with plots	7433	2	2253	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000956	GTEx_v10 — artery (tibial)	majiq	bulk	r8	yes, with plots	20789	5	5888	5 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000957	GTEx_v10 — brain (amygdala)	majiq	bulk	r8	yes, with plots	2787	0	906	
+GTEx_v10	QTS000015	QTD000958	GTEx_v10 — brain (anterior cingulate cortex)	majiq	bulk	r8	yes, with plots	4248	1	1441	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000959	GTEx_v10 — brain (caudate)	majiq	bulk	r8	yes, with plots	6011	2	1925	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000960	GTEx_v10 — brain (cerebellum)	majiq	bulk	r8	yes, with plots	13001	3	4135	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000961	GTEx_v10 — brain (cerebellum)	majiq	bulk	r8	yes, with plots	13455	3	4346	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000962	GTEx_v10 — brain (cortex)	majiq	bulk	r8	yes, with plots	6877	2	2221	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000963	GTEx_v10 — brain (DLPFC)	majiq	bulk	r8	yes, with plots	6106	0	1982	
+GTEx_v10	QTS000015	QTD000964	GTEx_v10 — brain (hippocampus)	majiq	bulk	r8	yes, with plots	4060	0	1373	
+GTEx_v10	QTS000015	QTD000965	GTEx_v10 — brain (hypothalamus)	majiq	bulk	r8	yes, with plots	4730	2	1609	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000966	GTEx_v10 — brain (nucleus accumbens)	majiq	bulk	r8	yes, with plots	6035	2	1930	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000967	GTEx_v10 — brain (putamen)	majiq	bulk	r8	yes, with plots	4381	0	1450	
+GTEx_v10	QTS000015	QTD000968	GTEx_v10 — brain (spinal cord)	majiq	bulk	r8	yes, with plots	4326	0	1341	
+GTEx_v10	QTS000015	QTD000969	GTEx_v10 — brain (substantia nigra)	majiq	bulk	r8	yes, with plots	3077	0	1000	
+GTEx_v10	QTS000015	QTD000970	GTEx_v10 — breast	majiq	bulk	r8	yes, with plots	16603	3	5049	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000971	GTEx_v10 — fibroblast	majiq	bulk	r8	yes, with plots	21843	1	5926	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000972	GTEx_v10 — LCL	majiq	bulk	r8	yes, with plots	17184	5	4765	5 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000973	GTEx_v10 — sigmoid colon	majiq	bulk	r8	yes, with plots	13294	1	4122	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000974	GTEx_v10 — transverse colon	majiq	bulk	r8	yes, with plots	14460	1	4277	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000975	GTEx_v10 — esophagus (gej)	majiq	bulk	r8	yes, with plots	12505	1	3931	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000976	GTEx_v10 — esophagus (mucosa)	majiq	bulk	r8	yes, with plots	16702	4	4934	4 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000977	GTEx_v10 — esophagus (muscularis)	majiq	bulk	r8	yes, with plots	16848	3	5103	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000978	GTEx_v10 — heart (atrial appendage)	majiq	bulk	r8	yes, with plots	11122	1	3310	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000979	GTEx_v10 — heart (left ventricle)	majiq	bulk	r8	yes, with plots	7484	2	2262	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000980	GTEx_v10 — kidney (cortex)	majiq	bulk	r8	yes, with plots	2000	0	585	
+GTEx_v10	QTS000015	QTD000981	GTEx_v10 — liver	majiq	bulk	r8	yes, with plots	6020	2	1788	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000982	GTEx_v10 — lung	majiq	bulk	r8	yes, with plots	19343	1	5683	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000983	GTEx_v10 — minor salivary gland	majiq	bulk	r8	yes, with plots	5750	0	1808	
+GTEx_v10	QTS000015	QTD000984	GTEx_v10 — muscle	majiq	bulk	r8	yes, with plots	18088	4	4952	4 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000985	GTEx_v10 — tibial nerve	majiq	bulk	r8	yes, with plots	26918	7	8092	7 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000986	GTEx_v10 — ovary	majiq	bulk	r8	yes, with plots	6741	3	2309	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000987	GTEx_v10 — pancreas	majiq	bulk	r8	yes, with plots	8723	1	2805	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000988	GTEx_v10 — pituitary	majiq	bulk	r8	yes, with plots	12217	0	4144	
+GTEx_v10	QTS000015	QTD000989	GTEx_v10 — prostate	majiq	bulk	r8	yes, with plots	9363	0	3002	
+GTEx_v10	QTS000015	QTD000990	GTEx_v10 — skin (suprapubic)	majiq	bulk	r8	yes, with plots	20299	3	5702	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000991	GTEx_v10 — skin	majiq	bulk	r8	yes, with plots	23664	1	6651	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000992	GTEx_v10 — small intestine	majiq	bulk	r8	yes, with plots	6941	0	2117	
+GTEx_v10	QTS000015	QTD000993	GTEx_v10 — spleen	majiq	bulk	r8	yes, with plots	11848	1	3537	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000994	GTEx_v10 — stomach	majiq	bulk	r8	yes, with plots	9235	0	2850	
+GTEx_v10	QTS000015	QTD000995	GTEx_v10 — testis	majiq	bulk	r8	yes, with plots	31789	1	9421	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000996	GTEx_v10 — thyroid	majiq	bulk	r8	yes, with plots	28242	3	8418	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000997	GTEx_v10 — uterus	majiq	bulk	r8	yes, with plots	4950	1	1567	1 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000998	GTEx_v10 — vagina	majiq	bulk	r8	yes, with plots	4371	2	1401	2 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+GTEx_v10	QTS000015	QTD000999	GTEx_v10 — blood	majiq	bulk	r8	yes, with plots	16647	3	4550	3 credible sets have no plot and are shown without one (the junctions are probably missing from the majiq phenotype metadata)
+HipSci	QTS000016	QTD000361	HipSci — iPSC	ge	bulk	r8	yes, with plots	7594	0	1176	
+HipSci	QTS000016	QTD000362	HipSci — iPSC	exon	bulk	r8	yes, with plots	7565	0	0	
+HipSci	QTS000016	QTD000363	HipSci — iPSC	tx	bulk	r8	yes, with plots	6024	0	1345	
+HipSci	QTS000016	QTD000364	HipSci — iPSC	txrev	bulk	r8	yes, with plots	7030	0	1455	
+HipSci	QTS000016	QTD000365	HipSci — iPSC	leafcutter	bulk	r8	yes, with plots	4584	0	649	
+HipSci	QTS000016	QTD001235	HipSci — iPSC	majiq	bulk	r8	yes, with plots	11339	0	2574	
+iPSCORE	QTS000017	QTD000366	iPSCORE — iPSC	ge	bulk	r8	yes, with plots	1802	0	293	
+iPSCORE	QTS000017	QTD000367	iPSCORE — iPSC	exon	bulk	r8	yes, with plots	1567	0	0	
+iPSCORE	QTS000017	QTD000368	iPSCORE — iPSC	tx	bulk	r8	yes, with plots	1215	0	258	
+iPSCORE	QTS000017	QTD000369	iPSCORE — iPSC	txrev	bulk	r8	yes, with plots	1366	0	275	
+iPSCORE	QTS000017	QTD000370	iPSCORE — iPSC	leafcutter	bulk	r8	yes, with plots	908	0	130	
+iPSCORE	QTS000017	QTD001236	iPSCORE — iPSC	majiq	bulk	r8	yes, with plots	1780	0	383	
+Kasela_2017	QTS000018	QTD000371	Kasela_2017 — CD4+ T cell	microarray	bulk	r8	yes, without plots	2742	2742		no plots by design (microarray, bulk)
+Kasela_2017	QTS000018	QTD000372	Kasela_2017 — CD8+ T cell	microarray	bulk	r8	yes, without plots	1781	1781		no plots by design (microarray, bulk)
+Lepik_2017	QTS000019	QTD000373	Lepik_2017 — blood	ge	bulk	r8	yes, with plots	12867	0	2058	
+Lepik_2017	QTS000019	QTD000374	Lepik_2017 — blood	exon	bulk	r8	yes, with plots	8564	0	0	
+Lepik_2017	QTS000019	QTD000375	Lepik_2017 — blood	tx	bulk	r8	yes, with plots	5367	0	1169	
+Lepik_2017	QTS000019	QTD000376	Lepik_2017 — blood	txrev	bulk	r8	yes, with plots	6328	0	1318	
+Lepik_2017	QTS000019	QTD000377	Lepik_2017 — blood	leafcutter	bulk	r8	yes, with plots	2345	0	346	
+Lepik_2017	QTS000019	QTD001237	Lepik_2017 — blood	majiq	bulk	r8	yes, with plots	6307	0	1676	
+Naranbhai_2015	QTS000020	QTD000378	Naranbhai_2015 — neutrophil	microarray	bulk	r8	yes, without plots	1359	1359		no plots by design (microarray, bulk)
+Nedelec_2016	QTS000021	QTD000379	Nedelec_2016 — macrophage (Listeria_5h)	ge	bulk	r8	yes, with plots	3641	0	565	
+Nedelec_2016	QTS000021	QTD000380	Nedelec_2016 — macrophage (Listeria_5h)	exon	bulk	r8	yes, with plots	2238	0	0	
+Nedelec_2016	QTS000021	QTD000381	Nedelec_2016 — macrophage (Listeria_5h)	tx	bulk	r8	yes, with plots	1794	0	435	
+Nedelec_2016	QTS000021	QTD000382	Nedelec_2016 — macrophage (Listeria_5h)	txrev	bulk	r8	yes, with plots	2015	0	460	
+Nedelec_2016	QTS000021	QTD000383	Nedelec_2016 — macrophage (Listeria_5h)	leafcutter	bulk	r8	yes, with plots	850	0	132	
+Nedelec_2016	QTS000021	QTD000384	Nedelec_2016 — macrophage	ge	bulk	r8	yes, with plots	4100	0	632	
+Nedelec_2016	QTS000021	QTD000385	Nedelec_2016 — macrophage	exon	bulk	r8	yes, with plots	2570	0	0	
+Nedelec_2016	QTS000021	QTD000386	Nedelec_2016 — macrophage	tx	bulk	r8	yes, with plots	2050	0	465	
+Nedelec_2016	QTS000021	QTD000387	Nedelec_2016 — macrophage	txrev	bulk	r8	yes, with plots	2176	0	474	
+Nedelec_2016	QTS000021	QTD000388	Nedelec_2016 — macrophage	leafcutter	bulk	r8	yes, with plots	928	0	159	
+Nedelec_2016	QTS000021	QTD000389	Nedelec_2016 — macrophage (Salmonella_5h)	ge	bulk	r8	yes, with plots	3686	0	549	
+Nedelec_2016	QTS000021	QTD000390	Nedelec_2016 — macrophage (Salmonella_5h)	exon	bulk	r8	yes, with plots	1976	0	0	
+Nedelec_2016	QTS000021	QTD000391	Nedelec_2016 — macrophage (Salmonella_5h)	tx	bulk	r8	yes, with plots	1571	0	354	
+Nedelec_2016	QTS000021	QTD000392	Nedelec_2016 — macrophage (Salmonella_5h)	txrev	bulk	r8	yes, with plots	1949	0	408	
+Nedelec_2016	QTS000021	QTD000393	Nedelec_2016 — macrophage (Salmonella_5h)	leafcutter	bulk	r8	yes, with plots	967	0	132	
+Nedelec_2016	QTS000021	QTD001238	Nedelec_2016 — macrophage (Listeria_5h)	majiq	bulk	r8	yes, with plots	2373	0	529	
+Nedelec_2016	QTS000021	QTD001239	Nedelec_2016 — macrophage	majiq	bulk	r8	yes, with plots	2605	0	585	
+Nedelec_2016	QTS000021	QTD001240	Nedelec_2016 — macrophage (Salmonella_5h)	majiq	bulk	r8	yes, with plots	2523	0	504	
+Peng_2018	QTS000022	QTD000394	Peng_2018 — placenta	ge	bulk	r8	yes, with plots	2558	0	392	
+Peng_2018	QTS000022	QTD000395	Peng_2018 — placenta	exon	bulk	r8	yes, with plots	1424	0	0	
+Peng_2018	QTS000022	QTD000396	Peng_2018 — placenta	tx	bulk	r8	yes, with plots	459	0	98	
+Peng_2018	QTS000022	QTD000397	Peng_2018 — placenta	txrev	bulk	r8	yes, with plots	619	0	134	
+Peng_2018	QTS000022	QTD000398	Peng_2018 — placenta	leafcutter	bulk	r8	yes, with plots	213	0	38	
+Peng_2018	QTS000022	QTD001241	Peng_2018 — placenta	majiq	bulk	r8	yes, with plots	438	0	75	
+PhLiPS	QTS000023	QTD000399	PhLiPS — iPSC	ge	bulk	r8	yes, with plots	1203	0	173	
+PhLiPS	QTS000023	QTD000400	PhLiPS — iPSC	exon	bulk	r8	yes, with plots	1279	0	0	
+PhLiPS	QTS000023	QTD000401	PhLiPS — iPSC	tx	bulk	r8	yes, with plots	1485	0	324	
+PhLiPS	QTS000023	QTD000402	PhLiPS — iPSC	txrev	bulk	r8	yes, with plots	1420	0	306	
+PhLiPS	QTS000023	QTD000403	PhLiPS — iPSC	leafcutter	bulk	r8	yes, with plots	1028	0	136	
+PhLiPS	QTS000023	QTD000404	PhLiPS — hepatocyte	ge	bulk	r8	yes, with plots	555	0	91	
+PhLiPS	QTS000023	QTD000405	PhLiPS — hepatocyte	exon	bulk	r8	yes, with plots	639	0	0	
+PhLiPS	QTS000023	QTD000406	PhLiPS — hepatocyte	tx	bulk	r8	yes, with plots	1185	0	280	
+PhLiPS	QTS000023	QTD000407	PhLiPS — hepatocyte	txrev	bulk	r8	yes, with plots	1132	0	244	
+PhLiPS	QTS000023	QTD000408	PhLiPS — hepatocyte	leafcutter	bulk	r8	yes, with plots	730	0	113	
+PhLiPS	QTS000023	QTD001242	PhLiPS — iPSC	majiq	bulk	r8	yes, with plots	2910	0	571	
+PhLiPS	QTS000023	QTD001243	PhLiPS — hepatocyte	majiq	bulk	r8	yes, with plots	2001	0	476	
+Quach_2016	QTS000024	QTD000409	Quach_2016 — monocyte	ge	bulk	r8	yes, with plots	8685	0	1362	
+Quach_2016	QTS000024	QTD000410	Quach_2016 — monocyte	exon	bulk	r8	yes, with plots	5234	0	0	
+Quach_2016	QTS000024	QTD000412	Quach_2016 — monocyte	txrev	bulk	r8	yes, with plots	4439	0	914	
+Quach_2016	QTS000024	QTD000413	Quach_2016 — monocyte	leafcutter	bulk	r8	yes, with plots	1852	0	274	
+Quach_2016	QTS000024	QTD000414	Quach_2016 — monocyte (LPS_6h)	ge	bulk	r8	yes, with plots	7555	0	1132	
+Quach_2016	QTS000024	QTD000415	Quach_2016 — monocyte (LPS_6h)	exon	bulk	r8	yes, with plots	4517	0	0	
+Quach_2016	QTS000024	QTD000417	Quach_2016 — monocyte (LPS_6h)	txrev	bulk	r8	yes, with plots	3617	0	729	
+Quach_2016	QTS000024	QTD000418	Quach_2016 — monocyte (LPS_6h)	leafcutter	bulk	r8	yes, with plots	1823	0	239	
+Quach_2016	QTS000024	QTD000419	Quach_2016 — monocyte (Pam3CSK4_6h)	ge	bulk	r8	yes, with plots	8088	0	1202	
+Quach_2016	QTS000024	QTD000420	Quach_2016 — monocyte (Pam3CSK4_6h)	exon	bulk	r8	yes, with plots	4985	0	0	
+Quach_2016	QTS000024	QTD000422	Quach_2016 — monocyte (Pam3CSK4_6h)	txrev	bulk	r8	yes, with plots	3903	0	785	
+Quach_2016	QTS000024	QTD000423	Quach_2016 — monocyte (Pam3CSK4_6h)	leafcutter	bulk	r8	yes, with plots	2016	0	252	
+Quach_2016	QTS000024	QTD000424	Quach_2016 — monocyte (R848_6h)	ge	bulk	r8	yes, with plots	7303	0	1060	
+Quach_2016	QTS000024	QTD000425	Quach_2016 — monocyte (R848_6h)	exon	bulk	r8	yes, with plots	4320	0	0	
+Quach_2016	QTS000024	QTD000427	Quach_2016 — monocyte (R848_6h)	txrev	bulk	r8	yes, with plots	3431	0	665	
+Quach_2016	QTS000024	QTD000428	Quach_2016 — monocyte (R848_6h)	leafcutter	bulk	r8	yes, with plots	1998	0	236	
+Quach_2016	QTS000024	QTD000429	Quach_2016 — monocyte (Influenza_6h)	ge	bulk	r8	yes, with plots	7258	0	1044	
+Quach_2016	QTS000024	QTD000430	Quach_2016 — monocyte (Influenza_6h)	exon	bulk	r8	yes, with plots	4116	0	0	
+Quach_2016	QTS000024	QTD000432	Quach_2016 — monocyte (Influenza_6h)	txrev	bulk	r8	yes, with plots	2997	0	605	
+Quach_2016	QTS000024	QTD000433	Quach_2016 — monocyte (Influenza_6h)	leafcutter	bulk	r8	yes, with plots	1872	0	218	
+Quach_2016	QTS000024	QTD001215	Quach_2016 — monocyte	majiq	bulk	r8	yes, with plots	7187	0	1590	
+Quach_2016	QTS000024	QTD001216	Quach_2016 — monocyte (LPS_6h)	majiq	bulk	r8	yes, with plots	6579	0	1234	
+Quach_2016	QTS000024	QTD001217	Quach_2016 — monocyte (Pam3CSK4_6h)	majiq	bulk	r8	yes, with plots	7068	0	1347	
+Quach_2016	QTS000024	QTD001218	Quach_2016 — monocyte (R848_6h)	majiq	bulk	r8	yes, with plots	6753	0	1188	
+Quach_2016	QTS000024	QTD001219	Quach_2016 — monocyte (Influenza_6h)	majiq	bulk	r8	yes, with plots	6603	0	1106	
+ROSMAP	QTS000025	QTD000434	ROSMAP — brain (DLPFC)	ge	bulk	r8	yes, with plots	14429	0	2351	
+ROSMAP	QTS000025	QTD000435	ROSMAP — brain (DLPFC)	exon	bulk	r8	yes, with plots	12015	0	0	
+ROSMAP	QTS000025	QTD000436	ROSMAP — brain (DLPFC)	tx	bulk	r8	yes, with plots	8450	0	1859	
+ROSMAP	QTS000025	QTD000437	ROSMAP — brain (DLPFC)	txrev	bulk	r8	yes, with plots	8848	0	2020	
+ROSMAP	QTS000025	QTD000438	ROSMAP — brain (DLPFC)	leafcutter	bulk	r8	yes, with plots	4514	0	678	
+ROSMAP	QTS000025	QTD001244	ROSMAP — brain (DLPFC)	majiq	bulk	r8	yes, with plots	13069	0	3522	
+Schmiedel_2018	QTS000026	QTD000439	Schmiedel_2018 — Tfh cell	ge	bulk	r8	yes, with plots	2417	0	426	
+Schmiedel_2018	QTS000026	QTD000440	Schmiedel_2018 — Tfh cell	exon	bulk	r8	yes, with plots	927	0	0	
+Schmiedel_2018	QTS000026	QTD000441	Schmiedel_2018 — Tfh cell	tx	bulk	r8	yes, with plots	664	0	146	
+Schmiedel_2018	QTS000026	QTD000442	Schmiedel_2018 — Tfh cell	txrev	bulk	r8	yes, with plots	720	0	170	
+Schmiedel_2018	QTS000026	QTD000443	Schmiedel_2018 — Tfh cell	leafcutter	bulk	r8	yes, with plots	100	0	22	
+Schmiedel_2018	QTS000026	QTD000444	Schmiedel_2018 — Th17 cell	ge	bulk	r8	yes, with plots	2696	0	490	
+Schmiedel_2018	QTS000026	QTD000445	Schmiedel_2018 — Th17 cell	exon	bulk	r8	yes, with plots	1249	0	0	
+Schmiedel_2018	QTS000026	QTD000446	Schmiedel_2018 — Th17 cell	tx	bulk	r8	yes, with plots	838	0	195	
+Schmiedel_2018	QTS000026	QTD000447	Schmiedel_2018 — Th17 cell	txrev	bulk	r8	yes, with plots	870	0	192	
+Schmiedel_2018	QTS000026	QTD000448	Schmiedel_2018 — Th17 cell	leafcutter	bulk	r8	yes, with plots	128	0	31	
+Schmiedel_2018	QTS000026	QTD000449	Schmiedel_2018 — Th1 cell	ge	bulk	r8	yes, with plots	1962	0	372	
+Schmiedel_2018	QTS000026	QTD000450	Schmiedel_2018 — Th1 cell	exon	bulk	r8	yes, with plots	863	0	0	
+Schmiedel_2018	QTS000026	QTD000451	Schmiedel_2018 — Th1 cell	tx	bulk	r8	yes, with plots	605	0	142	
+Schmiedel_2018	QTS000026	QTD000452	Schmiedel_2018 — Th1 cell	txrev	bulk	r8	yes, with plots	641	0	146	
+Schmiedel_2018	QTS000026	QTD000453	Schmiedel_2018 — Th1 cell	leafcutter	bulk	r8	yes, with plots	88	0	15	
+Schmiedel_2018	QTS000026	QTD000454	Schmiedel_2018 — Th2 cell	ge	bulk	r8	yes, with plots	2431	0	428	
+Schmiedel_2018	QTS000026	QTD000455	Schmiedel_2018 — Th2 cell	exon	bulk	r8	yes, with plots	971	0	0	
+Schmiedel_2018	QTS000026	QTD000456	Schmiedel_2018 — Th2 cell	tx	bulk	r8	yes, with plots	712	0	167	
+Schmiedel_2018	QTS000026	QTD000457	Schmiedel_2018 — Th2 cell	txrev	bulk	r8	yes, with plots	764	0	160	
+Schmiedel_2018	QTS000026	QTD000458	Schmiedel_2018 — Th2 cell	leafcutter	bulk	r8	yes, with plots	102	0	19	
+Schmiedel_2018	QTS000026	QTD000459	Schmiedel_2018 — Th17 cell	ge	bulk	r8	yes, with plots	2491	0	444	
+Schmiedel_2018	QTS000026	QTD000460	Schmiedel_2018 — Th17 cell	exon	bulk	r8	yes, with plots	1102	0	0	
+Schmiedel_2018	QTS000026	QTD000461	Schmiedel_2018 — Th17 cell	tx	bulk	r8	yes, with plots	750	0	159	
+Schmiedel_2018	QTS000026	QTD000462	Schmiedel_2018 — Th17 cell	txrev	bulk	r8	yes, with plots	800	0	166	
+Schmiedel_2018	QTS000026	QTD000463	Schmiedel_2018 — Th17 cell	leafcutter	bulk	r8	yes, with plots	114	0	21	
+Schmiedel_2018	QTS000026	QTD000464	Schmiedel_2018 — Treg naive	ge	bulk	r8	yes, with plots	2391	0	413	
+Schmiedel_2018	QTS000026	QTD000465	Schmiedel_2018 — Treg naive	exon	bulk	r8	yes, with plots	974	0	0	
+Schmiedel_2018	QTS000026	QTD000466	Schmiedel_2018 — Treg naive	tx	bulk	r8	yes, with plots	691	0	173	
+Schmiedel_2018	QTS000026	QTD000467	Schmiedel_2018 — Treg naive	txrev	bulk	r8	yes, with plots	759	0	167	
+Schmiedel_2018	QTS000026	QTD000468	Schmiedel_2018 — Treg naive	leafcutter	bulk	r8	yes, with plots	132	0	17	
+Schmiedel_2018	QTS000026	QTD000469	Schmiedel_2018 — Treg memory	ge	bulk	r8	yes, with plots	2391	0	431	
+Schmiedel_2018	QTS000026	QTD000470	Schmiedel_2018 — Treg memory	exon	bulk	r8	yes, with plots	964	0	0	
+Schmiedel_2018	QTS000026	QTD000471	Schmiedel_2018 — Treg memory	tx	bulk	r8	yes, with plots	727	0	178	
+Schmiedel_2018	QTS000026	QTD000472	Schmiedel_2018 — Treg memory	txrev	bulk	r8	yes, with plots	803	0	179	
+Schmiedel_2018	QTS000026	QTD000473	Schmiedel_2018 — Treg memory	leafcutter	bulk	r8	yes, with plots	85	0	11	
+Schmiedel_2018	QTS000026	QTD000474	Schmiedel_2018 — B cell	ge	bulk	r8	yes, with plots	2303	0	382	
+Schmiedel_2018	QTS000026	QTD000475	Schmiedel_2018 — B cell	exon	bulk	r8	yes, with plots	993	0	0	
+Schmiedel_2018	QTS000026	QTD000476	Schmiedel_2018 — B cell	tx	bulk	r8	yes, with plots	611	0	126	
+Schmiedel_2018	QTS000026	QTD000477	Schmiedel_2018 — B cell	txrev	bulk	r8	yes, with plots	656	0	122	
+Schmiedel_2018	QTS000026	QTD000478	Schmiedel_2018 — B cell	leafcutter	bulk	r8	yes, with plots	89	0	14	
+Schmiedel_2018	QTS000026	QTD000479	Schmiedel_2018 — CD4+ T cell	ge	bulk	r8	yes, with plots	2540	0	449	
+Schmiedel_2018	QTS000026	QTD000480	Schmiedel_2018 — CD4+ T cell	exon	bulk	r8	yes, with plots	1133	0	0	
+Schmiedel_2018	QTS000026	QTD000481	Schmiedel_2018 — CD4+ T cell	tx	bulk	r8	yes, with plots	765	0	194	
+Schmiedel_2018	QTS000026	QTD000482	Schmiedel_2018 — CD4+ T cell	txrev	bulk	r8	yes, with plots	822	0	172	
+Schmiedel_2018	QTS000026	QTD000483	Schmiedel_2018 — CD4+ T cell	leafcutter	bulk	r8	yes, with plots	116	0	15	
+Schmiedel_2018	QTS000026	QTD000484	Schmiedel_2018 — CD4+ T cell (anti-CD3-CD28_4h)	ge	bulk	r8	yes, with plots	2058	0	375	
+Schmiedel_2018	QTS000026	QTD000485	Schmiedel_2018 — CD4+ T cell (anti-CD3-CD28_4h)	exon	bulk	r8	yes, with plots	968	0	0	
+Schmiedel_2018	QTS000026	QTD000486	Schmiedel_2018 — CD4+ T cell (anti-CD3-CD28_4h)	tx	bulk	r8	yes, with plots	659	0	160	
+Schmiedel_2018	QTS000026	QTD000487	Schmiedel_2018 — CD4+ T cell (anti-CD3-CD28_4h)	txrev	bulk	r8	yes, with plots	730	0	173	
+Schmiedel_2018	QTS000026	QTD000488	Schmiedel_2018 — CD4+ T cell (anti-CD3-CD28_4h)	leafcutter	bulk	r8	yes, with plots	73	0	12	
+Schmiedel_2018	QTS000026	QTD000489	Schmiedel_2018 — CD8+ T cell	ge	bulk	r8	yes, with plots	2709	0	479	
+Schmiedel_2018	QTS000026	QTD000490	Schmiedel_2018 — CD8+ T cell	exon	bulk	r8	yes, with plots	1291	0	0	
+Schmiedel_2018	QTS000026	QTD000491	Schmiedel_2018 — CD8+ T cell	tx	bulk	r8	yes, with plots	865	0	215	
+Schmiedel_2018	QTS000026	QTD000492	Schmiedel_2018 — CD8+ T cell	txrev	bulk	r8	yes, with plots	971	0	221	
+Schmiedel_2018	QTS000026	QTD000493	Schmiedel_2018 — CD8+ T cell	leafcutter	bulk	r8	yes, with plots	112	0	17	
+Schmiedel_2018	QTS000026	QTD000494	Schmiedel_2018 — CD8+ T cell (anti-CD3-CD28_4h)	ge	bulk	r8	yes, with plots	2061	0	380	
+Schmiedel_2018	QTS000026	QTD000495	Schmiedel_2018 — CD8+ T cell (anti-CD3-CD28_4h)	exon	bulk	r8	yes, with plots	900	0	0	
+Schmiedel_2018	QTS000026	QTD000496	Schmiedel_2018 — CD8+ T cell (anti-CD3-CD28_4h)	tx	bulk	r8	yes, with plots	695	0	174	
+Schmiedel_2018	QTS000026	QTD000497	Schmiedel_2018 — CD8+ T cell (anti-CD3-CD28_4h)	txrev	bulk	r8	yes, with plots	745	0	171	
+Schmiedel_2018	QTS000026	QTD000498	Schmiedel_2018 — CD8+ T cell (anti-CD3-CD28_4h)	leafcutter	bulk	r8	yes, with plots	77	0	14	
+Schmiedel_2018	QTS000026	QTD000499	Schmiedel_2018 — CD16+ monocyte	ge	bulk	r8	yes, with plots	2441	0	428	
+Schmiedel_2018	QTS000026	QTD000500	Schmiedel_2018 — CD16+ monocyte	exon	bulk	r8	yes, with plots	1233	0	0	
+Schmiedel_2018	QTS000026	QTD000501	Schmiedel_2018 — CD16+ monocyte	tx	bulk	r8	yes, with plots	825	0	188	
+Schmiedel_2018	QTS000026	QTD000502	Schmiedel_2018 — CD16+ monocyte	txrev	bulk	r8	yes, with plots	826	0	175	
+Schmiedel_2018	QTS000026	QTD000503	Schmiedel_2018 — CD16+ monocyte	leafcutter	bulk	r8	yes, with plots	107	0	26	
+Schmiedel_2018	QTS000026	QTD000504	Schmiedel_2018 — monocyte	ge	bulk	r8	yes, with plots	2598	0	393	
+Schmiedel_2018	QTS000026	QTD000505	Schmiedel_2018 — monocyte	exon	bulk	r8	yes, with plots	1329	0	0	
+Schmiedel_2018	QTS000026	QTD000506	Schmiedel_2018 — monocyte	tx	bulk	r8	yes, with plots	830	0	210	
+Schmiedel_2018	QTS000026	QTD000507	Schmiedel_2018 — monocyte	txrev	bulk	r8	yes, with plots	936	0	191	
+Schmiedel_2018	QTS000026	QTD000508	Schmiedel_2018 — monocyte	leafcutter	bulk	r8	yes, with plots	127	0	22	
+Schmiedel_2018	QTS000026	QTD000509	Schmiedel_2018 — NK cell	ge	bulk	r8	yes, with plots	2030	0	387	
+Schmiedel_2018	QTS000026	QTD000510	Schmiedel_2018 — NK cell	exon	bulk	r8	yes, with plots	850	0	0	
+Schmiedel_2018	QTS000026	QTD000511	Schmiedel_2018 — NK cell	tx	bulk	r8	yes, with plots	524	0	110	
+Schmiedel_2018	QTS000026	QTD000512	Schmiedel_2018 — NK cell	txrev	bulk	r8	yes, with plots	591	0	129	
+Schmiedel_2018	QTS000026	QTD000513	Schmiedel_2018 — NK cell	leafcutter	bulk	r8	yes, with plots	74	0	8	
+Schmiedel_2018	QTS000026	QTD001200	Schmiedel_2018 — Tfh cell	majiq	bulk	r8	yes, with plots	302	0	53	
+Schmiedel_2018	QTS000026	QTD001201	Schmiedel_2018 — Th17 cell	majiq	bulk	r8	yes, with plots	345	0	71	
+Schmiedel_2018	QTS000026	QTD001202	Schmiedel_2018 — Th1 cell	majiq	bulk	r8	yes, with plots	183	0	31	
+Schmiedel_2018	QTS000026	QTD001203	Schmiedel_2018 — Th2 cell	majiq	bulk	r8	yes, with plots	278	0	44	
+Schmiedel_2018	QTS000026	QTD001204	Schmiedel_2018 — Th17 cell	majiq	bulk	r8	yes, with plots	258	0	46	
+Schmiedel_2018	QTS000026	QTD001205	Schmiedel_2018 — Treg naive	majiq	bulk	r8	yes, with plots	307	0	62	
+Schmiedel_2018	QTS000026	QTD001206	Schmiedel_2018 — Treg memory	majiq	bulk	r8	yes, with plots	245	0	41	
+Schmiedel_2018	QTS000026	QTD001207	Schmiedel_2018 — B cell	majiq	bulk	r8	yes, with plots	311	0	39	
+Schmiedel_2018	QTS000026	QTD001208	Schmiedel_2018 — CD4+ T cell	majiq	bulk	r8	yes, with plots	259	0	54	
+Schmiedel_2018	QTS000026	QTD001209	Schmiedel_2018 — CD4+ T cell (anti-CD3-CD28_4h)	majiq	bulk	r8	yes, with plots	273	0	55	
+Schmiedel_2018	QTS000026	QTD001210	Schmiedel_2018 — CD8+ T cell	majiq	bulk	r8	yes, with plots	337	0	76	
+Schmiedel_2018	QTS000026	QTD001211	Schmiedel_2018 — CD8+ T cell (anti-CD3-CD28_4h)	majiq	bulk	r8	yes, with plots	271	0	62	
+Schmiedel_2018	QTS000026	QTD001212	Schmiedel_2018 — CD16+ monocyte	majiq	bulk	r8	yes, with plots	423	0	107	
+Schmiedel_2018	QTS000026	QTD001213	Schmiedel_2018 — monocyte	majiq	bulk	r8	yes, with plots	515	0	98	
+Schmiedel_2018	QTS000026	QTD001214	Schmiedel_2018 — NK cell	majiq	bulk	r8	yes, with plots	242	0	48	
+Schwartzentruber_2018	QTS000027	QTD000514	Schwartzentruber_2018 — sensory neuron	ge	bulk	r8	yes, with plots	643	0	116	
+Schwartzentruber_2018	QTS000027	QTD000515	Schwartzentruber_2018 — sensory neuron	exon	bulk	r8	yes, with plots	1202	0	0	
+Schwartzentruber_2018	QTS000027	QTD000516	Schwartzentruber_2018 — sensory neuron	tx	bulk	r8	yes, with plots	1269	0	298	
+Schwartzentruber_2018	QTS000027	QTD000517	Schwartzentruber_2018 — sensory neuron	txrev	bulk	r8	yes, with plots	1354	0	297	
+Schwartzentruber_2018	QTS000027	QTD000518	Schwartzentruber_2018 — sensory neuron	leafcutter	bulk	r8	yes, with plots	854	0	134	
+Schwartzentruber_2018	QTS000027	QTD001245	Schwartzentruber_2018 — sensory neuron	majiq	bulk	r8	yes, with plots	1714	0	395	
+Steinberg_2020	QTS000028	QTD000519	Steinberg_2020 — synovium	ge	bulk	r8	yes, with plots	427	0	84	
+Steinberg_2020	QTS000028	QTD000520	Steinberg_2020 — synovium	exon	bulk	r8	yes, with plots	611	0	0	
+Steinberg_2020	QTS000028	QTD000521	Steinberg_2020 — synovium	tx	bulk	r8	yes, with plots	780	0	191	
+Steinberg_2020	QTS000028	QTD000522	Steinberg_2020 — synovium	txrev	bulk	r8	yes, with plots	1001	0	204	
+Steinberg_2020	QTS000028	QTD000523	Steinberg_2020 — synovium	leafcutter	bulk	r8	yes, with plots	605	0	94	
+Steinberg_2020	QTS000028	QTD000524	Steinberg_2020 — cartilage	ge	bulk	r8	yes, with plots	353	0	64	
+Steinberg_2020	QTS000028	QTD000525	Steinberg_2020 — cartilage	exon	bulk	r8	yes, with plots	335	0	0	
+Steinberg_2020	QTS000028	QTD000526	Steinberg_2020 — cartilage	tx	bulk	r8	yes, with plots	431	0	99	
+Steinberg_2020	QTS000028	QTD000527	Steinberg_2020 — cartilage	txrev	bulk	r8	yes, with plots	538	0	94	
+Steinberg_2020	QTS000028	QTD000528	Steinberg_2020 — cartilage	leafcutter	bulk	r8	yes, with plots	335	0	57	
+Steinberg_2020	QTS000028	QTD000529	Steinberg_2020 — cartilage	ge	bulk	r8	yes, with plots	363	0	79	
+Steinberg_2020	QTS000028	QTD000530	Steinberg_2020 — cartilage	exon	bulk	r8	yes, with plots	412	0	0	
+Steinberg_2020	QTS000028	QTD000531	Steinberg_2020 — cartilage	tx	bulk	r8	yes, with plots	558	0	123	
+Steinberg_2020	QTS000028	QTD000532	Steinberg_2020 — cartilage	txrev	bulk	r8	yes, with plots	630	0	135	
+Steinberg_2020	QTS000028	QTD000533	Steinberg_2020 — cartilage	leafcutter	bulk	r8	yes, with plots	454	0	63	
+Steinberg_2020	QTS000028	QTD001246	Steinberg_2020 — synovium	majiq	bulk	r8	yes, with plots	1198	0	241	
+Steinberg_2020	QTS000028	QTD001247	Steinberg_2020 — cartilage	majiq	bulk	r8	yes, with plots	618	0	111	
+Steinberg_2020	QTS000028	QTD001248	Steinberg_2020 — cartilage	majiq	bulk	r8	yes, with plots	864	0	168	
+TwinsUK	QTS000029	QTD000534	TwinsUK — adipose	ge	bulk	r8	yes, with plots	9182	0	1502	
+TwinsUK	QTS000029	QTD000535	TwinsUK — adipose	exon	bulk	r8	yes, with plots	6756	0	0	
+TwinsUK	QTS000029	QTD000536	TwinsUK — adipose	tx	bulk	r8	yes, with plots	3664	0	816	
+TwinsUK	QTS000029	QTD000537	TwinsUK — adipose	txrev	bulk	r8	yes, with plots	4544	0	1008	
+TwinsUK	QTS000029	QTD000538	TwinsUK — adipose	leafcutter	bulk	r8	yes, with plots	1187	0	202	
+TwinsUK	QTS000029	QTD000539	TwinsUK — LCL	ge	bulk	r8	yes, with plots	10916	0	1745	
+TwinsUK	QTS000029	QTD000540	TwinsUK — LCL	exon	bulk	r8	yes, with plots	8023	0	0	
+TwinsUK	QTS000029	QTD000541	TwinsUK — LCL	tx	bulk	r8	yes, with plots	4568	0	1035	
+TwinsUK	QTS000029	QTD000542	TwinsUK — LCL	txrev	bulk	r8	yes, with plots	5677	0	1253	
+TwinsUK	QTS000029	QTD000543	TwinsUK — LCL	leafcutter	bulk	r8	yes, with plots	1694	0	299	
+TwinsUK	QTS000029	QTD000544	TwinsUK — skin	ge	bulk	r8	yes, with plots	7821	0	1298	
+TwinsUK	QTS000029	QTD000545	TwinsUK — skin	exon	bulk	r8	yes, with plots	5756	0	0	
+TwinsUK	QTS000029	QTD000546	TwinsUK — skin	tx	bulk	r8	yes, with plots	3350	0	779	
+TwinsUK	QTS000029	QTD000547	TwinsUK — skin	txrev	bulk	r8	yes, with plots	3957	0	887	
+TwinsUK	QTS000029	QTD000548	TwinsUK — skin	leafcutter	bulk	r8	yes, with plots	942	0	163	
+TwinsUK	QTS000029	QTD000549	TwinsUK — blood	ge	bulk	r8	yes, with plots	4217	0	706	
+TwinsUK	QTS000029	QTD000550	TwinsUK — blood	exon	bulk	r8	yes, with plots	2785	0	0	
+TwinsUK	QTS000029	QTD000551	TwinsUK — blood	tx	bulk	r8	yes, with plots	1450	0	306	
+TwinsUK	QTS000029	QTD000552	TwinsUK — blood	txrev	bulk	r8	yes, with plots	1796	0	382	
+TwinsUK	QTS000029	QTD000553	TwinsUK — blood	leafcutter	bulk	r8	yes, with plots	457	0	85	
+TwinsUK	QTS000029	QTD001249	TwinsUK — adipose	majiq	bulk	r8	yes, with plots	2636	0	648	
+TwinsUK	QTS000029	QTD001250	TwinsUK — LCL	majiq	bulk	r8	yes, with plots	3587	0	870	
+TwinsUK	QTS000029	QTD001251	TwinsUK — skin	majiq	bulk	r8	yes, with plots	1794	0	468	
+TwinsUK	QTS000029	QTD001252	TwinsUK — blood	majiq	bulk	r8	yes, with plots	1123	0	267	
+van_de_Bunt_2015	QTS000030	QTD000554	van_de_Bunt_2015 — pancreatic islet	ge	bulk	r8	yes, with plots	760	0	122	
+van_de_Bunt_2015	QTS000030	QTD000555	van_de_Bunt_2015 — pancreatic islet	exon	bulk	r8	yes, with plots	1202	0	0	
+van_de_Bunt_2015	QTS000030	QTD000556	van_de_Bunt_2015 — pancreatic islet	tx	bulk	r8	yes, with plots	1063	0	247	
+van_de_Bunt_2015	QTS000030	QTD000557	van_de_Bunt_2015 — pancreatic islet	txrev	bulk	r8	yes, with plots	1309	0	290	
+van_de_Bunt_2015	QTS000030	QTD000558	van_de_Bunt_2015 — pancreatic islet	leafcutter	bulk	r8	yes, with plots	1186	0	163	
+van_de_Bunt_2015	QTS000030	QTD001253	van_de_Bunt_2015 — pancreatic islet	majiq	bulk	r8	yes, with plots	2833	0	632	
+Young_2019	QTS000031	QTD000559	Young_2019 — microglia	ge	bulk	r8	yes, with plots	226	0	31	
+Young_2019	QTS000031	QTD000560	Young_2019 — microglia	exon	bulk	r8	yes, with plots	381	0	0	
+Young_2019	QTS000031	QTD000561	Young_2019 — microglia	tx	bulk	r8	yes, with plots	318	0	77	
+Young_2019	QTS000031	QTD000562	Young_2019 — microglia	txrev	bulk	r8	yes, with plots	428	0	104	
+Young_2019	QTS000031	QTD000563	Young_2019 — microglia	leafcutter	bulk	r8	yes, with plots	413	0	80	
+Young_2019	QTS000031	QTD001254	Young_2019 — microglia	majiq	bulk	r8	yes, with plots	849	0	191	
+Aygun_2021	QTS000032	QTD000564	Aygun_2021 — neural progenitor	ge	bulk	r8	yes, with plots	1074	0	170	
+Aygun_2021	QTS000032	QTD000565	Aygun_2021 — neural progenitor	exon	bulk	r8	yes, with plots	1026	0	0	
+Aygun_2021	QTS000032	QTD000566	Aygun_2021 — neural progenitor	tx	bulk	r8	yes, with plots	565	0	112	
+Aygun_2021	QTS000032	QTD000567	Aygun_2021 — neural progenitor	txrev	bulk	r8	yes, with plots	920	0	194	
+Aygun_2021	QTS000032	QTD000568	Aygun_2021 — neural progenitor	leafcutter	bulk	r8	yes, with plots	592	0	82	
+Aygun_2021	QTS000032	QTD000569	Aygun_2021 — neuron	ge	bulk	r8	yes, with plots	333	0	41	
+Aygun_2021	QTS000032	QTD000570	Aygun_2021 — neuron	exon	bulk	r8	yes, with plots	397	0	0	
+Aygun_2021	QTS000032	QTD000571	Aygun_2021 — neuron	tx	bulk	r8	yes, with plots	250	0	45	
+Aygun_2021	QTS000032	QTD000572	Aygun_2021 — neuron	txrev	bulk	r8	yes, with plots	499	0	103	
+Aygun_2021	QTS000032	QTD000573	Aygun_2021 — neuron	leafcutter	bulk	r8	yes, with plots	391	0	58	
+Aygun_2021	QTS000032	QTD001255	Aygun_2021 — neural progenitor	majiq	bulk	r8	yes, with plots	1615	0	357	
+Aygun_2021	QTS000032	QTD001256	Aygun_2021 — neuron	majiq	bulk	r8	yes, with plots	1202	0	243	
+PISA	QTS000033	QTD000574	PISA — pancreatic islet	ge	bulk	r8	yes, with plots	2001	0	317	
+PISA	QTS000033	QTD000575	PISA — pancreatic islet	exon	bulk	r8	yes, with plots	1485	0	0	
+PISA	QTS000033	QTD000576	PISA — pancreatic islet	tx	bulk	r8	yes, with plots	582	0	133	
+PISA	QTS000033	QTD000577	PISA — pancreatic islet	txrev	bulk	r8	yes, with plots	848	0	200	
+PISA	QTS000033	QTD000578	PISA — pancreatic islet	leafcutter	bulk	r8	yes, with plots	435	0	80	
+PISA	QTS000033	QTD001257	PISA — pancreatic islet	majiq	bulk	r8	yes, with plots	513	0	122	
+Walker_2019	QTS000034	QTD000579	Walker_2019 — neocortex	ge	bulk	r8	yes, with plots	5146	0	895	
+Walker_2019	QTS000034	QTD000580	Walker_2019 — neocortex	exon	bulk	r8	yes, with plots	3421	0	0	
+Walker_2019	QTS000034	QTD000581	Walker_2019 — neocortex	tx	bulk	r8	yes, with plots	2171	0	544	
+Walker_2019	QTS000034	QTD000582	Walker_2019 — neocortex	txrev	bulk	r8	yes, with plots	2370	0	545	
+Walker_2019	QTS000034	QTD000583	Walker_2019 — neocortex	leafcutter	bulk	r8	yes, with plots	1012	0	168	
+Walker_2019	QTS000034	QTD001258	Walker_2019 — neocortex	majiq	bulk	r8	yes, with plots	1213	0	278	
+Sun_2018	QTS000035	QTD000584	Sun_2018 — plasma	aptamer	bulk	r8	yes, without plots	1772	1772		no plots by design (aptamer, bulk)
+Randolph_2021	QTS000036	QTD000585	Randolph_2021 — B cell	ge	single-cell	r8	yes, without plots	89	89		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000586	Randolph_2021 — B cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	94	94		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000587	Randolph_2021 — CD4+ T cell	ge	single-cell	r8	yes, without plots	780	780		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000588	Randolph_2021 — CD4+ T cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	645	645		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000589	Randolph_2021 — CD8+ T cell	ge	single-cell	r8	yes, without plots	112	112		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000590	Randolph_2021 — CD8+ T cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	73	73		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000591	Randolph_2021 — NK cell	ge	single-cell	r8	yes, without plots	29	29		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000592	Randolph_2021 — NK cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	32	32		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000593	Randolph_2021 — monocyte (Influenza_6h)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 52)
+Randolph_2021	QTS000036	QTD000594	Randolph_2021 — monocyte (Influenza_6h)	ge	single-cell	r8	yes, without plots	23	23		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000595	Randolph_2021 — monocyte	ge	single-cell	r8	yes, without plots	51	51		no plots by design (ge, single-cell)
+Randolph_2021	QTS000036	QTD000596	Randolph_2021 — monocyte (Influenza_6h)	ge	single-cell	r8	yes, without plots	42	42		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000597	Perez_2022 — B cell	ge	single-cell	r8	yes, without plots	355	355		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000598	Perez_2022 — NK cell	ge	single-cell	r8	yes, without plots	239	239		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000599	Perez_2022 — NK cell	ge	single-cell	r8	yes, without plots	10	10		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000600	Perez_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	809	809		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000601	Perez_2022 — CD8+ T cell	ge	single-cell	r8	yes, without plots	591	591		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000602	Perez_2022 — dendritic cell	ge	single-cell	r8	yes, without plots	127	127		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000603	Perez_2022 — monocyte	ge	single-cell	r8	yes, without plots	989	989		no plots by design (ge, single-cell)
+Perez_2022	QTS000037	QTD000604	Perez_2022 — CD16+ monocyte	ge	single-cell	r8	yes, without plots	308	308		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000606	OneK1K — B cell	ge	single-cell	r8	yes, without plots	551	551		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000607	OneK1K — memory B cell	ge	single-cell	r8	yes, without plots	680	680		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000608	OneK1K — B cell	ge	single-cell	r8	yes, without plots	1324	1324		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000609	OneK1K — monocyte	ge	single-cell	r8	yes, without plots	828	828		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000610	OneK1K — CD16+ monocyte	ge	single-cell	r8	yes, without plots	600	600		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000611	OneK1K — CD4+ CTL cell	ge	single-cell	r8	yes, without plots	201	201		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000612	OneK1K — CD4+ T cell	ge	single-cell	r8	yes, without plots	4202	4202		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000613	OneK1K — CD4+ TCM cell	ge	single-cell	r8	yes, without plots	5354	5354		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000614	OneK1K — CD4+ TEM cell	ge	single-cell	r8	yes, without plots	628	628		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000615	OneK1K — CD8+ T cell	ge	single-cell	r8	yes, without plots	1022	1022		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000616	OneK1K — CD8+ TCM cell	ge	single-cell	r8	yes, without plots	281	281		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000617	OneK1K — CD8+ TEM cell	ge	single-cell	r8	yes, without plots	2559	2559		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000619	OneK1K — MAIT cell	ge	single-cell	r8	yes, without plots	92	92		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000620	OneK1K — NK cell	ge	single-cell	r8	yes, without plots	3267	3267		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000621	OneK1K — CD56+ NK cell	ge	single-cell	r8	yes, without plots	7	7		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000625	OneK1K — regulatory T cell	ge	single-cell	r8	yes, without plots	466	466		no plots by design (ge, single-cell)
+OneK1K	QTS000038	QTD000628	OneK1K — gamma-delta T cell	ge	single-cell	r8	yes, without plots	298	298		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000630	Jerber_2021 — neuroblast (naive_D11)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 61)
+Jerber_2021	QTS000039	QTD000631	Jerber_2021 — neuron (rotenone_D52)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 59)
+Jerber_2021	QTS000039	QTD000632	Jerber_2021 — floor plate progenitor (rotenone_D52)	ge	single-cell	r8	yes, without plots	25	25		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000633	Jerber_2021 — dopaminergic neuron (rotenone_D52)	ge	single-cell	r8	yes, without plots	393	393		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000634	Jerber_2021 — ependymal cell (rotenone_D52)	ge	single-cell	r8	yes, without plots	775	775		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000635	Jerber_2021 — floor plate progenitor (naive_D30)	ge	single-cell	r8	yes, without plots	264	264		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000636	Jerber_2021 — neuron (naive_D30)	ge	single-cell	r8	yes, without plots	58	58		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000637	Jerber_2021 — floor plate progenitor (naive_D11)	ge	single-cell	r8	yes, without plots	2297	2297		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000638	Jerber_2021 — floor plate progenitor (naive_D30)	ge	single-cell	r8	yes, without plots	661	661		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000640	Jerber_2021 — astrocyte (naive_D52)	ge	single-cell	r8	yes, without plots	166	166		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000642	Jerber_2021 — floor plate progenitor (naive_D52)	ge	single-cell	r8	yes, without plots	404	404		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000643	Jerber_2021 — serotonergic neuron (naive_D52)	ge	single-cell	r8	yes, without plots	1070	1070		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000644	Jerber_2021 — floor plate progenitor (naive_D11)	ge	single-cell	r8	yes, without plots	2153	2153		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000645	Jerber_2021 — astrocyte (rotenone_D52)	ge	single-cell	r8	yes, without plots	112	112		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000646	Jerber_2021 — floor plate progenitor (rotenone_D52)	ge	single-cell	r8	yes, without plots	335	335		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000647	Jerber_2021 — neuron (rotenone_D52)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 56)
+Jerber_2021	QTS000039	QTD000648	Jerber_2021 — serotonergic neuron (rotenone_D52)	ge	single-cell	r8	yes, without plots	753	753		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000649	Jerber_2021 — ependymal cell (naive_D30)	ge	single-cell	r8	yes, without plots	596	596		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000650	Jerber_2021 — floor plate progenitor (naive_D52)	ge	single-cell	r8	yes, without plots	126	126		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000651	Jerber_2021 — serotonergic neuron (naive_D30)	ge	single-cell	r8	yes, without plots	527	527		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000652	Jerber_2021 — neuron (naive_D52)	ge	single-cell	r8	yes, without plots	119	119		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000656	Jerber_2021 — neuron (naive_D52)	ge	single-cell	r8	yes, without plots	2	2		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000657	Jerber_2021 — dopaminergic neuron (naive_D30)	ge	single-cell	r8	yes, without plots	601	601		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000658	Jerber_2021 — ependymal cell (naive_D52)	ge	single-cell	r8	yes, without plots	1084	1084		no plots by design (ge, single-cell)
+Jerber_2021	QTS000039	QTD000659	Jerber_2021 — dopaminergic neuron (naive_D52)	ge	single-cell	r8	yes, without plots	934	934		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000660	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	838	838		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000661	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	766	766		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000662	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 74)
+Nathan_2022	QTS000040	QTD000663	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	90	90		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000664	Nathan_2022 — CD8+ T cell	ge	single-cell	r8	yes, without plots	326	326		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000665	Nathan_2022 — CD8+ T cell	ge	single-cell	r8	yes, without plots	269	269		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000666	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	235	235		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000667	Nathan_2022 — gamma-delta T cell	ge	single-cell	r8	yes, without plots	91	91		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000668	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	360	360		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000669	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	138	138		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000671	Nathan_2022 — CD8+ T cell	ge	single-cell	r8	yes, without plots	78	78		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000672	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	413	413		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000673	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	1083	1083		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000674	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	126	126		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000675	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	904	904		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000676	Nathan_2022 — CD8+ T cell	ge	single-cell	r8	yes, without plots	40	40		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000677	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	600	600		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000678	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	474	474		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000679	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	86	86		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000680	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	330	330		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000681	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	1254	1254		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000682	Nathan_2022 — regulatory T cell	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 62)
+Nathan_2022	QTS000040	QTD000683	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	961	961		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000684	Nathan_2022 — CD8+ T cell	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 42)
+Nathan_2022	QTS000040	QTD000685	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	1182	1182		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000686	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	455	455		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000687	Nathan_2022 — regulatory T cell	ge	single-cell	r8	yes, without plots	642	642		no plots by design (ge, single-cell)
+Nathan_2022	QTS000040	QTD000688	Nathan_2022 — CD4+ T cell	ge	single-cell	r8	yes, without plots	483	483		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000689	Cytoimmgen — CD4+ T cell	ge	single-cell	r8	yes, without plots	1104	1104		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000690	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	1838	1838		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000691	Cytoimmgen — CD4+ memory T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	1430	1430		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000692	Cytoimmgen — CD4+ memory T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	1483	1483		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000693	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	1042	1042		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000694	Cytoimmgen — CD4+ memory T cell	ge	single-cell	r8	yes, without plots	1063	1063		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000695	Cytoimmgen — CD4+ memory T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	907	907		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000696	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	1396	1396		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000697	Cytoimmgen — CD4+ T cell	ge	single-cell	r8	yes, without plots	899	899		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000698	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	231	231		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000701	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	565	565		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000702	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	2	2		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000703	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	65	65		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000704	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	532	532		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000706	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	625	625		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000707	Cytoimmgen — CD4+ T cell	ge	single-cell	r8	yes, without plots	545	545		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000708	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	804	804		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000709	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	18	18		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000711	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	135	135		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000712	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	416	416		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000713	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	41	41		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000714	Cytoimmgen — CD4+ T cell	ge	single-cell	r8	yes, without plots	70	70		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000715	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000716	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	851	851		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000717	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	200	200		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000718	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	264	264		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000720	Cytoimmgen — CD4+ T cell	ge	single-cell	r8	yes, without plots	481	481		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000721	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	13	13		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000723	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	124	124		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000724	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 57)
+Cytoimmgen	QTS000041	QTD000726	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	796	796		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000727	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	164	164		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000728	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	557	557		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000729	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 70)
+Cytoimmgen	QTS000041	QTD000730	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	49	49		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000732	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000733	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	1417	1417		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000734	Cytoimmgen — CD4+ T cell	ge	single-cell	r8	yes, without plots	258	258		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000735	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	359	359		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000737	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	292	292		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000738	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	yes, without plots	431	431		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000741	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	147	147		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000742	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	12	12		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000743	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	143	143		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000744	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 62)
+Cytoimmgen	QTS000041	QTD000747	Cytoimmgen — CD4+ T cell	ge	single-cell	r8	yes, without plots	14	14		no plots by design (ge, single-cell)
+Cytoimmgen	QTS000041	QTD000749	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_40h)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 64)
+Cytoimmgen	QTS000041	QTD000751	Cytoimmgen — CD4+ T cell (anti-CD3-CD28_16h)	ge	single-cell	r8	yes, without plots	31	31		no plots by design (ge, single-cell)
+Kim-Hellmuth_2017	QTS000042	QTD000752	Kim-Hellmuth_2017 — monocyte	microarray	bulk	r8	no				not re-processed for r8, left out of the browser
+Kim-Hellmuth_2017	QTS000042	QTD000753	Kim-Hellmuth_2017 — monocyte (IVT_6h)	microarray	bulk	r8	no				not re-processed for r8, left out of the browser
+Kim-Hellmuth_2017	QTS000042	QTD000754	Kim-Hellmuth_2017 — monocyte (IVT_90min)	microarray	bulk	r8	no				not re-processed for r8, left out of the browser
+Kim-Hellmuth_2017	QTS000042	QTD000755	Kim-Hellmuth_2017 — monocyte (LPS_6h)	microarray	bulk	r8	no				not re-processed for r8, left out of the browser
+Kim-Hellmuth_2017	QTS000042	QTD000756	Kim-Hellmuth_2017 — monocyte (LPS_90min)	microarray	bulk	r8	no				not re-processed for r8, left out of the browser
+Kim-Hellmuth_2017	QTS000042	QTD000757	Kim-Hellmuth_2017 — monocyte (MDP_6h)	microarray	bulk	r8	no				not re-processed for r8, left out of the browser
+Kim-Hellmuth_2017	QTS000042	QTD000758	Kim-Hellmuth_2017 — monocyte (MDP_90min)	microarray	bulk	r8	no				not re-processed for r8, left out of the browser
+Perez-Alcantara_2026	QTS000043	QTD000759	Perez-Alcantara_2026 — microglia (IFN)	ge	single-cell	r8	yes, without plots	3596	3596		no plots by design (ge, single-cell); not in Open Targets 26.12, so no Open Targets links
+Perez-Alcantara_2026	QTS000043	QTD000760	Perez-Alcantara_2026 — microglia (LPS)	ge	single-cell	r8	yes, without plots	1224	1224		no plots by design (ge, single-cell); not in Open Targets 26.12, so no Open Targets links
+Perez-Alcantara_2026	QTS000043	QTD000761	Perez-Alcantara_2026 — microglia (LPS)	ge	single-cell	r8	yes, without plots	3695	3695		no plots by design (ge, single-cell); not in Open Targets 26.12, so no Open Targets links
+Perez-Alcantara_2026	QTS000043	QTD000762	Perez-Alcantara_2026 — microglia (untreated)	ge	single-cell	r8	yes, without plots	1128	1128		no plots by design (ge, single-cell); not in Open Targets 26.12, so no Open Targets links
+Perez-Alcantara_2026	QTS000043	QTD000763	Perez-Alcantara_2026 — microglia (untreated)	ge	single-cell	r8	yes, without plots	4721	4721		no plots by design (ge, single-cell); not in Open Targets 26.12, so no Open Targets links
+MAGE	QTS000044	QTD000764	MAGE — LCL	ge	bulk	r8	yes, with plots	12082	0	1901	
+MAGE	QTS000044	QTD000765	MAGE — LCL	exon	bulk	r8	yes, with plots	8466	0	0	
+MAGE	QTS000044	QTD000766	MAGE — LCL	tx	bulk	r8	yes, with plots	6129	0	1468	
+MAGE	QTS000044	QTD000767	MAGE — LCL	txrev	bulk	r8	yes, with plots	8072	0	1817	
+MAGE	QTS000044	QTD000768	MAGE — LCL	leafcutter	bulk	r8	yes, with plots	10728	0	1564	
+MAGE	QTS000044	QTD001054	MAGE — LCL	majiq	bulk	r8	yes, with plots	32038	0	7431	
+IBDverse	QTS000045	QTD000769	IBDverse — central memory CD4-positive, alpha-beta T cell	ge	single-cell	r8	yes, without plots	955	955		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000770	IBDverse — central memory CD4-positive, alpha-beta T cell	ge	single-cell	r8	yes, without plots	1061	1061		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000771	IBDverse — effector memory CD8-positive, alpha-beta T cell	ge	single-cell	r8	yes, without plots	210	210		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000772	IBDverse — effector memory CD8-positive, alpha-beta T cell, terminally differentiated	ge	single-cell	r8	yes, without plots	74	74		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000773	IBDverse — classical monocyte	ge	single-cell	r8	yes, without plots	1466	1466		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000774	IBDverse — intermediate monocyte	ge	single-cell	r8	yes, without plots	1515	1515		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000775	IBDverse — natural killer cell	ge	single-cell	r8	yes, without plots	343	343		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000776	IBDverse — non-classical monocyte	ge	single-cell	r8	yes, without plots	744	744		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000777	IBDverse — B cell	ge	single-cell	r8	yes, without plots	107	107		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000778	IBDverse — plasmacytoid dendritic cell	ge	single-cell	r8	yes, without plots	131	131		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000779	IBDverse — gamma-delta T cell	ge	single-cell	r8	yes, without plots	24	24		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000780	IBDverse — CD4-positive, CD25-positive, alpha-beta regulatory T cell	ge	single-cell	r8	yes, without plots	352	352		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000781	IBDverse — CD4-positive, alpha-beta memory T cell	ge	single-cell	r8	yes, without plots	858	858		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000782	IBDverse — granzyme K-associated CD8 T cell	ge	single-cell	r8	yes, without plots	520	520		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000783	IBDverse — naive thymus-derived CD8-positive, alpha-beta T cell	ge	single-cell	r8	yes, without plots	550	550		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000784	IBDverse — anorectum goblet cell	ge	single-cell	r8	yes, without plots	431	431		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000785	IBDverse — anorectum goblet cell	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 53)
+IBDverse	QTS000045	QTD000786	IBDverse — anorectum goblet cell	ge	single-cell	r8	yes, without plots	3712	3712		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000787	IBDverse — early colonocyte	ge	single-cell	r8	yes, without plots	3397	3397		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000788	IBDverse — early colonocyte	ge	single-cell	r8	yes, without plots	138	138		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000789	IBDverse — early colonocyte	ge	single-cell	r8	yes, without plots	813	813		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000790	IBDverse — enterochromaffin-like cell	ge	single-cell	r8	yes, without plots	398	398		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000791	IBDverse — intestinal enteroendocrine cell	ge	single-cell	r8	yes, without plots	686	686		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000792	IBDverse — BEST4+ colonocyte	ge	single-cell	r8	yes, without plots	1587	1587		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000793	IBDverse — colonocyte	ge	single-cell	r8	yes, without plots	1031	1031		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000794	IBDverse — colonocyte	ge	single-cell	r8	yes, without plots	5449	5449		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000795	IBDverse — early colonocyte	ge	single-cell	r8	yes, without plots	1984	1984		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000796	IBDverse — colonocyte	ge	single-cell	r8	yes, without plots	6038	6038		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000797	IBDverse — intestinal crypt stem cell of colon	ge	single-cell	r8	yes, without plots	2307	2307		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000798	IBDverse — BEST4+ enterocyte	ge	single-cell	r8	yes, without plots	260	260		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000799	IBDverse — enterocyte of epithelium proper of ileum	ge	single-cell	r8	yes, without plots	1186	1186		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000800	IBDverse — enterocyte of epithelium proper of ileum	ge	single-cell	r8	yes, without plots	4841	4841		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000801	IBDverse — enterocyte of epithelium proper of ileum	ge	single-cell	r8	yes, without plots	408	408		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000802	IBDverse — intestinal crypt stem cell of small intestine	ge	single-cell	r8	yes, without plots	2564	2564		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000803	IBDverse — intestinal crypt stem cell of small intestine	ge	single-cell	r8	yes, without plots	2003	2003		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000804	IBDverse — enterocyte of epithelium proper of ileum	ge	single-cell	r8	yes, without plots	4263	4263		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000805	IBDverse — intestinal crypt stem cell of small intestine	ge	single-cell	r8	yes, without plots	3496	3496		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000806	IBDverse — fibroblast	ge	single-cell	r8	yes, without plots	14	14		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000807	IBDverse — innate lymphoid cell	ge	single-cell	r8	yes, without plots	92	92		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000808	IBDverse — ileal goblet cell	ge	single-cell	r8	yes, without plots	1310	1310		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000809	IBDverse — ileal goblet cell	ge	single-cell	r8	yes, without plots	2424	2424		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000810	IBDverse — ileal goblet cell	ge	single-cell	r8	yes, without plots	1653	1653		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000811	IBDverse — anorectum goblet cell	ge	single-cell	r8	yes, without plots	2580	2580		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000812	IBDverse — paneth cell of epithelium of small intestine	ge	single-cell	r8	yes, without plots	102	102		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000813	IBDverse — ileal goblet cell	ge	single-cell	r8	yes, without plots	407	407		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000814	IBDverse — fibroblast	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000815	IBDverse — mast cell	ge	single-cell	r8	yes, without plots	116	116		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000816	IBDverse — myofibroblast cell	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 50)
+IBDverse	QTS000045	QTD000817	IBDverse — natural killer cell	ge	single-cell	r8	yes, without plots	113	113		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000818	IBDverse — platelet	ge	single-cell	r8	yes, without plots	44	44		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000819	IBDverse — gamma-delta T cell	ge	single-cell	r8	yes, without plots	194	194		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000820	IBDverse — plasmablast	ge	single-cell	r8	yes, without plots	369	369		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000821	IBDverse — plasmablast	ge	single-cell	r8	yes, without plots	373	373		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000822	IBDverse — tissue-resident macrophage	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 45)
+IBDverse	QTS000045	QTD000823	IBDverse — CD4-positive, alpha-beta T cell	ge	single-cell	r8	yes, without plots	788	788		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000824	IBDverse — CD4-positive, CD25-positive, alpha-beta regulatory T cell	ge	single-cell	r8	yes, without plots	193	193		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000825	IBDverse — CD4-positive, alpha-beta memory T cell, CD45RO-positive	ge	single-cell	r8	yes, without plots	754	754		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000826	IBDverse — CD8-positive, alpha-beta memory T cell, CD45RO-positive	ge	single-cell	r8	yes, without plots	1526	1526		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000827	IBDverse — tissue-resident macrophage	ge	single-cell	r8	yes, without plots	156	156		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000828	IBDverse — tissue-resident macrophage	ge	single-cell	r8	yes, without plots	817	817		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000829	IBDverse — tissue-resident macrophage	ge	single-cell	r8	yes, without plots	8	8		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000830	IBDverse — memory B cell	ge	single-cell	r8	yes, without plots	89	89		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000831	IBDverse — memory B cell	ge	single-cell	r8	yes, without plots	687	687		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000832	IBDverse — memory B cell	ge	single-cell	r8	yes, without plots	1318	1318		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000833	IBDverse — monocyte	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 65)
+IBDverse	QTS000045	QTD000834	IBDverse — naive B cell	ge	single-cell	r8	yes, without plots	1323	1323		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000835	IBDverse — plasma cell	ge	single-cell	r8	yes, without plots	72	72		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000836	IBDverse — plasma cell	ge	single-cell	r8	yes, without plots	1924	1924		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000837	IBDverse — plasma cell	ge	single-cell	r8	yes, without plots	416	416		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000838	IBDverse — gamma-delta T cell	ge	single-cell	r8	yes, without plots	556	556		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000839	IBDverse — intestinal tuft cell	ge	single-cell	r8	yes, without plots	890	890		no plots by design (ge, single-cell)
+IBDverse	QTS000045	QTD000840	IBDverse — conventional dendritic cell	ge	single-cell	r8	yes, without plots	495	495		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000841	Randolph_2021_reannotated — alveolar macrophage	ge	single-cell	r8	yes, without plots	5	5		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000842	Randolph_2021_reannotated — NK cell	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000843	Randolph_2021_reannotated — NK cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	7	7		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000844	Randolph_2021_reannotated — classical monocyte	ge	single-cell	r8	yes, without plots	8	8		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000845	Randolph_2021_reannotated — macrophage (Influenza_6h)	ge	single-cell	r8	yes, without plots	37	37		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000846	Randolph_2021_reannotated — MAIT cell	ge	single-cell	r8	yes, without plots	3	3		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000847	Randolph_2021_reannotated — memory B cell	ge	single-cell	r8	yes, without plots	27	27		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000848	Randolph_2021_reannotated — memory B cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000849	Randolph_2021_reannotated — naive B cell	ge	single-cell	r8	yes, without plots	34	34		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000850	Randolph_2021_reannotated — naive B cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	26	26		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000851	Randolph_2021_reannotated — regulatory T cell	ge	single-cell	r8	yes, without plots	6	6		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000852	Randolph_2021_reannotated — regulatory T cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	10	10		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000853	Randolph_2021_reannotated — CD8+ TCM cell	ge	single-cell	r8	yes, without plots	35	35		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000854	Randolph_2021_reannotated — CD8+ TCM cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	13	13		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000855	Randolph_2021_reannotated — CD4+ TCM cell	ge	single-cell	r8	yes, without plots	481	481		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000856	Randolph_2021_reannotated — CD4+ TCM cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	390	390		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000857	Randolph_2021_reannotated — CD4+ TEM cell	ge	single-cell	r8	yes, without plots	110	110		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000858	Randolph_2021_reannotated — CD4+ TEM cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	84	84		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000859	Randolph_2021_reannotated — Tem/Temra cytotoxic T cell	ge	single-cell	r8	yes, without plots	21	21		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000860	Randolph_2021_reannotated — Tem/Temra cytotoxic T cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	11	11		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000861	Randolph_2021_reannotated — CD8+ TEM cell	ge	single-cell	r8	yes, without plots	31	31		no plots by design (ge, single-cell)
+Randolph_2021_reannotated	QTS000046	QTD000862	Randolph_2021_reannotated — CD8+ TEM cell (Influenza_6h)	ge	single-cell	r8	yes, without plots	11	11		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000863	Perez_2022_reannotated — memory B cell	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 78)
+Perez_2022_reannotated	QTS000047	QTD000864	Perez_2022_reannotated — NK cell	ge	single-cell	r8	yes, without plots	432	432		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000865	Perez_2022_reannotated — NK cell	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 72)
+Perez_2022_reannotated	QTS000047	QTD000866	Perez_2022_reannotated — classical monocyte	ge	single-cell	r8	yes, without plots	1541	1541		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000867	Perez_2022_reannotated — conventional dendritic cell	ge	single-cell	r8	yes, without plots	164	164		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000868	Perez_2022_reannotated — MAIT cell	ge	single-cell	r8	yes, without plots	14	14		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000869	Perez_2022_reannotated — megakaryocyte	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 72)
+Perez_2022_reannotated	QTS000047	QTD000870	Perez_2022_reannotated — memory B cell	ge	single-cell	r8	yes, without plots	154	154		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000871	Perez_2022_reannotated — NK cell	ge	single-cell	r8	yes, without plots	23	23		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000872	Perez_2022_reannotated — naive B cell	ge	single-cell	r8	yes, without plots	487	487		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000873	Perez_2022_reannotated — non-classical monocyte	ge	single-cell	r8	yes, without plots	521	521		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000874	Perez_2022_reannotated — regulatory T cell	ge	single-cell	r8	yes, without plots	81	81		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000875	Perez_2022_reannotated — CD8+ TCM cell	ge	single-cell	r8	yes, without plots	413	413		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000876	Perez_2022_reannotated — CD4+ TCM cell	ge	single-cell	r8	yes, without plots	1018	1018		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000877	Perez_2022_reannotated — CD4+ TEM cell	ge	single-cell	r8	yes, without plots	208	208		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000878	Perez_2022_reannotated — Tem/Temra cytotoxic T cell	ge	single-cell	r8	yes, without plots	224	224		no plots by design (ge, single-cell)
+Perez_2022_reannotated	QTS000047	QTD000879	Perez_2022_reannotated — CD8+ TEM cell	ge	single-cell	r8	yes, without plots	343	343		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000880	OneK1K_reannotated — memory B cell	ge	single-cell	r8	yes, without plots	58	58		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000881	OneK1K_reannotated — NK cell	ge	single-cell	r8	yes, without plots	3565	3565		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000882	OneK1K_reannotated — NK cell	ge	single-cell	r8	yes, without plots	23	23		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000883	OneK1K_reannotated — classical monocyte	ge	single-cell	r8	yes, without plots	913	913		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000884	OneK1K_reannotated — MAIT cell	ge	single-cell	r8	yes, without plots	252	252		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000885	OneK1K_reannotated — memory B cell	ge	single-cell	r8	yes, without plots	1160	1160		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000886	OneK1K_reannotated — NK cell	ge	single-cell	r8	yes, without plots	8	8		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000887	OneK1K_reannotated — naive B cell	ge	single-cell	r8	yes, without plots	1416	1416		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000888	OneK1K_reannotated — non-classical monocyte	ge	single-cell	r8	yes, without plots	572	572		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000889	OneK1K_reannotated — regulatory T cell	ge	single-cell	r8	yes, without plots	355	355		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000890	OneK1K_reannotated — CD8+ TCM cell	ge	single-cell	r8	yes, without plots	1085	1085		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000891	OneK1K_reannotated — CD4+ TCM cell	ge	single-cell	r8	yes, without plots	8050	8050		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000892	OneK1K_reannotated — CD4+ TEM cell	ge	single-cell	r8	yes, without plots	943	943		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000893	OneK1K_reannotated — Tem/Temra cytotoxic T cell	ge	single-cell	r8	yes, without plots	2011	2011		no plots by design (ge, single-cell)
+OneK1K_reannotated	QTS000048	QTD000894	OneK1K_reannotated — CD8+ TEM cell	ge	single-cell	r8	yes, without plots	1219	1219		no plots by design (ge, single-cell)
+Nathan_2022_reannotated	QTS000049	QTD000895	Nathan_2022_reannotated — MAIT cell	ge	single-cell	r8	yes, without plots	85	85		no plots by design (ge, single-cell)
+Nathan_2022_reannotated	QTS000049	QTD000896	Nathan_2022_reannotated — megakaryocyte progenitor cell	ge	single-cell	r8	yes, without plots	5	5		no plots by design (ge, single-cell)
+Nathan_2022_reannotated	QTS000049	QTD000897	Nathan_2022_reannotated — regulatory T cell	ge	single-cell	r8	yes, without plots	731	731		no plots by design (ge, single-cell)
+Nathan_2022_reannotated	QTS000049	QTD000898	Nathan_2022_reannotated — CD4+ TCM cell	ge	single-cell	r8	yes, without plots	4053	4053		no plots by design (ge, single-cell)
+Nathan_2022_reannotated	QTS000049	QTD000899	Nathan_2022_reannotated — CD4+ TEM cell	ge	single-cell	r8	yes, without plots	1597	1597		no plots by design (ge, single-cell)
+Nathan_2022_reannotated	QTS000049	QTD000900	Nathan_2022_reannotated — Tem/Temra cytotoxic T cell	ge	single-cell	r8	yes, without plots	698	698		no plots by design (ge, single-cell)
+Nathan_2022_reannotated	QTS000049	QTD000901	Nathan_2022_reannotated — CD8+ TEM cell	ge	single-cell	r8	yes, without plots	585	585		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000902	Cytoimmgen_reannotated — T cell (anti-CD3-CD28_40H)	ge	single-cell	r8	yes, without plots	1050	1050		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000903	Cytoimmgen_reannotated — T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	723	723		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000904	Cytoimmgen_reannotated — regulatory T cell (anti-CD3-CD28_16H)	ge	single-cell	r8	yes, without plots	553	553		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000905	Cytoimmgen_reannotated — regulatory T cell (anti-CD3-CD28_40H)	ge	single-cell	r8	yes, without plots	1042	1042		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000906	Cytoimmgen_reannotated — regulatory T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	1927	1927		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000907	Cytoimmgen_reannotated — regulatory T cell (naive_16H)	ge	single-cell	r8	yes, without plots	17	17		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000908	Cytoimmgen_reannotated — regulatory T cell (anti-CD3-CD28_16H)	ge	single-cell	r8	yes, without plots	1495	1495		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000909	Cytoimmgen_reannotated — regulatory T cell (anti-CD3-CD28_40H)	ge	single-cell	r8	yes, without plots	1400	1400		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000910	Cytoimmgen_reannotated — regulatory T cell (anti-CD3-CD28_5D)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 59)
+Cytoimmgen_reannotated	QTS000050	QTD000911	Cytoimmgen_reannotated — CD4+ TCM cell (anti-CD3-CD28_16H)	ge	single-cell	r8	yes, without plots	309	309		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000912	Cytoimmgen_reannotated — CD4+ TCM cell (anti-CD3-CD28_40H)	ge	single-cell	r8	yes, without plots	41	41		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000913	Cytoimmgen_reannotated — CD4+ TCM cell (anti-CD3-CD28_5D)	ge	single-cell	r8	yes, without plots	62	62		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000914	Cytoimmgen_reannotated — CD4+ TCM cell (naive_16H)	ge	single-cell	r8	yes, without plots	1888	1888		no plots by design (ge, single-cell)
+Cytoimmgen_reannotated	QTS000050	QTD000915	Cytoimmgen_reannotated — CD4+ TEM cell (anti-CD3-CD28_16H)	ge	single-cell	r8	no	0			no credible sets in the r8 SuSiE results (sample size 59)
+Cytoimmgen_reannotated	QTS000050	QTD000916	Cytoimmgen_reannotated — CD4+ TEM cell (naive_16H)	ge	single-cell	r8	yes, without plots	76	76		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000917	Natri_2024 — alveolar type 2 cell	ge	single-cell	r8	yes, without plots	76	76		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000918	Natri_2024 — alveolar macrophage	ge	single-cell	r8	yes, without plots	23	23		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000919	Natri_2024 — arteriole endothelial cell	ge	single-cell	r8	yes, without plots	8	8		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000920	Natri_2024 — basal cell	ge	single-cell	r8	yes, without plots	3	3		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000921	Natri_2024 — CD4+ T cell	ge	single-cell	r8	yes, without plots	1	1		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000922	Natri_2024 — CD8+ T cell	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000923	Natri_2024 — ciliated epithelial cell	ge	single-cell	r8	yes, without plots	234	234		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000924	Natri_2024 — classical monocyte	ge	single-cell	r8	yes, without plots	50	50		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000925	Natri_2024 — lung interstitial macrophage	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000926	Natri_2024 — classical monocyte	ge	single-cell	r8	yes, without plots	33	33		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000927	Natri_2024 — macrophage	ge	single-cell	r8	yes, without plots	188	188		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000928	Natri_2024 — NK cell	ge	single-cell	r8	yes, without plots	2	2		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000929	Natri_2024 — NA	ge	single-cell	r8	yes, without plots	11	11		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000930	Natri_2024 — bronchioalveolar stem cell	ge	single-cell	r8	yes, without plots	37	37		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000931	Natri_2024 — bronchioalveolar stem cell	ge	single-cell	r8	yes, without plots	12	12		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000932	Natri_2024 — bronchioalveolar stem cell	ge	single-cell	r8	yes, without plots	20	20		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000933	Natri_2024 — vein endothelial cell	ge	single-cell	r8	yes, without plots	4	4		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000934	Natri_2024 — venule endothelial cell	ge	single-cell	r8	yes, without plots	5	5		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000935	Natri_2024 — alveolar capillary type 2 endothelial cell	ge	single-cell	r8	yes, without plots	1	1		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000936	Natri_2024 — conventional dendritic cell	ge	single-cell	r8	yes, without plots	13	13		no plots by design (ge, single-cell)
+Natri_2024	QTS000051	QTD000937	Natri_2024 — monocyte-derived dendritic cell	ge	single-cell	r8	yes, without plots	18	18		no plots by design (ge, single-cell)
+INTERVAL_RNA	QTS000053	QTD001000	INTERVAL_RNA — blood	ge	bulk	r8	yes, with plots	43704	167	6934	167 credible sets have no plot and are shown without one (cause not investigated yet)
+INTERVAL_RNA	QTS000053	QTD001001	INTERVAL_RNA — blood	leafcutter	bulk	r8	yes, with plots	12592	0	1710	
+INTERVAL_RNA	QTS000053	QTD001002	INTERVAL_RNA — blood	majiq	bulk	r8	yes, with plots	47804	0	11212	Open Targets has a different run of this dataset: ~8091 of 47804 credible sets have no Open Targets link
+INTERVAL_RNA_WGS	QTS000054	QTD001003	INTERVAL_RNA_WGS — blood	ge	bulk	r8	yes, with plots	37103	154	7909	154 credible sets have no plot and are shown without one (cause not investigated yet); plot file comes from our copy coverage_plots/INTERVAL_RNA_WGS_chrX_merged/
+INTERVAL_RNA_WGS	QTS000054	QTD001004	INTERVAL_RNA_WGS — blood	leafcutter	bulk	r8	yes, with plots	9709	0	1713	plot file comes from our copy coverage_plots/INTERVAL_RNA_WGS_chrX_merged/
+INTERVAL_RNA_WGS	QTS000054	QTD001005	INTERVAL_RNA_WGS — blood	majiq	bulk	r8	yes, with plots	37691	0	10379	plot file comes from our copy coverage_plots/INTERVAL_RNA_WGS_chrX_merged/ (631 chrX credible sets added 2026-12-19); Open Targets has a different run of this dataset: ~6465 of 37691 credible sets have no Open Targets link
+AFR_LCL	QTS000055	QTD001006	AFR_LCL — LCL	ge	bulk	r8	yes, with plots	22400	0	3972	
+AFR_LCL	QTS000055	QTD001007	AFR_LCL — LCL	exon	bulk	r8	yes, with plots	17608	0	0	
+AFR_LCL	QTS000055	QTD001008	AFR_LCL — LCL	tx	bulk	r8	yes, with plots	18745	0	4193	
+AFR_LCL	QTS000055	QTD001009	AFR_LCL — LCL	txrev	bulk	r8	yes, with plots	22539	0	4963	
+AFR_LCL	QTS000055	QTD001010	AFR_LCL — LCL	leafcutter	bulk	r8	yes, with plots	13984	0	2019	
+AFR_LCL	QTS000055	QTD001011	AFR_LCL — LCL	majiq	bulk	r8	yes, with plots	54971	0	12889	
+DICE	QTS000056	QTD001012	DICE — CD4+ T cell	ge	single-cell	r8	yes, without plots	569	569		no plots by design (ge, single-cell)
+DICE	QTS000056	QTD001013	DICE — Tfh cell	ge	single-cell	r8	yes, without plots	657	657		no plots by design (ge, single-cell)
+DICE	QTS000056	QTD001014	DICE — Th1 cell	ge	single-cell	r8	yes, without plots	540	540		no plots by design (ge, single-cell)
+DICE	QTS000056	QTD001015	DICE — Th17 cell	ge	single-cell	r8	yes, without plots	617	617		no plots by design (ge, single-cell)
+DICE	QTS000056	QTD001016	DICE — Th17 cell	ge	single-cell	r8	yes, without plots	674	674		no plots by design (ge, single-cell)
+DICE	QTS000056	QTD001017	DICE — Th2 cell	ge	single-cell	r8	yes, without plots	646	646		no plots by design (ge, single-cell)
+DICE	QTS000056	QTD001018	DICE — Treg memory	ge	single-cell	r8	yes, without plots	661	661		no plots by design (ge, single-cell)
+DICE	QTS000056	QTD001019	DICE — Treg naive	ge	single-cell	r8	yes, without plots	648	648		no plots by design (ge, single-cell)
+DICE_reannotated	QTS000057	QTD001020	DICE_reannotated — regulatory T cell	ge	single-cell	r8	yes, without plots	1462	1462		no plots by design (ge, single-cell)
+DICE_reannotated	QTS000057	QTD001021	DICE_reannotated — T cell	ge	single-cell	r8	yes, without plots	60	60		no plots by design (ge, single-cell)
+DICE_reannotated	QTS000057	QTD001022	DICE_reannotated — CD4+ TCM cell	ge	single-cell	r8	yes, without plots	1286	1286		no plots by design (ge, single-cell)
+DICE_reannotated	QTS000057	QTD001023	DICE_reannotated — CD4+ TEM cell	ge	single-cell	r8	yes, without plots	1202	1202		no plots by design (ge, single-cell)
+DICE_reannotated	QTS000057	QTD001024	DICE_reannotated — CD8+ TEM cell	ge	single-cell	r8	yes, without plots	11	11		no plots by design (ge, single-cell)
+DICE_reannotated	QTS000057	QTD001025	DICE_reannotated — Th17 cell	ge	single-cell	r8	yes, without plots	1096	1096		no plots by design (ge, single-cell)
+Nassiri_2025	QTS000058	QTD001030	Nassiri_2025 — monocyte	ge	bulk	r8	yes, with plots	7011	0	1171	
+Nassiri_2025	QTS000058	QTD001031	Nassiri_2025 — monocyte	exon	bulk	r8	yes, with plots	5277	0	0	
+Nassiri_2025	QTS000058	QTD001032	Nassiri_2025 — monocyte	tx	bulk	r8	yes, with plots	4100	0	952	
+Nassiri_2025	QTS000058	QTD001033	Nassiri_2025 — monocyte	txrev	bulk	r8	yes, with plots	4926	0	1041	
+Nassiri_2025	QTS000058	QTD001034	Nassiri_2025 — monocyte	leafcutter	bulk	r8	yes, with plots	2696	0	389	
+Nassiri_2025	QTS000058	QTD001035	Nassiri_2025 — monocyte	majiq	bulk	r8	yes, with plots	9015	0	2013	
+Nassiri_2025	QTS000058	QTD001036	Nassiri_2025 — monocyte (IFNg_24h)	ge	bulk	r8	yes, with plots	5233	0	913	
+Nassiri_2025	QTS000058	QTD001037	Nassiri_2025 — monocyte (IFNg_24h)	exon	bulk	r8	yes, with plots	3806	0	0	
+Nassiri_2025	QTS000058	QTD001038	Nassiri_2025 — monocyte (IFNg_24h)	tx	bulk	r8	yes, with plots	3074	0	700	
+Nassiri_2025	QTS000058	QTD001039	Nassiri_2025 — monocyte (IFNg_24h)	txrev	bulk	r8	yes, with plots	3644	0	744	
+Nassiri_2025	QTS000058	QTD001040	Nassiri_2025 — monocyte (IFNg_24h)	leafcutter	bulk	r8	yes, with plots	1988	0	248	
+Nassiri_2025	QTS000058	QTD001041	Nassiri_2025 — monocyte (IFNg_24h)	majiq	bulk	r8	yes, with plots	6801	0	1539	
+Nassiri_2025	QTS000058	QTD001042	Nassiri_2025 — monocyte (LPS_24h)	ge	bulk	r8	yes, with plots	6060	0	964	
+Nassiri_2025	QTS000058	QTD001043	Nassiri_2025 — monocyte (LPS_24h)	exon	bulk	r8	yes, with plots	4692	0	0	
+Nassiri_2025	QTS000058	QTD001044	Nassiri_2025 — monocyte (LPS_24h)	tx	bulk	r8	yes, with plots	3542	0	754	
+Nassiri_2025	QTS000058	QTD001045	Nassiri_2025 — monocyte (LPS_24h)	txrev	bulk	r8	yes, with plots	4281	0	914	
+Nassiri_2025	QTS000058	QTD001046	Nassiri_2025 — monocyte (LPS_24h)	leafcutter	bulk	r8	yes, with plots	2540	0	374	
+Nassiri_2025	QTS000058	QTD001047	Nassiri_2025 — monocyte (LPS_24h)	majiq	bulk	r8	yes, with plots	8569	0	1903	
+MacroMap	QTS000059	QTD001055	MacroMap — macrophage (CIL_24h)	ge	bulk	r8	yes, with plots	2641	0	438	
+MacroMap	QTS000059	QTD001056	MacroMap — macrophage (CIL_24h)	exon	bulk	r8	yes, with plots	3167	0	0	
+MacroMap	QTS000059	QTD001057	MacroMap — macrophage (CIL_24h)	tx	bulk	r8	yes, with plots	1158	0	251	
+MacroMap	QTS000059	QTD001058	MacroMap — macrophage (CIL_24h)	txrev	bulk	r8	yes, with plots	1569	0	321	
+MacroMap	QTS000059	QTD001059	MacroMap — macrophage (CIL_24h)	leafcutter	bulk	r8	yes, with plots	857	0	137	
+MacroMap	QTS000059	QTD001060	MacroMap — macrophage (CIL_24h)	majiq	bulk	r8	yes, with plots	2282	0	456	
+MacroMap	QTS000059	QTD001061	MacroMap — macrophage (CIL_6h)	ge	bulk	r8	yes, with plots	2256	0	380	
+MacroMap	QTS000059	QTD001062	MacroMap — macrophage (CIL_6h)	exon	bulk	r8	yes, with plots	2755	0	0	
+MacroMap	QTS000059	QTD001063	MacroMap — macrophage (CIL_6h)	tx	bulk	r8	yes, with plots	1033	0	235	
+MacroMap	QTS000059	QTD001064	MacroMap — macrophage (CIL_6h)	txrev	bulk	r8	yes, with plots	1359	0	304	
+MacroMap	QTS000059	QTD001065	MacroMap — macrophage (CIL_6h)	leafcutter	bulk	r8	yes, with plots	885	0	126	
+MacroMap	QTS000059	QTD001066	MacroMap — macrophage (CIL_6h)	majiq	bulk	r8	yes, with plots	1900	0	349	
+MacroMap	QTS000059	QTD001067	MacroMap — macrophage (naive_24h)	ge	bulk	r8	yes, with plots	2944	0	526	
+MacroMap	QTS000059	QTD001068	MacroMap — macrophage (naive_24h)	exon	bulk	r8	yes, with plots	3605	0	0	
+MacroMap	QTS000059	QTD001069	MacroMap — macrophage (naive_24h)	tx	bulk	r8	yes, with plots	1448	0	355	
+MacroMap	QTS000059	QTD001070	MacroMap — macrophage (naive_24h)	txrev	bulk	r8	yes, with plots	1892	0	449	
+MacroMap	QTS000059	QTD001071	MacroMap — macrophage (naive_24h)	leafcutter	bulk	r8	yes, with plots	1002	0	167	
+MacroMap	QTS000059	QTD001072	MacroMap — macrophage (naive_24h)	majiq	bulk	r8	yes, with plots	2060	0	532	
+MacroMap	QTS000059	QTD001073	MacroMap — macrophage (naive_6h)	ge	bulk	r8	yes, with plots	2618	0	418	
+MacroMap	QTS000059	QTD001074	MacroMap — macrophage (naive_6h)	exon	bulk	r8	yes, with plots	3406	0	0	
+MacroMap	QTS000059	QTD001075	MacroMap — macrophage (naive_6h)	tx	bulk	r8	yes, with plots	1338	0	318	
+MacroMap	QTS000059	QTD001076	MacroMap — macrophage (naive_6h)	txrev	bulk	r8	yes, with plots	1589	0	342	
+MacroMap	QTS000059	QTD001077	MacroMap — macrophage (naive_6h)	leafcutter	bulk	r8	yes, with plots	905	0	149	
+MacroMap	QTS000059	QTD001078	MacroMap — macrophage (naive_6h)	majiq	bulk	r8	yes, with plots	1904	0	469	
+MacroMap	QTS000059	QTD001079	MacroMap — macrophage (IFNb_24h)	ge	bulk	r8	yes, with plots	2896	0	485	
+MacroMap	QTS000059	QTD001080	MacroMap — macrophage (IFNb_24h)	exon	bulk	r8	yes, with plots	3467	0	0	
+MacroMap	QTS000059	QTD001081	MacroMap — macrophage (IFNb_24h)	tx	bulk	r8	yes, with plots	1348	0	311	
+MacroMap	QTS000059	QTD001082	MacroMap — macrophage (IFNb_24h)	txrev	bulk	r8	yes, with plots	1782	0	399	
+MacroMap	QTS000059	QTD001083	MacroMap — macrophage (IFNb_24h)	leafcutter	bulk	r8	yes, with plots	1024	0	166	
+MacroMap	QTS000059	QTD001084	MacroMap — macrophage (IFNb_24h)	majiq	bulk	r8	yes, with plots	2363	0	544	
+MacroMap	QTS000059	QTD001085	MacroMap — macrophage (IFNb_6h)	ge	bulk	r8	yes, with plots	2601	0	434	
+MacroMap	QTS000059	QTD001086	MacroMap — macrophage (IFNb_6h)	exon	bulk	r8	yes, with plots	2992	0	0	
+MacroMap	QTS000059	QTD001087	MacroMap — macrophage (IFNb_6h)	tx	bulk	r8	yes, with plots	1227	0	275	
+MacroMap	QTS000059	QTD001088	MacroMap — macrophage (IFNb_6h)	txrev	bulk	r8	yes, with plots	1446	0	345	
+MacroMap	QTS000059	QTD001089	MacroMap — macrophage (IFNb_6h)	leafcutter	bulk	r8	yes, with plots	893	0	139	
+MacroMap	QTS000059	QTD001090	MacroMap — macrophage (IFNb_6h)	majiq	bulk	r8	yes, with plots	2097	0	447	
+MacroMap	QTS000059	QTD001091	MacroMap — macrophage (IFNg_24h)	ge	bulk	r8	yes, with plots	2945	0	488	
+MacroMap	QTS000059	QTD001092	MacroMap — macrophage (IFNg_24h)	exon	bulk	r8	yes, with plots	3649	0	0	
+MacroMap	QTS000059	QTD001093	MacroMap — macrophage (IFNg_24h)	tx	bulk	r8	yes, with plots	1444	0	322	
+MacroMap	QTS000059	QTD001094	MacroMap — macrophage (IFNg_24h)	txrev	bulk	r8	yes, with plots	1906	0	403	
+MacroMap	QTS000059	QTD001095	MacroMap — macrophage (IFNg_24h)	leafcutter	bulk	r8	yes, with plots	1029	0	172	
+MacroMap	QTS000059	QTD001096	MacroMap — macrophage (IFNg_24h)	majiq	bulk	r8	yes, with plots	2474	0	587	
+MacroMap	QTS000059	QTD001097	MacroMap — macrophage (IFNg_6h)	ge	bulk	r8	yes, with plots	2656	0	423	
+MacroMap	QTS000059	QTD001098	MacroMap — macrophage (IFNg_6h)	exon	bulk	r8	yes, with plots	3114	0	0	
+MacroMap	QTS000059	QTD001099	MacroMap — macrophage (IFNg_6h)	tx	bulk	r8	yes, with plots	1297	0	304	
+MacroMap	QTS000059	QTD001100	MacroMap — macrophage (IFNg_6h)	txrev	bulk	r8	yes, with plots	1648	0	361	
+MacroMap	QTS000059	QTD001101	MacroMap — macrophage (IFNg_6h)	leafcutter	bulk	r8	yes, with plots	932	0	150	
+MacroMap	QTS000059	QTD001102	MacroMap — macrophage (IFNg_6h)	majiq	bulk	r8	yes, with plots	2126	0	454	
+MacroMap	QTS000059	QTD001103	MacroMap — macrophage (IL4_24h)	ge	bulk	r8	yes, with plots	3031	0	500	
+MacroMap	QTS000059	QTD001104	MacroMap — macrophage (IL4_24h)	exon	bulk	r8	yes, with plots	3650	0	0	
+MacroMap	QTS000059	QTD001105	MacroMap — macrophage (IL4_24h)	tx	bulk	r8	yes, with plots	1384	0	347	
+MacroMap	QTS000059	QTD001106	MacroMap — macrophage (IL4_24h)	txrev	bulk	r8	yes, with plots	1741	0	416	
+MacroMap	QTS000059	QTD001107	MacroMap — macrophage (IL4_24h)	leafcutter	bulk	r8	yes, with plots	919	0	143	
+MacroMap	QTS000059	QTD001108	MacroMap — macrophage (IL4_24h)	majiq	bulk	r8	yes, with plots	2052	0	494	
+MacroMap	QTS000059	QTD001109	MacroMap — macrophage (IL4_6h)	ge	bulk	r8	yes, with plots	2667	0	435	
+MacroMap	QTS000059	QTD001110	MacroMap — macrophage (IL4_6h)	exon	bulk	r8	yes, with plots	3205	0	0	
+MacroMap	QTS000059	QTD001111	MacroMap — macrophage (IL4_6h)	tx	bulk	r8	yes, with plots	1288	0	324	
+MacroMap	QTS000059	QTD001112	MacroMap — macrophage (IL4_6h)	txrev	bulk	r8	yes, with plots	1549	0	361	
+MacroMap	QTS000059	QTD001113	MacroMap — macrophage (IL4_6h)	leafcutter	bulk	r8	yes, with plots	925	0	159	
+MacroMap	QTS000059	QTD001114	MacroMap — macrophage (IL4_6h)	majiq	bulk	r8	yes, with plots	1870	0	469	
+MacroMap	QTS000059	QTD001115	MacroMap — macrophage (LIL10_24h)	ge	bulk	r8	yes, with plots	2820	0	448	
+MacroMap	QTS000059	QTD001116	MacroMap — macrophage (LIL10_24h)	exon	bulk	r8	yes, with plots	3394	0	0	
+MacroMap	QTS000059	QTD001117	MacroMap — macrophage (LIL10_24h)	tx	bulk	r8	yes, with plots	1220	0	274	
+MacroMap	QTS000059	QTD001118	MacroMap — macrophage (LIL10_24h)	txrev	bulk	r8	yes, with plots	1634	0	363	
+MacroMap	QTS000059	QTD001119	MacroMap — macrophage (LIL10_24h)	leafcutter	bulk	r8	yes, with plots	915	0	144	
+MacroMap	QTS000059	QTD001120	MacroMap — macrophage (LIL10_24h)	majiq	bulk	r8	yes, with plots	1918	0	444	
+MacroMap	QTS000059	QTD001121	MacroMap — macrophage (LIL10_6h)	ge	bulk	r8	yes, with plots	2607	0	427	
+MacroMap	QTS000059	QTD001122	MacroMap — macrophage (LIL10_6h)	exon	bulk	r8	yes, with plots	3014	0	0	
+MacroMap	QTS000059	QTD001123	MacroMap — macrophage (LIL10_6h)	tx	bulk	r8	yes, with plots	1191	0	274	
+MacroMap	QTS000059	QTD001124	MacroMap — macrophage (LIL10_6h)	txrev	bulk	r8	yes, with plots	1525	0	327	
+MacroMap	QTS000059	QTD001125	MacroMap — macrophage (LIL10_6h)	leafcutter	bulk	r8	yes, with plots	894	0	132	
+MacroMap	QTS000059	QTD001126	MacroMap — macrophage (LIL10_6h)	majiq	bulk	r8	yes, with plots	2031	0	415	
+MacroMap	QTS000059	QTD001127	MacroMap — macrophage (MBP_24h)	ge	bulk	r8	yes, with plots	2450	0	388	
+MacroMap	QTS000059	QTD001128	MacroMap — macrophage (MBP_24h)	exon	bulk	r8	yes, with plots	3229	0	0	
+MacroMap	QTS000059	QTD001129	MacroMap — macrophage (MBP_24h)	tx	bulk	r8	yes, with plots	1209	0	279	
+MacroMap	QTS000059	QTD001130	MacroMap — macrophage (MBP_24h)	txrev	bulk	r8	yes, with plots	1528	0	352	
+MacroMap	QTS000059	QTD001131	MacroMap — macrophage (MBP_24h)	leafcutter	bulk	r8	yes, with plots	865	0	144	
+MacroMap	QTS000059	QTD001132	MacroMap — macrophage (MBP_24h)	majiq	bulk	r8	yes, with plots	1775	0	456	
+MacroMap	QTS000059	QTD001133	MacroMap — macrophage (MBP_6h)	ge	bulk	r8	yes, with plots	2310	0	380	
+MacroMap	QTS000059	QTD001134	MacroMap — macrophage (MBP_6h)	exon	bulk	r8	yes, with plots	2960	0	0	
+MacroMap	QTS000059	QTD001135	MacroMap — macrophage (MBP_6h)	tx	bulk	r8	yes, with plots	1172	0	278	
+MacroMap	QTS000059	QTD001136	MacroMap — macrophage (MBP_6h)	txrev	bulk	r8	yes, with plots	1515	0	339	
+MacroMap	QTS000059	QTD001137	MacroMap — macrophage (MBP_6h)	leafcutter	bulk	r8	yes, with plots	899	0	157	
+MacroMap	QTS000059	QTD001138	MacroMap — macrophage (MBP_6h)	majiq	bulk	r8	yes, with plots	1660	0	391	
+MacroMap	QTS000059	QTD001139	MacroMap — macrophage (Pam3CSK4_24h)	ge	bulk	r8	yes, with plots	2738	0	459	
+MacroMap	QTS000059	QTD001140	MacroMap — macrophage (Pam3CSK4_24h)	exon	bulk	r8	yes, with plots	3421	0	0	
+MacroMap	QTS000059	QTD001141	MacroMap — macrophage (Pam3CSK4_24h)	tx	bulk	r8	yes, with plots	1323	0	309	
+MacroMap	QTS000059	QTD001142	MacroMap — macrophage (Pam3CSK4_24h)	txrev	bulk	r8	yes, with plots	1698	0	382	
+MacroMap	QTS000059	QTD001143	MacroMap — macrophage (Pam3CSK4_24h)	leafcutter	bulk	r8	yes, with plots	927	0	149	
+MacroMap	QTS000059	QTD001144	MacroMap — macrophage (Pam3CSK4_24h)	majiq	bulk	r8	yes, with plots	2078	0	463	
+MacroMap	QTS000059	QTD001145	MacroMap — macrophage (Pam3CSK4_6h)	ge	bulk	r8	yes, with plots	2280	0	402	
+MacroMap	QTS000059	QTD001146	MacroMap — macrophage (Pam3CSK4_6h)	exon	bulk	r8	yes, with plots	2839	0	0	
+MacroMap	QTS000059	QTD001147	MacroMap — macrophage (Pam3CSK4_6h)	tx	bulk	r8	yes, with plots	1176	0	284	
+MacroMap	QTS000059	QTD001148	MacroMap — macrophage (Pam3CSK4_6h)	txrev	bulk	r8	yes, with plots	1390	0	307	
+MacroMap	QTS000059	QTD001149	MacroMap — macrophage (Pam3CSK4_6h)	leafcutter	bulk	r8	yes, with plots	913	0	137	
+MacroMap	QTS000059	QTD001150	MacroMap — macrophage (Pam3CSK4_6h)	majiq	bulk	r8	yes, with plots	1809	0	394	
+MacroMap	QTS000059	QTD001151	MacroMap — macrophage (PIC_24h)	ge	bulk	r8	yes, with plots	2255	0	349	
+MacroMap	QTS000059	QTD001152	MacroMap — macrophage (PIC_24h)	exon	bulk	r8	yes, with plots	2439	0	0	
+MacroMap	QTS000059	QTD001153	MacroMap — macrophage (PIC_24h)	tx	bulk	r8	yes, with plots	829	0	182	
+MacroMap	QTS000059	QTD001154	MacroMap — macrophage (PIC_24h)	txrev	bulk	r8	yes, with plots	1127	0	270	
+MacroMap	QTS000059	QTD001155	MacroMap — macrophage (PIC_24h)	leafcutter	bulk	r8	yes, with plots	748	0	110	
+MacroMap	QTS000059	QTD001156	MacroMap — macrophage (PIC_24h)	majiq	bulk	r8	yes, with plots	1720	0	339	
+MacroMap	QTS000059	QTD001157	MacroMap — macrophage (PIC_6h)	ge	bulk	r8	yes, with plots	2081	0	343	
+MacroMap	QTS000059	QTD001158	MacroMap — macrophage (PIC_6h)	exon	bulk	r8	yes, with plots	2448	0	0	
+MacroMap	QTS000059	QTD001159	MacroMap — macrophage (PIC_6h)	tx	bulk	r8	yes, with plots	970	0	230	
+MacroMap	QTS000059	QTD001160	MacroMap — macrophage (PIC_6h)	txrev	bulk	r8	yes, with plots	1198	0	279	
+MacroMap	QTS000059	QTD001161	MacroMap — macrophage (PIC_6h)	leafcutter	bulk	r8	yes, with plots	750	0	128	
+MacroMap	QTS000059	QTD001162	MacroMap — macrophage (PIC_6h)	majiq	bulk	r8	yes, with plots	1529	0	373	
+MacroMap	QTS000059	QTD001163	MacroMap — macrophage (Prec_D0)	ge	bulk	r8	yes, with plots	1623	0	258	
+MacroMap	QTS000059	QTD001164	MacroMap — macrophage (Prec_D0)	exon	bulk	r8	yes, with plots	2184	0	0	
+MacroMap	QTS000059	QTD001165	MacroMap — macrophage (Prec_D0)	tx	bulk	r8	yes, with plots	868	0	221	
+MacroMap	QTS000059	QTD001166	MacroMap — macrophage (Prec_D0)	txrev	bulk	r8	yes, with plots	1066	0	255	
+MacroMap	QTS000059	QTD001167	MacroMap — macrophage (Prec_D0)	leafcutter	bulk	r8	yes, with plots	779	0	124	
+MacroMap	QTS000059	QTD001168	MacroMap — macrophage (Prec_D0)	majiq	bulk	r8	yes, with plots	1422	0	359	
+MacroMap	QTS000059	QTD001169	MacroMap — macrophage (Prec_D2)	ge	bulk	r8	yes, with plots	3104	0	521	
+MacroMap	QTS000059	QTD001170	MacroMap — macrophage (Prec_D2)	exon	bulk	r8	yes, with plots	3764	0	0	
+MacroMap	QTS000059	QTD001171	MacroMap — macrophage (Prec_D2)	tx	bulk	r8	yes, with plots	1611	0	409	
+MacroMap	QTS000059	QTD001172	MacroMap — macrophage (Prec_D2)	txrev	bulk	r8	yes, with plots	1986	0	458	
+MacroMap	QTS000059	QTD001173	MacroMap — macrophage (Prec_D2)	leafcutter	bulk	r8	yes, with plots	1055	0	177	
+MacroMap	QTS000059	QTD001174	MacroMap — macrophage (Prec_D2)	majiq	bulk	r8	yes, with plots	2414	0	635	
+MacroMap	QTS000059	QTD001175	MacroMap — macrophage (R848_24h)	ge	bulk	r8	yes, with plots	2870	0	475	
+MacroMap	QTS000059	QTD001176	MacroMap — macrophage (R848_24h)	exon	bulk	r8	yes, with plots	3533	0	0	
+MacroMap	QTS000059	QTD001177	MacroMap — macrophage (R848_24h)	tx	bulk	r8	yes, with plots	1353	0	311	
+MacroMap	QTS000059	QTD001178	MacroMap — macrophage (R848_24h)	txrev	bulk	r8	yes, with plots	1810	0	411	
+MacroMap	QTS000059	QTD001179	MacroMap — macrophage (R848_24h)	leafcutter	bulk	r8	yes, with plots	972	0	153	
+MacroMap	QTS000059	QTD001180	MacroMap — macrophage (R848_24h)	majiq	bulk	r8	yes, with plots	2171	0	508	
+MacroMap	QTS000059	QTD001181	MacroMap — macrophage (R848_6h)	ge	bulk	r8	yes, with plots	2533	0	424	
+MacroMap	QTS000059	QTD001182	MacroMap — macrophage (R848_6h)	exon	bulk	r8	yes, with plots	3125	0	0	
+MacroMap	QTS000059	QTD001183	MacroMap — macrophage (R848_6h)	tx	bulk	r8	yes, with plots	1203	0	289	
+MacroMap	QTS000059	QTD001184	MacroMap — macrophage (R848_6h)	txrev	bulk	r8	yes, with plots	1540	0	339	
+MacroMap	QTS000059	QTD001185	MacroMap — macrophage (R848_6h)	leafcutter	bulk	r8	yes, with plots	916	0	142	
+MacroMap	QTS000059	QTD001186	MacroMap — macrophage (R848_6h)	majiq	bulk	r8	yes, with plots	1886	0	427	
+MacroMap	QTS000059	QTD001187	MacroMap — macrophage (LPS_24h)	ge	bulk	r8	yes, with plots	2735	0	446	
+MacroMap	QTS000059	QTD001188	MacroMap — macrophage (LPS_24h)	exon	bulk	r8	yes, with plots	3465	0	0	
+MacroMap	QTS000059	QTD001189	MacroMap — macrophage (LPS_24h)	tx	bulk	r8	yes, with plots	1343	0	335	
+MacroMap	QTS000059	QTD001190	MacroMap — macrophage (LPS_24h)	txrev	bulk	r8	yes, with plots	1688	0	371	
+MacroMap	QTS000059	QTD001191	MacroMap — macrophage (LPS_24h)	leafcutter	bulk	r8	yes, with plots	914	0	140	
+MacroMap	QTS000059	QTD001192	MacroMap — macrophage (LPS_24h)	majiq	bulk	r8	yes, with plots	2056	0	447	
+MacroMap	QTS000059	QTD001193	MacroMap — macrophage (LPS_6h)	ge	bulk	r8	yes, with plots	2346	0	394	
+MacroMap	QTS000059	QTD001194	MacroMap — macrophage (LPS_6h)	exon	bulk	r8	yes, with plots	2744	0	0	
+MacroMap	QTS000059	QTD001195	MacroMap — macrophage (LPS_6h)	tx	bulk	r8	yes, with plots	1075	0	250	
+MacroMap	QTS000059	QTD001196	MacroMap — macrophage (LPS_6h)	txrev	bulk	r8	yes, with plots	1357	0	300	
+MacroMap	QTS000059	QTD001197	MacroMap — macrophage (LPS_6h)	leafcutter	bulk	r8	yes, with plots	901	0	134	
+MacroMap	QTS000059	QTD001198	MacroMap — macrophage (LPS_6h)	majiq	bulk	r8	yes, with plots	1906	0	377	
+GAinS	QTS000062	QTD001271	GAinS — blood (sepsis)	ge	bulk	r8	yes, with plots	11512	0	1895	
+GAinS	QTS000062	QTD001272	GAinS — blood (sepsis)	exon	bulk	r8	yes, with plots	9511	0	0	
+GAinS	QTS000062	QTD001273	GAinS — blood (sepsis)	tx	bulk	r8	yes, with plots	6956	0	1515	
+GAinS	QTS000062	QTD001274	GAinS — blood (sepsis)	txrev	bulk	r8	yes, with plots	8906	0	1908	
+GAinS	QTS000062	QTD001275	GAinS — blood (sepsis)	leafcutter	bulk	r8	yes, with plots	5505	0	830	
+GAinS	QTS000062	QTD001276	GAinS — blood (sepsis)	majiq	bulk	r8	yes, with plots	22146	0	5453	
+TenK10K_phase1	QTS000064	QTD001283	TenK10K_phase1 — dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001284	TenK10K_phase1 — B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001285	TenK10K_phase1 — memory B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001286	TenK10K_phase1 — naive B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001287	TenK10K_phase1 — classical monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001288	TenK10K_phase1 — non-classical monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001289	TenK10K_phase1 — CD4+ CTL cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001290	TenK10K_phase1 — CD4+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001291	TenK10K_phase1 — CD4+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001292	TenK10K_phase1 — CD4+ TCM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001293	TenK10K_phase1 — CD4+ TEM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001294	TenK10K_phase1 — CD8+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001295	TenK10K_phase1 — CD8+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001296	TenK10K_phase1 — CD8+ TCM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001297	TenK10K_phase1 — CD8+ TEM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001298	TenK10K_phase1 — conventional dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001299	TenK10K_phase1 — conventional dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001300	TenK10K_phase1 — double negative T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001301	TenK10K_phase1 — gdT cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001302	TenK10K_phase1 — hematopoietic multipotent progenitor cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001303	TenK10K_phase1 — innate lymphoid cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001304	TenK10K_phase1 — MAIT cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001305	TenK10K_phase1 — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001306	TenK10K_phase1 — CD56+ NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001307	TenK10K_phase1 — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001308	TenK10K_phase1 — plasmacytoid dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001309	TenK10K_phase1 — plasmablast	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+TenK10K_phase1	QTS000064	QTD001310	TenK10K_phase1 — regulatory T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AdipoExpress	QTS000065	QTD001311	AdipoExpress — adipose	ge	bulk	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001312	Finngen_Multiome — B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001313	Finngen_Multiome — CD4+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001314	Finngen_Multiome — CD8+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001315	Finngen_Multiome — dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001316	Finngen_Multiome — monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001317	Finngen_Multiome — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001318	Finngen_Multiome — peripheral blood mononuclear cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001319	Finngen_Multiome — peripheral blood mononuclear cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001320	Finngen_Multiome — T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001321	Finngen_Multiome — B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001322	Finngen_Multiome — memory B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001323	Finngen_Multiome — naive B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001324	Finngen_Multiome — classical monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001325	Finngen_Multiome — non-classical monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001326	Finngen_Multiome — CD4+ CTL cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001327	Finngen_Multiome — CD4+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001328	Finngen_Multiome — CD4+ TCM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001329	Finngen_Multiome — CD4+ TEM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001330	Finngen_Multiome — CD8+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001331	Finngen_Multiome — CD8+ TEM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001332	Finngen_Multiome — hematopoietic multipotent progenitor cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001333	Finngen_Multiome — innate lymphoid cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001334	Finngen_Multiome — MAIT cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001335	Finngen_Multiome — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001336	Finngen_Multiome — CD56+ NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001337	Finngen_Multiome — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001338	Finngen_Multiome — plasmablast	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001339	Finngen_Multiome — platelet	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001340	Finngen_Multiome — regulatory T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001341	Finngen_Multiome — conventional dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001342	Finngen_Multiome — double negative T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001343	Finngen_Multiome — gdT cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+Finngen_Multiome	QTS000066	QTD001344	Finngen_Multiome — plasmacytoid dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001403	AIDA — CD16+ monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001404	AIDA — classical monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001405	AIDA — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001406	AIDA — CD1c-positive myeloid dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001407	AIDA — CD4+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001408	AIDA — CD4+ CTL cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001409	AIDA — CD8+ T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001410	AIDA — CD8-positive, alpha-beta cytotoxic T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001411	AIDA — CD8-positive, alpha-beta memory T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001412	AIDA — T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001413	AIDA — CD4+ TCM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001414	AIDA — CD4+ TEM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001415	AIDA — gdT cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001416	AIDA — memory B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001417	AIDA — MAIT cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001418	AIDA — myeloid cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001419	AIDA — naive B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001420	AIDA — naive thymus-derived CD4-positive, alpha-beta T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001421	AIDA — naive thymus-derived CD8-positive, alpha-beta T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001422	AIDA — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001423	AIDA — platelet	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA	QTS000069	QTD001424	AIDA — regulatory T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001425	AIDA_reannotated — NK cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001426	AIDA_reannotated — classical monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001427	AIDA_reannotated — conventional dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001428	AIDA_reannotated — MAIT cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001429	AIDA_reannotated — memory B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001430	AIDA_reannotated — naive B cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001431	AIDA_reannotated — non-classical monocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001432	AIDA_reannotated — regulatory T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001433	AIDA_reannotated — CD8+ TCM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001434	AIDA_reannotated — CD4+ TCM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001435	AIDA_reannotated — CD4+ TEM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001436	AIDA_reannotated — Tem/Temra cytotoxic T cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001437	AIDA_reannotated — CD8+ TEM cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+AIDA_reannotated	QTS000070	QTD001438	AIDA_reannotated — plasmacytoid dendritic cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001370	PsychAD — astrocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001372	PsychAD — glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001382	PsychAD — endothelial cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001384	PsychAD — GABAergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001394	PsychAD — mural cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001395	PsychAD — oligodendrocyte precursor cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001397	PsychAD — oligodendrocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001392	PsychAD — leukocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001373	PsychAD — L2/3 intratelencephalic projecting glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001374	PsychAD — L2/3 intratelencephalic projecting glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001375	PsychAD — L2/3 intratelencephalic projecting glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001376	PsychAD — L2/3 intratelencephalic projecting glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001377	PsychAD — L5/6 near-projecting glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001378	PsychAD — L6b glutamatergic cortical neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001379	PsychAD — L6 corticothalamic-projecting glutamatergic cortical neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001380	PsychAD — L6 intratelencephalic projecting glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001381	PsychAD — L6 intratelencephalic projecting glutamatergic neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001383	PsychAD — endothelial cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001385	PsychAD — STR SST-ADARB2 GABA sst GABAergic interneuron (Primate)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001386	PsychAD — Lamp5 Lhx6 neuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001387	PsychAD — lamp5 GABAergic interneuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001388	PsychAD — pvalb GABAergic interneuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001389	PsychAD — pvalb chandelier GABAergic interneuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001390	PsychAD — sst GABAergic interneuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001391	PsychAD — VIP GABAergic interneuron	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001393	PsychAD — microglial cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001396	PsychAD — oligodendrocyte precursor cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001398	PsychAD — oligodendrocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001399	PsychAD — Purkinje cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001400	PsychAD — perivascular macrophage	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001401	PsychAD — smooth muscle cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001402	PsychAD — vascular leptomeningeal cell	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001369	PsychAD — lymphocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+PsychAD	QTS000068	QTD001371	PsychAD — astrocyte	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001345	SingleBrain — astrocyte (control)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001346	SingleBrain — astrocyte (disease)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001347	SingleBrain — astrocyte (female)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001348	SingleBrain — astrocyte (male)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001349	SingleBrain — glutamatergic neuron (control)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001350	SingleBrain — glutamatergic neuron (disease)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001351	SingleBrain — glutamatergic neuron (female)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001352	SingleBrain — glutamatergic neuron (male)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001353	SingleBrain — GABAergic neuron (control)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001354	SingleBrain — GABAergic neuron (disease)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001355	SingleBrain — GABAergic neuron (female)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001356	SingleBrain — GABAergic neuron (male)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001357	SingleBrain — microglial cell (control)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001358	SingleBrain — microglial cell (disease)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001359	SingleBrain — microglial cell (female)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001360	SingleBrain — microglial cell (male)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001361	SingleBrain — oligodendrocyte (control)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001362	SingleBrain — oligodendrocyte (disease)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001363	SingleBrain — oligodendrocyte (female)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001364	SingleBrain — oligodendrocyte (male)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001365	SingleBrain — oligodendrocyte precursor cell (control)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001366	SingleBrain — oligodendrocyte precursor cell (disease)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001367	SingleBrain — oligodendrocyte precursor cell (female)	ge	single-cell	upcoming	no				upcoming dataset, not released yet
+SingleBrain	QTS000067	QTD001368	SingleBrain — oligodendrocyte precursor cell (male)	ge	single-cell	upcoming	no				upcoming dataset, not released yet

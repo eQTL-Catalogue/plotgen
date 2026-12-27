@@ -86,6 +86,10 @@ Options and checks:
 * `--dataset-metadata` takes one or more metadata TSVs (paths or URLs). Every `dataset_id` must be found in one of them; use `--drop-missing-datasets` to skip the rest. If the same dataset appears in several files, its labels must agree.
 * Exact duplicate rows inside a file are written once.
 * The build fails if any key column is NULL, or if a credible set has more than one `plot_variant` or `studyLocusId`.
+* `--plotless-dirs DIR...` adds datasets that have credible sets but no plots (microarray, aptamer, single-cell; made with `scripts/make_plotless_qts.py`). Their `plot_variant` is NULL and they get no plot file.
+* `--no-plot-list TSV` (columns `dataset_id`, `credible_set`) sets `plot_variant` to NULL for credible sets that have no row in their plot file, so the browser shows them like plotless ones. Make the list from a `scripts/find_missing_plots.py` report; the build fails if the number of updated rows is not the expected one.
+* `--ot-credible-sets PARQUET` takes `studyLocusId` and `OTAR_studyId` from an Open Targets `credible_set` release (e.g. 26.12) instead of computing them. Credible sets without a match get NULL.
+* `--boxplot-noise` (needs `--plot-files copy`) runs `scripts/add_boxplot_noise.py` on the copied plot files before the build is finished, so the released boxplots cannot be joined across plots to recover genotypes. It adds ~4–5 h on 8 cores (148 min on 16 cores for 853 files on 2026-12-19, copy included) and the plot files grow by ~5%. For an existing build, run `sbatch_runs/add_boxplot_noise.sh` on its `plot_data/` instead (`--copy-links` replaces links to the per-study originals with real copies first; the script refuses to write through links).
 * Expected size: about 70 GB of SQLite for the ~100M rows in `coverage_plots` (October 2026). The Parquet cache is a few GB. A build needs about twice the final size in free space while it runs.
 
 Columns added to or changed in `credible_set_table`, compared to the pipeline's `QTS*.sqlite`:
@@ -100,10 +104,21 @@ Columns added to or changed in `credible_set_table`, compared to the pipeline's 
 
 The `idx_study_locus_id` index is created next to the existing indexes.
 
-The ID formulas follow [gentropy](https://github.com/opentargets/gentropy/blob/62b874e4c19285b08f2e8e3b82c9c587c4a443c7/src/gentropy/datasource/eqtl_catalogue/finemapping.py):
+With `--ot-credible-sets` both IDs are read from the Open Targets file. Without it they are computed. The ID formulas follow [gentropy](https://github.com/opentargets/gentropy/blob/62b874e4c19285b08f2e8e3b82c9c587c4a443c7/src/gentropy/datasource/eqtl_catalogue/finemapping.py):
 
 * `OTAR_studyId`: join `study_label`, `quantification_method`, `sample_group` and `molecular_trait_id` with `_`, lower-case the result, then replace every run of characters outside `[a-z0-9_-]` with a single `_`. The `-` is **kept**, while `+`, `.` and `:` become `_`. For example, `clu_93743_+` becomes `clu_93743__` and `clu_93743_-` stays `clu_93743_-`.
   * Open Targets uses its own project name where it differs from the eQTL Catalogue `study_label`. Currently that is only `GTEx_v10`, which Open Targets calls `GTEx-v10`, so its IDs start with `gtex-v10_…` (see `OT_STUDY_LABEL_OVERRIDES` in the script). The `study_label` column itself keeps `GTEx_v10`.
 * `studyLocusId`: `md5(OTAR_studyId + plot_variant without "chr" + "SuSie")`, with no separator. A NULL part is replaced by the string `None`.
 
 Tests: `python3 -m unittest scripts/test_build_browser_db.py`
+
+## Recent work on the browser data (December 2026)
+
+Current state, known problems and a per-dataset table: [reports/plot_data_status_2026-12-19.md](reports/plot_data_status_2026-12-19.md), [reports/plot_data_datasets_2026-12-19.tsv](reports/plot_data_datasets_2026-12-19.tsv).
+
+* **chrX plots.** The original plot runs left out chromosome X. The missing chrX credible sets of every study were plotted in small patch runs and merged into the existing plot files (`scripts/make_chrx_patch_input.py`, `scripts/check_patch_manifest.py`, `scripts/merge_chrx_patch.py`, `scripts/verify_real_merge.py`). Status and recipe: `data/chrX_patch/README.md`. INTERVAL_RNA_WGS was merged into a copy (`coverage_plots/INTERVAL_RNA_WGS_chrX_merged/`) because the original files belong to another user; the build excludes the original folder.
+* **Plotless datasets.** Microarray, aptamer and single-cell datasets are in the browser with their credible sets but without plots (`--plotless-dirs`).
+* **Open Targets links.** Open Targets changed its credible set IDs in release 26.12, so the computed IDs stopped matching. The IDs are now taken from the Open Targets release (`--ot-credible-sets`); about 92% of credible sets match.
+* **Credible sets without a plot.** The few credible sets whose plot row is missing are built with a NULL `plot_variant` (`--no-plot-list`), so the browser does not wait for a plot that does not exist.
+* **Boxplot noise.** Each person's expression value is the same in every plot of a phenotype, so two plots could be joined on the value to recover genotypes. `scripts/add_boxplot_noise.py` adds a small amount of noise to the released boxplot values (box positions move by about 1% of the panel height or less). The per-study pipeline outputs keep the clean values; only the merged version's copies are changed.
+* **Finding gaps.** `scripts/find_missing_plots.py` opens every plot row a merged version refers to and reports missing files, missing rows and empty panels per dataset.
