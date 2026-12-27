@@ -53,6 +53,7 @@ import json
 import os
 import shutil
 import sqlite3
+import subprocess
 import sys
 import urllib.request
 from collections import defaultdict
@@ -197,11 +198,17 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
                         help="Open Targets credible_set parquet (file, directory or glob), e.g. "
                              "platform/26.12/output/credible_set/ from the EBI FTP. studyLocusId/OTAR_studyId "
                              "are then taken from it (NULL when Open Targets has no matching credible set).")
+    parser.add_argument("--boxplot-noise", action="store_true",
+                        help="Add noise to the per-sample boxplot values in plot_data/ with "
+                             "scripts/add_boxplot_noise.py (default settings) before the build is "
+                             "finished. Needs --plot-files copy, so the per-study originals stay clean.")
     parser.add_argument("--threads", type=int, help="DuckDB threads.")
     parser.add_argument("--memory-limit", help="DuckDB memory limit, e.g. 32GB.")
     args = parser.parse_args(argv)
     if not args.input_dirs and not args.input_list and not args.plotless_dirs:
         parser.error("give --input-dirs, --input-list and/or --plotless-dirs")
+    if args.boxplot_noise and args.plot_files != "copy":
+        parser.error("--boxplot-noise needs --plot-files copy (links would put the noise into the originals)")
     return args
 
 
@@ -369,6 +376,15 @@ def place_plot_files(plot_files: Dict[str, Path], target_dir: Path, mode: str) -
             if number % 50 == 1:
                 log(f"Copying plot files {number}/{len(plot_files)}")
             shutil.copy2(source, target)
+
+
+def add_boxplot_noise(plot_dir: Path, report: Path, jobs: int) -> None:
+    """Run scripts/add_boxplot_noise.py on the copied plot files, in its own process."""
+    script = Path(__file__).resolve().parent / "add_boxplot_noise.py"
+    command = [sys.executable, str(script), str(plot_dir), "--jobs", str(jobs), "--report", str(report)]
+    log("Adding boxplot noise: " + " ".join(command))
+    if subprocess.run(command).returncode != 0:
+        raise ValidationError(f"add_boxplot_noise.py failed; see the log above and {report}")
 
 
 # ---------------------------------------------------------------- metadata
@@ -774,6 +790,8 @@ def write_report(con: duckdb.DuckDBPyConnection, path: Path, args: argparse.Name
         f"Rows written: {n_written} (exact duplicate rows removed: {n_source_rows - n_written})",
         f"Plot files in plot_data/ ({args.plot_files}): {len(plot_files)}, "
         f"{sum(p.stat().st_size for p in plot_files.values()) / 1e9:.1f} GB",
+        f"Boxplot noise in plot_data/: "
+        + ("yes (boxplot_noise_report.tsv)" if args.boxplot_noise else "no"),
         f"Plotless datasets (no plot file, plot_variant NULL): {len(plotless_ids)}"
         + (f" from --plotless-dirs {' '.join(args.plotless_dirs)}" if args.plotless_dirs else ""),
         *([f"Credible sets without a plot row (plot_variant NULL, --no-plot-list {args.no_plot_list}): "
@@ -913,6 +931,9 @@ def build(args: argparse.Namespace) -> Path:
         if args.plot_files != "none":
             log(f"Placing {len(plot_files)} plot files in plot_data/ ({args.plot_files})")
             place_plot_files(plot_files, partial_dir / "plot_data", args.plot_files)
+        if args.boxplot_noise:
+            add_boxplot_noise(partial_dir / "plot_data", partial_dir / "boxplot_noise_report.tsv",
+                              args.threads or 8)
         write_manifest(partial_dir / "manifest.tsv", chosen, skipped, cache_info, plot_files)
         write_report(con, partial_dir / "report.txt", args, input_paths, chosen, skipped, meta, cache_info,
                      dropped, warnings, n_written, plot_files, missing_plots, excluded_paths, plotless_ids,

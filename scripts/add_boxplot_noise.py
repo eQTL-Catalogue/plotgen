@@ -63,6 +63,12 @@ Files are edited in place. Progress is recorded in each file's `metadata` table 
 transaction as the data, so an interrupted run resumes where it stopped and no row is ever
 jittered twice. A file that finished is skipped on a later run unless --force is given.
 
+A plot_data/ file that is a symlink or a hard link shares its bytes with the per-study original
+under coverage_plots/<study>/, so editing it in place would put the noise into the original too.
+The script refuses such files. Use --copy-links to first replace each of them with a real copy
+(written next to it under a temporary name, then renamed over the link), or build the merged
+version with --plot-files copy.
+
 Usage
 -----
   # what it would do, writing nothing (start here)
@@ -81,6 +87,7 @@ import argparse
 import io
 import json
 import os
+import shutil
 import sqlite3
 import sys
 import time
@@ -195,7 +202,8 @@ def reorder(table: pa.Table, row_order: str, columns: Dict[str, np.ndarray],
 
 
 def jitter_blob(blob: bytes, factor: float, cap_fraction: float, rng: np.random.Generator,
-                row_order: str, measure: bool, stats: Dict[str, float]) -> Optional[bytes]:
+                row_order: str, draw: str, quantise: float, tolerance: float, measure: bool,
+                stats: Dict[str, float]) -> Optional[bytes]:
     """Return the re-serialized blob, or None if there was nothing to change."""
     # Check the row count from the footer first. Many ge blobs hold zero rows, and materialising
     # a zero-row table makes pyarrow 21 abort the interpreter at shutdown (the work itself
@@ -221,40 +229,75 @@ def jitter_blob(blob: bytes, factor: float, cap_fraction: float, rng: np.random.
                for c in present}
     changed = False
 
-    for panel in np.unique(panels):
-        panel_rows = np.flatnonzero(panels == panel)
-        for name in present:
-            values = columns[name][panel_rows]
-            sd = noise_sd(values, factor, cap_fraction)
-            if sd == 0.0:
-                stats["panels_skipped"] += 1
+    panel_ids = np.unique(panels)
+    for name in present:
+        values = columns[name]
+        sds = {p: noise_sd(values[panels == p], factor, cap_fraction) for p in panel_ids}
+        live = [s for s in sds.values() if s > 0.0]
+        stats["panels_skipped"] += len(sds) - len(live)
+        if not live:
+            continue
+        before = values.copy()
+        in_live = np.isin(panels, [p for p, sd in sds.items() if sd > 0.0])
+
+        # Share one draw per distinct value, but only across panels that want near enough the
+        # same sd, and then use the smallest of them. That is the norm_exp case: it is the same
+        # quantile grid in each panel of a blob, so the panels keep a shared set of noisy values
+        # and the column goes on compressing. The sds are identical when the grids are (most
+        # methods) and within a few percent when they are not (majiq), hence the tolerance; a
+        # panel is never given more noise than it asked for, only up to `tolerance` times less.
+        # tpm_exp panels have their own scales and sds far apart, so they fail this test and fall
+        # back to a draw per row. That costs nothing: tpm_exp never compressed by repetition.
+        share = draw == "value" and len(live) > 1 and max(live) <= min(live) * tolerance
+        noise = np.zeros(values.size)
+        if share:
+            distinct, inverse = np.unique(values, return_inverse=True)
+            noise = (rng.standard_normal(distinct.size) * min(live))[inverse]
+            noise[~in_live] = 0.0
+        else:
+            for panel, sd in sds.items():
+                if sd > 0.0:
+                    rows_of_panel = panels == panel
+                    noise[rows_of_panel] = rng.normal(0.0, sd, int(rows_of_panel.sum()))
+        stats["columns_shared"] += int(share)
+
+        noisy = values + noise
+        noisy[~np.isfinite(values)] = values[~np.isfinite(values)]
+        if name in NON_NEGATIVE_COLUMNS:
+            np.maximum(noisy, 0.0, out=noisy)
+        if quantise > 0:
+            # One step for the whole column, taken from the SMALLEST panel sd so that no panel is
+            # ever rounded coarser than its own noise. Sharing the step is what lets values repeat
+            # between panels; rounding per panel would give each its own grid and save little.
+            step = min(live) / quantise
+            if np.isfinite(step) and step > 0.0:
+                rounded = np.round(noisy / step) * step
+                noisy = np.where(in_live, rounded, noisy)
+        columns[name] = noisy
+        changed = True
+        stats["panels_jittered"] += len(live)
+
+        for panel, sd in sds.items():
+            rows_of_panel = np.flatnonzero(panels == panel)
+            if sd <= 0.0:
                 continue
-
-            before_q = ({g: quartiles(values[groups[panel_rows] == g])
-                         for g in np.unique(groups[panel_rows])} if measure else {})
-
-            noisy = values + rng.normal(0.0, sd, size=values.size)
-            noisy[~np.isfinite(values)] = values[~np.isfinite(values)]
-            if name in NON_NEGATIVE_COLUMNS:
-                np.maximum(noisy, 0.0, out=noisy)
-            columns[name][panel_rows] = noisy
-            changed = True
-            stats["panels_jittered"] += 1
-            stats["points"] += int(values.size)
-
+            stats["points"] += rows_of_panel.size
             if not measure:
                 continue
             # How far the drawn boxplot moves, as a share of the panel's own y range: that is
             # what the eye sees, and unlike a per-group IQR it cannot be near zero.
-            finite = values[np.isfinite(values)]
+            was = before[rows_of_panel]
+            finite = was[np.isfinite(was)]
             height = float(np.ptp(finite)) if finite.size else 0.0
             if height <= 0:
                 continue
-            for g, before in before_q.items():
-                after = quartiles(noisy[groups[panel_rows] == g])
-                if before is None or after is None:
+            groups_here = groups[rows_of_panel]
+            for g in np.unique(groups_here):
+                q_before = quartiles(was[groups_here == g])
+                q_after = quartiles(noisy[rows_of_panel][groups_here == g])
+                if q_before is None or q_after is None:
                     continue
-                shift = float(np.max(np.abs(after - before))) / height
+                shift = float(np.max(np.abs(q_after - q_before))) / height
                 stats["quartile_shift_max"] = max(stats["quartile_shift_max"], shift)
                 stats["quartile_shift_sum"] += shift
                 stats["quartile_shift_n"] += 1
@@ -282,7 +325,8 @@ def empty_stats() -> Dict[str, float]:
 
 
 def process_file(path: Path, factor: float, cap_fraction: float, dry_run: bool, force: bool,
-                 row_order: str, seed: Optional[int], measure_every: int) -> Dict[str, object]:
+                 row_order: str, draw: str, quantise: float, tolerance: float,
+                 seed: Optional[int], measure_every: int) -> Dict[str, object]:
     started = time.time()
     stats = empty_stats()
     result: Dict[str, object] = {"file": path.name, "status": "ok"}
@@ -319,7 +363,8 @@ def process_file(path: Path, factor: float, cap_fraction: float, dry_run: bool, 
             if blob is None:
                 continue
             measure = (rows_seen % measure_every == 1) or measure_every == 1
-            new_blob = jitter_blob(blob, factor, cap_fraction, rng, row_order, measure, stats)
+            new_blob = jitter_blob(blob, factor, cap_fraction, rng, row_order, draw, quantise,
+                                   tolerance, measure, stats)
             if new_blob is None:
                 stats["rows_empty"] += 1
                 continue
@@ -346,6 +391,9 @@ def process_file(path: Path, factor: float, cap_fraction: float, dry_run: bool, 
                 "columns": list(NOISE_COLUMNS),
                 "unit": "point spacing inside p25..p75, per panel; capped at a share of p5..p95",
                 "row_order": row_order,
+                "draw": draw,
+                "quantise_divisor": quantise,
+                "share_tolerance": tolerance,
                 "rows_changed": rows_written,
             }))
             conn.execute("COMMIT")
@@ -357,6 +405,7 @@ def process_file(path: Path, factor: float, cap_fraction: float, dry_run: bool, 
             "panels_jittered": int(stats["panels_jittered"]),
             "panels_skipped": int(stats["panels_skipped"]),
             "panels_measured": int(stats["panels_measured"]),
+            "columns_shared": int(stats["columns_shared"]),
             "points": int(stats["points"]),
             "quartile_shift_max": round(stats["quartile_shift_max"], 5),
             "quartile_shift_mean": round(
@@ -380,11 +429,8 @@ def process_file(path: Path, factor: float, cap_fraction: float, dry_run: bool, 
 
 # ---------------------------------------------------------------- verification
 
-def verify_file(path: Path, max_rows: int) -> Dict[str, object]:
-    """How many people can still be matched between two plots of the same phenotype.
-
-    Before the noise this is 100%. After it, it should be ~0%.
-    """
+def read_panels(path: Path, max_rows: int) -> Tuple[Optional[str], Dict[str, Dict[str, np.ndarray]]]:
+    """norm_exp per phenotype panel per variant, from the first max_rows rows of a plot file."""
     conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
         marker = read_metadata(conn, MARKER_KEY)
@@ -405,31 +451,112 @@ def verify_file(path: Path, max_rows: int) -> Dict[str, object]:
                                 dtype=np.float64)
             for panel in np.unique(panel_ids):
                 panels[panel][variant] = values[panel_ids == panel]
-
-        pairs = matched = total = 0
-        for panel, by_variant in panels.items():
-            if len(by_variant) < 2:
-                continue
-            variants = sorted(by_variant)
-            first, second = by_variant[variants[0]], by_variant[variants[1]]
-            if first.size != second.size:
-                continue
-            pairs += 1
-            total += first.size
-            matched += int(np.isin(first, second).sum())
-        return {
-            "file": path.name,
-            "noise_marker": "yes" if marker else "no",
-            "phenotype_pairs_tested": pairs,
-            "points": total,
-            "matched_exactly": matched,
-            "matched_fraction": round(matched / total, 4) if total else 0.0,
-        }
+        return marker, panels
     finally:
         conn.close()
 
 
+def verify_file(path: Path, max_rows: int, clean_path: Optional[Path] = None,
+                settings: Optional[Dict[str, float]] = None) -> Dict[str, object]:
+    """Can a person still be followed from one plot of a phenotype to another?
+
+    Two measures, on phenotypes that appear at more than one variant:
+
+    matched_exactly - people whose value is identical in both plots, read from the released file.
+    This was 100% before any noise. It is the whole test only when the values are left at full
+    precision; once --quantise rounds them onto a shared grid, a few percent collide by accident,
+    and an accidental match points at the wrong person, so a small number here is not a leak.
+
+    linked_correctly - the real attack, which needs --clean-manifest. It cannot be read off the
+    released file: the rows there are deliberately reordered, so row i of the released file is not
+    row i of the clean one and no correspondence survives to score against. Instead it is
+    simulated from the clean values: noise this dataset's own numbers twice, independently, as two
+    plots of one phenotype at two variants would be, then run the attack. The quantile grid is
+    public, so the attacker sorts each plot's values to recover each person's rank and links the
+    two plots by rank. Chance level is 1/n.
+    """
+    marker, panels = read_panels(path, max_rows)
+
+    pairs = matched = total = 0
+    for by_variant in panels.values():
+        if len(by_variant) < 2:
+            continue
+        variants = sorted(by_variant)
+        first, second = by_variant[variants[0]], by_variant[variants[1]]
+        if first.size != second.size:
+            continue
+        pairs += 1
+        total += first.size
+        matched += int(np.isin(first, second).sum())
+
+    result = {
+        "file": path.name,
+        "noise_marker": "yes" if marker else "no",
+        "phenotype_pairs_tested": pairs,
+        "points": total,
+        "matched_exactly": matched,
+        "matched_fraction": round(matched / total, 4) if total else 0.0,
+    }
+    if clean_path is not None and settings is not None:
+        result.update(simulate_attack(clean_path, max_rows, settings))
+    return result
+
+
+def simulate_attack(clean_path: Path, max_rows: int, settings: Dict[str, float]) -> Dict[str, object]:
+    """Noise one phenotype's clean values twice and see how well the two can be linked."""
+    rng = np.random.default_rng()
+    _, panels = read_panels(clean_path, max_rows)
+
+    def noise_once(values: np.ndarray) -> np.ndarray:
+        sd = noise_sd(values, settings["factor"], settings["cap_fraction"])
+        if sd == 0.0:
+            return values
+        out = values + rng.normal(0.0, sd, values.size)
+        if settings["quantise"] > 0:
+            step = sd / settings["quantise"]
+            out = np.round(out / step) * step
+        return out
+
+    linked = ranked = 0
+    rank_errors: List[float] = []
+    sizes: List[int] = []
+    for by_variant in panels.values():
+        values = next(iter(by_variant.values()))
+        if values.size < 4:
+            continue
+        a, b = noise_once(values), noise_once(values)      # two plots, independent draws
+        truth = np.argsort(np.argsort(values))
+        rank_a, rank_b = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
+        rank_errors.append(float(np.abs(rank_a - truth).mean()))
+        linked += int((np.argsort(rank_a) == np.argsort(rank_b)).sum())
+        ranked += values.size
+        sizes.append(values.size)
+    return {
+        "linked_correctly": round(linked / ranked, 4) if ranked else "",
+        "chance_level": round(float(np.mean(1 / np.array(sizes))), 4) if sizes else "",
+        "mean_rank_error": round(float(np.mean(rank_errors)), 3) if rank_errors else "",
+        "people_per_panel": int(np.median(sizes)) if sizes else "",
+    }
+
+
 # ---------------------------------------------------------------- driver
+
+def load_clean_paths(manifest: str) -> Dict[str, Path]:
+    """dataset_id -> the un-noised per-study plot file, from a build manifest.tsv."""
+    out: Dict[str, Path] = {}
+    with open(manifest, encoding="utf-8") as handle:
+        header = handle.readline().rstrip("\n").split("\t")
+        try:
+            id_at, file_at = header.index("dataset_id"), header.index("plot_file")
+        except ValueError:
+            raise SystemExit(f"{manifest}: needs dataset_id and plot_file columns")
+        for line in handle:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) > file_at and parts[file_at]:
+                out[parts[id_at]] = Path(parts[file_at])
+    return out
+
+
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -444,6 +571,18 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
                         help="Hard ceiling on the noise sd, as a share of each panel's p5..p95 "
                              "spread (default: 0.02). Stops skewed panels, e.g. mostly-zero TPM, "
                              "from being given noise that shows.")
+    parser.add_argument("--draw", choices=("value", "row"), default="value",
+                        help="Draw the noise once per distinct value of a blob (default) or once "
+                             "per row. The two protect equally; per-value keeps the files from "
+                             "growing, because panels that share a value set go on sharing it.")
+    parser.add_argument("--quantise", type=float, default=10.0,
+                        help="Round the noised values to a shared step of (smallest panel sd) / "
+                             "this (default: 10, i.e. a tenth of the noise). 0 turns it off. "
+                             "Full precision would store 53 random mantissa bits per value.")
+    parser.add_argument("--share-tolerance", type=float, default=1.1,
+                        help="With --draw value: panels whose noise sds agree within this factor "
+                             "share their draws, using the smallest of those sds (default: 1.1). "
+                             "A panel is never over-noised, only up to this factor under-noised.")
     parser.add_argument("--measure-every", type=int, default=25,
                         help="Measure the quartile shift on 1 row in N (default: 25). Measuring "
                              "every row roughly doubles the runtime; use 1 with --dry-run.")
@@ -454,6 +593,14 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
                         help="Report how many people can still be matched between plots; no writing.")
     parser.add_argument("--verify-rows", type=int, default=400,
                         help="Rows per file to read in --verify (default: 400).")
+    parser.add_argument("--clean-manifest",
+                        help="For --verify: the merged version's manifest.tsv. Its plot_file "
+                             "column points at the un-noised per-study files, which is what makes "
+                             "the real attack (linked_correctly) measurable.")
+    parser.add_argument("--copy-links", action="store_true",
+                        help="Replace plot files that are symlinks or hard links with real copies "
+                             "before adding noise, so the per-study originals stay clean. Without "
+                             "it such files are refused.")
     parser.add_argument("--force", action="store_true",
                         help="Re-apply to files already marked as done (adds noise a second time).")
     parser.add_argument("--row-order", choices=("sorted", "shuffled", "keep"), default="sorted",
@@ -486,6 +633,22 @@ def collect_files(args: argparse.Namespace) -> List[Path]:
     return files
 
 
+def is_linked(path: Path) -> bool:
+    """True if writing to path would also change another file: a symlink or a hard link."""
+    return path.is_symlink() or path.stat().st_nlink > 1
+
+
+def copy_over_link(path: Path) -> str:
+    """Replace a symlinked or hard-linked file with a real copy of its content."""
+    source = path.resolve()
+    temporary = path.with_name(f".{path.name}.copying")
+    shutil.copy2(source, temporary)
+    if temporary.stat().st_size != source.stat().st_size:
+        raise OSError(f"copy of {source} has the wrong size")
+    os.replace(temporary, path)
+    return path.name
+
+
 def write_report(path: str, results: List[Dict[str, object]]) -> None:
     keys: List[str] = []
     for result in results:
@@ -503,25 +666,48 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     files = collect_files(args)
 
     if args.verify:
-        log(f"Verifying {len(files)} file(s)")
-        results = [verify_file(f, args.verify_rows) for f in files]
+        clean = load_clean_paths(args.clean_manifest) if args.clean_manifest else {}
+        log(f"Verifying {len(files)} file(s)" + (f", against {len(clean)} clean sources" if clean else ""))
+        settings = {"factor": args.factor, "cap_fraction": args.cap_fraction,
+                    "quantise": args.quantise}
+        results = [verify_file(f, args.verify_rows, clean.get(f.stem), settings) for f in files]
         for result in results:
-            log(f"  {result['file']}: noise marker {result['noise_marker']}, "
-                f"{result['phenotype_pairs_tested']} phenotype pairs, "
-                f"{result['matched_exactly']}/{result['points']} points still matched "
-                f"({result['matched_fraction']:.1%})")
+            line = (f"  {result['file']}: noise marker {result['noise_marker']}, "
+                    f"{result['phenotype_pairs_tested']} phenotype pairs, "
+                    f"{result['matched_exactly']}/{result['points']} matched exactly "
+                    f"({result['matched_fraction']:.1%})")
+            if result.get("linked_correctly", "") != "":
+                line += (f"; simulated attack on {result['people_per_panel']} people: "
+                         f"linked correctly {result['linked_correctly']:.1%} "
+                         f"(chance {result['chance_level']:.1%}), "
+                         f"mean rank error {result['mean_rank_error']}")
+            log(line)
         if args.report:
             write_report(args.report, results)
             log(f"Report: {args.report}")
         return 0
+
+    linked = [f for f in files if is_linked(f)]
+    if linked and not args.dry_run:
+        if not args.copy_links:
+            raise SystemExit(
+                f"{len(linked)} of {len(files)} plot files are symlinks or hard links, e.g. "
+                f"{linked[0]}. Writing to them would add the noise to the per-study originals. "
+                "Re-run with --copy-links to replace them with real copies first.")
+        log(f"Replacing {len(linked)} linked plot file(s) with real copies")
+        with Pool(max(args.jobs, 1)) as pool:
+            for number, name in enumerate(pool.imap_unordered(copy_over_link, linked), 1):
+                if number % 50 == 0 or number == len(linked):
+                    log(f"  copied {number}/{len(linked)} ({name})")
 
     mode = "DRY RUN, nothing is written" if args.dry_run else "writing in place"
     log(f"{len(files)} file(s), factor {args.factor}, {args.jobs} job(s), {mode}")
     if args.seed is not None and not args.dry_run:
         log("WARNING: --seed set on a real run. A known seed makes the noise removable.")
 
-    work = [(f, args.factor, args.cap_fraction, args.dry_run, args.force,
-             args.row_order, args.seed, max(args.measure_every, 1))
+    work = [(f, args.factor, args.cap_fraction, args.dry_run, args.force, args.row_order,
+             args.draw, args.quantise, args.share_tolerance, args.seed,
+             max(args.measure_every, 1))
             for f in files]
     results: List[Dict[str, object]] = []
     started = time.time()

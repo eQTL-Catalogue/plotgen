@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Tests for build_browser_db.py. Run: python3 -m unittest scripts/test_build_browser_db.py"""
 
+import contextlib
 import hashlib
+import io
 import os
 import sqlite3
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import duckdb
 
@@ -207,6 +210,31 @@ class EndToEndTests(BuildFixture):
 
         self.assertEqual(self.run_build("--plot-files", "none", run_name="without"), 0)
         self.assertFalse((self.root / "without" / "plot_data").exists())
+
+    def test_boxplot_noise_needs_copied_plot_files(self):
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.run_build("--boxplot-noise", "--plot-files", "symlink")
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.run_build("--boxplot-noise")  # default hardlink
+
+    def test_boxplot_noise_runs_on_copied_plot_data(self):
+        calls = []
+
+        def fake_run(command):
+            calls.append(command)
+            return mock.Mock(returncode=0)
+
+        with mock.patch.object(bdb.subprocess, "run", fake_run):
+            self.assertEqual(self.run_build("--plot-files", "copy", "--boxplot-noise", "--threads", "3"), 0)
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(calls[0][1].endswith("add_boxplot_noise.py"))
+        self.assertTrue(calls[0][2].endswith("test_run.partial/plot_data"))
+        self.assertEqual(calls[0][calls[0].index("--jobs") + 1], "3")
+        self.assertIn("Boxplot noise in plot_data/: yes", (self.root / "test_run" / "report.txt").read_text())
+
+        with mock.patch.object(bdb.subprocess, "run", lambda command: mock.Mock(returncode=1)):
+            self.assertEqual(self.run_build("--plot-files", "copy", "--boxplot-noise", run_name="failed"), 1)
+        self.assertFalse((self.root / "failed").exists())
 
     def test_dataset_without_plot_file_left_out(self):
         self.plot_sources[("run1", "QTD000119")].unlink()
