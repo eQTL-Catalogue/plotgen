@@ -36,7 +36,7 @@ process prepare_batches {
         -e $exon_summ_stats_files \
         -s $susie_purity_filtered \
         -p $phenotype_meta \
-        -c ${params.chunk_size} \
+        -c 1000000000 \
         -d $dataset_id \
         -i $study_id \
         -q $quant_method \

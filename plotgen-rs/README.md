@@ -12,6 +12,13 @@ Writes the coverage plot data of one dataset to `<dataset_id>.sqlite`. It replac
 With `--package <folder>` every input path defaults to the layout of `chr22_package`. For other
 data, give the paths with the options, which have the same names as in the R scripts.
 
+## Container
+
+    docker build --platform linux/amd64 -t quay.io/kerimoff/plotgen-rs:v1 .
+    docker push quay.io/kerimoff/plotgen-rs:v1
+
+After a change in the code, use a new tag, also in `modules/plotgen_rs.nf`.
+
 ## Stored coverage bins
 
 As in R, a random 20% of the plot positions are stored (`--plot-fraction`, default 0.2), and the
