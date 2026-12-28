@@ -35,6 +35,7 @@ TARS = {"ge": "GEUVADIS_ge", "exon": "GEUVADIS_exon"}
 EXON_DATASET = "QTD000111"
 WIGGLEPLOTR = ("https://codeload.github.com/kauralasoo/wiggleplotr/tar.gz/"
                "63840336a9fe0fe6f391df71588169cf18bb3fac")  # version inside the coverage_plot:v6 container
+R_VERSION = "b213039"  # last commit before plotgen-rs replaced the R scripts
 CHR22 = r"variant LIKE 'chr22\_%' ESCAPE '\'"
 
 
@@ -85,8 +86,10 @@ def copy_vcf(row, out):
 
 def copy_code(out):
     code = out / "code"
-    shutil.copytree(ROOT / "bin", code / "bin", ignore=shutil.ignore_patterns("__pycache__"), dirs_exist_ok=True)
-    shutil.copy(ROOT / "modules/generate_plot_data.nf", code)
+    code.mkdir(exist_ok=True)
+    old = subprocess.run(["git", "-C", ROOT, "archive", R_VERSION, "bin", "modules/generate_plot_data.nf"],
+                         check=True, stdout=subprocess.PIPE).stdout
+    subprocess.run(["tar", "-x", "-C", code], input=old, check=True)
     shutil.copy(ROOT / "scripts/compare_plot_sqlite.py", code)
     shutil.copy(PLOTS / "GEUVADIS_all/pipeline_info/nf-core/pipeline_trace.txt", code / "GEUVADIS_all_pipeline_trace.txt")
     subprocess.run(["curl", "-sfL", "-o", code / "wiggleplotr_6384033.tar.gz", WIGGLEPLOTR], check=True)

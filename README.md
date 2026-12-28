@@ -39,7 +39,7 @@ The replacement string for correcting VCF sample names.
 * plot_fraction — default: 0.2.
 Share of the coverage positions to store in each plot, besides the exon edges. 1 stores all.
 
-The plots are made by the Rust program in `plotgen-rs/` (one job per dataset, container `quay.io/kerimoff/plotgen-rs`), see `plotgen-rs/README.md`. The R scripts in `bin/` and the `recap_plot_*` workflows other than `recap_plot_wf.nf` are the previous version and are no longer called.
+The plots are made by the Rust program in `plotgen-rs/` (one job per dataset, container `quay.io/kerimoff/plotgen-rs`), see `plotgen-rs/README.md`. The previous version, with R scripts, is in the git history up to commit `b213039`.
 
 
 ## Building the browser `data.sqlite` from existing outputs

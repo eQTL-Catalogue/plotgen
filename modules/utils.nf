@@ -45,41 +45,6 @@ process prepare_batches {
     """
 }
 
-process writeFileFromChannel {
-    tag "${dataset_id}_${qtl_group}_${quant_method}"
-
-    input:
-    tuple val(dataset_id), val(quant_method), val(qtl_group), val(files)
-
-    output:
-    tuple val(dataset_id), val(quant_method), val(qtl_group), path("${dataset_id}_${qtl_group}_${quant_method}_dir_paths.txt")
-
-    script:
-    """
-    echo "${files.join(" ")}" | grep -o '[^ ]*' > ${dataset_id}_${qtl_group}_${quant_method}_dir_paths.txt
-    """
-}
-
-process generate_dataset_ids_sqlites {
-    tag "${dataset_id}"
-    container "quay.io/kfkf33/eqtl_ploting:v2"
-    publishDir "${params.outdir}/${dataset_id}_${qtl_group}_${quant_method}", mode: 'copy', overwrite: true, pattern: "*.sqlite"
-
-
-    input:
-    tuple val(dataset_id), val(quant_method), val(qtl_group), path(directory_paths)
-
-    output:
-    path("*.sqlite")
-
-    script:
-    """
-    $projectDir/bin/generate_datasets_sqlites.py \
-        -d $dataset_id \
-        -s $directory_paths 
-    """
-}
-
 process generate_credible_sets_db {
     container 'quay.io/kfkf33/duckdb_sqlite_with_path:v1'
     publishDir "${params.outdir}/${study_id}", mode: 'copy', overwrite: true, pattern: "*.sqlite"
