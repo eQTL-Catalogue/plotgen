@@ -49,14 +49,14 @@ def reference_keys(row):
         return con.execute(f"SELECT credible_set_id, variant FROM main WHERE {CHR22}").fetchall()
 
 
-def copy_reference(row, out):
-    """Copy the chr22 rows, blobs unchanged."""
+def copy_reference(row, out, where=CHR22):
+    """Copy the chr22 rows (or those matching `where`), blobs unchanged."""
     target = out / "reference" / f"{row['dataset_id']}.sqlite"
     con = sqlite3.connect(f"file:{target}", uri=True)
     con.execute(f"ATTACH 'file:{reference_sqlite(row)}?mode=ro&immutable=1' AS src")
     for (sql,) in con.execute("SELECT sql FROM src.sqlite_master WHERE type='table' AND name IN ('main','metadata')").fetchall():
         con.execute(sql)
-    con.execute(f"INSERT INTO main SELECT * FROM src.main WHERE {CHR22}")
+    con.execute(f"INSERT INTO main SELECT * FROM src.main WHERE {where}")
     con.execute("INSERT INTO metadata SELECT * FROM src.metadata")
     con.commit()
     con.close()

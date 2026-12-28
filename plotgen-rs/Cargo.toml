@@ -1,0 +1,16 @@
+[package]
+name = "plotgen"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+arrow = { version = "60.3.0", default-features = false }
+clap = { version = "4", features = ["derive"] }
+flate2 = "1"
+parquet = { version = "60.3.0", default-features = false, features = ["arrow", "snap", "brotli", "zstd", "flate2-zlib-rs", "lz4"] }
+rayon = "1"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+
+[profile.release]
+debug = 1
