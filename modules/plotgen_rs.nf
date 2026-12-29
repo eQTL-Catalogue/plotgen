@@ -1,7 +1,7 @@
 process generate_plot_data {
     tag "${dataset_id}_${qtl_group}_${quant_method}"
     label "generate_plot_data_rs"
-    container "quay.io/kerimoff/plotgen-rs:v1"
+    container "quay.io/kerimoff/plotgen-rs:v2"
     publishDir "${params.outdir}/${dataset_id}_${qtl_group}_${quant_method}", mode: 'copy', overwrite: true, pattern: "*.sqlite"
 
     input:

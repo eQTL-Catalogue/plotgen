@@ -404,28 +404,27 @@ impl SumStats {
         SumStats { files }
     }
 
-    /// `read_and_filter_parquet` and the `slice(1)` per trait that always follows it: rows of the
-    /// first file that has any for this variant and gene. Files that don't exist are skipped.
+    /// One row per trait for this variant and gene, from all files. Batch files overlap and each has
+    /// only some traits of a gene (the R code stopped at the first file with any row, which left
+    /// traits without statistics). Files that don't exist are skipped.
     pub fn lookup(&self, paths: &[PathBuf], variant: &str, gene_id: &str) -> Result<Vec<Stat>> {
         let key = (variant.to_string(), gene_id.to_string());
+        let mut found = vec![];
         for path in paths {
             let Some((cell, positions, variants)) = self.files.get(path) else { continue };
             let index = cell
                 .get_or_init(|| read_sumstats(path, positions, variants).map_err(|e| format!("{e:#}")))
                 .as_ref()
                 .map_err(|e| anyhow!("{}: {e}", path.display()))?;
-            if let Some(rows) = index.get(&key) {
-                return Ok(first_per_trait(rows));
-            }
+            found.extend(index.get(&key).into_iter().flatten());
         }
-        Ok(vec![])
+        Ok(first_per_trait(found))
     }
 }
 
 /// `group_by(trait) %>% filter(!is.na(rsid) | all(is.na(rsid))) %>% slice(1)`; the result is
 /// sorted by trait because dplyr returns slices in group order.
-fn first_per_trait(rows: &[Stat]) -> Vec<Stat> {
-    let mut sorted: Vec<&Stat> = rows.iter().collect();
+fn first_per_trait(mut sorted: Vec<&Stat>) -> Vec<Stat> {
     sorted.sort_by(|a, b| a.trait_id.cmp(&b.trait_id).then(b.has_rsid.cmp(&a.has_rsid)));
     sorted.dedup_by(|b, a| a.trait_id == b.trait_id);
     sorted.into_iter().cloned().collect()
@@ -626,5 +625,35 @@ impl Coverage {
             out.sample.extend(sample.keys().values().iter().map(|&k| codes[k as usize]));
         }
         Ok(out)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn statistics_come_from_all_overlapping_files() {
+        let stat = |id: &str, beta| Stat {
+            trait_id: id.into(),
+            chromosome: "1".into(),
+            pvalue: 0.1,
+            beta,
+            se: 0.1,
+            maf: 0.2,
+            has_rsid: true,
+        };
+        let file = |stats: Vec<Stat>| {
+            let index = StatIndex::from([(("v".to_string(), "g".to_string()), stats)]);
+            (OnceLock::from(Ok(index)), HashSet::new(), HashSet::new())
+        };
+        let paths = [PathBuf::from("a"), PathBuf::from("missing"), PathBuf::from("b")];
+        let files = HashMap::from([
+            (paths[0].clone(), file(vec![stat("t2", 2.0)])),
+            (paths[2].clone(), file(vec![stat("t1", 1.0), stat("t2", 2.0)])),
+        ]);
+        let found = SumStats { files }.lookup(&paths, "v", "g").unwrap();
+        let found: Vec<_> = found.iter().map(|s| (s.trait_id.as_str(), s.beta)).collect();
+        assert_eq!(found, [("t1", 1.0), ("t2", 2.0)]);
     }
 }

@@ -1,6 +1,7 @@
 # Bug: missing beta, SE and p-value in boxplot data
 
-Found 2026-12-22. Status: **open, to be fixed in the next release.** The current merged version
+Found 2026-12-22. Status: **fixed in plotgen-rs v2 (2026-12-29), existing plots
+not repaired yet.** The current merged version
 `/gpfs/helios/projects/eQTLCatalogue/coverage_plots/merged_versions/2026-12-19_15-49-00` is affected and is
 deployed as it is.
 

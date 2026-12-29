@@ -105,7 +105,7 @@ if __name__ == "__main__":
     highest_pip_vars_per_cs = (
         df_credible_sets
         .filter(pl.col("position").is_not_null())
-        .sort(["cs_id", "pip"], descending=[False, True])
+        .sort(["cs_id", "pip", "variant"], descending=[False, True, False])  # variant: same choice in every run when PIPs tie
         .group_by("cs_id")
         .agg(pl.all().first())
     )
