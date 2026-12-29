@@ -139,7 +139,10 @@ impl Inputs {
                     return Err("retained intron (the R script stops with an error here)".into());
                 }
                 let all = pseudo_exons(cluster, 10);
-                (all.clone(), all)
+                // The tracks are named `junction:<start>-<end>`, the trait is `<cluster>:<start>-<end>`
+                let junction = |id: &str| id.rsplit(':').next().map(String::from);
+                let cds = all.iter().filter(|t| junction(&t.name) == junction(&s.trait_id)).cloned().collect();
+                (all, cds)
             }
         };
         if self.method == Method::Majiq {
