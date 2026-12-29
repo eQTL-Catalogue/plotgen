@@ -1,5 +1,6 @@
 //! The four parquet blobs of a plot, and the sqlite file that holds them.
 
+use crate::io::Signal;
 use anyhow::{Context, Result};
 use arrow::array::{ArrayRef, Float64Array, Int64Array, NullArray, RecordBatch, StringArray};
 use arrow::datatypes::{Field, Schema};
@@ -53,6 +54,18 @@ pub struct Plot {
     pub coverage: Vec<u8>,
     pub exon_stats: Option<Vec<u8>>,
     pub box_plot: Vec<u8>,
+    /// What is missing in the plot; goes to the problems file, not to the sqlite.
+    pub incomplete: Vec<String>,
+}
+
+/// Lists the credible sets without a plot ("skipped") and the plots with missing parts ("incomplete").
+/// Written for every dataset, with only the header when there are none.
+pub fn write_problems(path: &Path, dataset_id: &str, problems: &[(&Signal, &str, String)]) -> Result<()> {
+    let mut text = String::from("dataset_id\tcredible_set_id\tmolecular_trait_id\tvariant\tstatus\treason\n");
+    for (s, status, reason) in problems {
+        text += &format!("{dataset_id}\t{}\t{}\t{}\t{status}\t{reason}\n", s.cs_id, s.trait_id, s.variant);
+    }
+    std::fs::write(path, text).with_context(|| format!("cannot write {}", path.display()))
 }
 
 /// pyarrow stores a column without any value with type `null`.
@@ -172,9 +185,6 @@ const CREATE_METADATA: &str = "CREATE TABLE metadata
 
 /// Writes next to `path` first and renames, so a failed run leaves no half-written file.
 pub fn write_sqlite(path: &Path, dataset_id: &str, plots: &[Plot]) -> Result<()> {
-    if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
-        std::fs::create_dir_all(dir)?;
-    }
     let temporary = path.with_extension("sqlite.tmp");
     if temporary.exists() {
         std::fs::remove_file(&temporary)?;

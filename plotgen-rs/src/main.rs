@@ -108,9 +108,9 @@ fn main() -> Result<()> {
     let coverage = io::Coverage::open(&coverage, &samples)?;
     let missing: HashSet<&PathBuf> =
         signals.iter().flat_map(|s| s.sumstats.iter().chain(&s.exon_sumstats)).filter(|p| !p.exists()).collect();
-    if !missing.is_empty() {
-        eprintln!("{} summary statistics files don't exist and are read as empty", missing.len());
-    }
+    let mut missing: Vec<String> = missing.into_iter().map(|p| p.display().to_string()).collect();
+    missing.sort();
+    io::stop_if_missing(&missing, "summary statistics files don't exist, listed", &signals_path)?;
     let sumstats = io::SumStats::new(
         signals.iter().flat_map(|s| s.sumstats.iter().chain(&s.exon_sumstats).map(move |p| (s, p))),
     );
@@ -179,20 +179,33 @@ fn main() -> Result<()> {
     let mut results: Vec<(usize, Result<Result<output::Plot, String>>)> =
         order.into_par_iter().with_max_len(1).map(|i| (i, inputs.plot(&signals[i]))).collect();
     results.sort_by_key(|r| r.0);
-    let mut plots = vec![];
+    let (mut plots, mut problems) = (vec![], vec![]);
     for (i, result) in results {
         let s = &signals[i];
         match result.with_context(|| format!("{} {}", s.trait_id, s.variant))? {
-            Ok(plot) => plots.push(plot),
-            Err(reason) => eprintln!("no plot for {} {}: {reason}", s.trait_id, s.variant),
+            Ok(plot) => {
+                problems.extend(plot.incomplete.iter().map(|reason| (s, "incomplete", reason.clone())));
+                plots.push(plot);
+            }
+            Err(reason) => problems.push((s, "skipped", reason)),
         }
+    }
+    if let Some(dir) = args.out.parent().filter(|d| !d.as_os_str().is_empty()) {
+        std::fs::create_dir_all(dir)?;
+    }
+    output::write_problems(&args.out.with_extension("skipped.tsv"), &args.dataset_id, &problems)?;
+    let skipped = problems.iter().filter(|p| p.1 == "skipped").count();
+    let incomplete = plots.iter().filter(|p| !p.incomplete.is_empty()).count();
+    let credible_sets: HashSet<&str> = signals.iter().map(|s| s.cs_id.as_str()).collect();
+    if plots.len() + skipped != credible_sets.len() {
+        bail!("{} plots and {skipped} skipped don't add up to {} credible sets", plots.len(), credible_sets.len());
     }
     if plots.is_empty() {
         bail!("no plots to write");
     }
     output::write_sqlite(&args.out, &args.dataset_id, &plots)?;
     eprintln!(
-        "wrote {} of {} plots to {} in {:.1} s",
+        "wrote {} of {} plots to {} in {:.1} s ({skipped} skipped, {incomplete} incomplete)",
         plots.len(),
         signals.len(),
         args.out.display(),

@@ -14,8 +14,8 @@ data, give the paths with the options, which have the same names as in the R scr
 
 ## Container
 
-    docker build --platform linux/amd64 -t quay.io/kerimoff/plotgen-rs:v2 .
-    docker push quay.io/kerimoff/plotgen-rs:v2
+    docker build --platform linux/amd64 -t quay.io/kerimoff/plotgen-rs:v3 .
+    docker push quay.io/kerimoff/plotgen-rs:v3
 
 After a change in the code, use a new tag, also in `modules/plotgen_rs.nf`.
 
@@ -24,6 +24,23 @@ After a change in the code, use a new tag, also in `modules/plotgen_rs.nf`.
 As in R, a random 20% of the plot positions are stored (`--plot-fraction`, default 0.2), and the
 start and end of every exon with the positions 3 before and after them. Unlike in R, a plot gets
 the same positions in every run. `y_limit` is the maximum over the stored bins, also as in R.
+
+## Missing data
+
+The program stops with an error that names the first few cases when
+- a sample that passed QC is not in the VCF, the scaling factors or (all methods except ge) the
+  expression matrices
+- a listed summary statistics file doesn't exist
+- the plots and the skipped credible sets don't add up to all credible sets.
+
+Problems of single plots don't stop it. They are listed in `<dataset_id>.skipped.tsv`, next to the
+sqlite, one row per problem. The file is always written; with only the header there were no problems.
+- `skipped`, no plot: the variant is not in the VCF, the trait is not in the phenotype metadata, there are
+  no exons to plot, the exons are on different chromosomes or strands, a sample has no coverage rows in
+  the region, a majiq cluster has a retained intron or no expression values.
+- `incomplete`, a plot with missing parts: no exon summary statistics for the gene, a transcript that is
+  not in the annotation file, a trait that is not highlighted, no box plot or no summary statistics for
+  the trait, samples without a genotype for the variant.
 
 ## Validation
 
@@ -60,14 +77,3 @@ Seen in the chr22 data:
 3. **majiq expression values are rounded to about 7 digits**, because R turns the matrix into text.
 4. **`exon_index` keeps counting** from the exon rows into the cds rows of the `GENE:` track.
 5. **`y_limit` is declared INTEGER** but holds a real number.
-
-Read from the code, but not triggered by the chr22 data, so not checked against a reference:
-
-6. A majiq cluster with a retained intron stops the whole R script (a trailing comma in
-   `data.frame()`). Here only that plot is skipped, with a message.
-7. If a sample has no coverage rows in the region, the plot is skipped.
-8. If exons lie on different strands or chromosomes, the plot is skipped.
-
-Differs from R: when none of the listed summary statistics files exists, R stops or reuses the exon
-table of the previous signal (tx, txrev, leafcutter). Here it counts as empty. This doesn't happen
-in the package, where every listed file exists.

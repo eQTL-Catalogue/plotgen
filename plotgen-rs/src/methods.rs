@@ -5,7 +5,7 @@ use crate::io::*;
 use crate::output::{coverage_blob, BoxPlot, ExonStats, Plot, TxStructure};
 use crate::rcompat::{factor_ranks, format_round_trip, p_adjust_fdr, CI_VALUE};
 use crate::wiggle::{mean_coverage, reduce, Layout, Range};
-use anyhow::{anyhow, bail, Context, Result};
+use anyhow::{anyhow, Context, Result};
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
@@ -89,7 +89,7 @@ struct Track {
     exons: Vec<Range>,
 }
 
-/// Why a signal has no plot. The R scripts go to the next signal in these cases.
+/// Why a signal has no plot. It is listed in the problems file.
 pub type Skipped = String;
 
 impl Inputs {
@@ -136,7 +136,7 @@ impl Inputs {
             Method::Majiq => {
                 let cluster = group(majiq_quant_id(&s.trait_id));
                 if cluster.iter().any(|p| p.id.contains("intron")) {
-                    return Err("retained intron (the R script stops with an error here)".into());
+                    return Err("the cluster has a retained intron".into());
                 }
                 let all = pseudo_exons(cluster, 10);
                 // The tracks are named `junction:<start>-<end>`, the trait is `<cluster>:<start>-<end>`
@@ -160,8 +160,11 @@ impl Inputs {
         let Some(genotypes) = self.genotypes.get(&s.variant) else {
             return Ok(Err("variant is not in the VCF".into()));
         };
+        let Some(strand) = s.strand else {
+            return Ok(Err("trait is not in the phenotype metadata".into()));
+        };
         let exon_stats = self.exon_stats(s)?;
-        let gene = gene_track(s, &exon_stats)?;
+        let gene = gene_track(s, strand, &exon_stats)?;
         let (exons, cds) = match self.tracks(s, gene) {
             Ok(t) => t,
             Err(reason) => return Ok(Err(reason)),
@@ -184,7 +187,12 @@ impl Inputs {
         let means = means.0.map(|group| group.map(|values| kept.iter().map(|&i| values[i]).collect::<Vec<f64>>()));
         let y_limit = means.iter().flatten().flatten().copied().fold(f64::NEG_INFINITY, f64::max);
         if !y_limit.is_finite() {
-            bail!("no coverage values for {} {}", s.trait_id, s.variant);
+            return Ok(Err("no coverage values".into()));
+        }
+        let mut incomplete = self.not_drawn(s, &exon_stats, &cds);
+        let unknown = genotypes.iter().filter(|&&g| g > 2).count();
+        if unknown > 0 {
+            incomplete.push(format!("{unknown} samples have no genotype for the variant"));
         }
 
         // Box plot
@@ -199,7 +207,15 @@ impl Inputs {
                 if self.method == Method::Majiq && rows.is_empty() {
                     return Ok(Err("no expression values".into()));
                 }
-                box_plot(s, rows, genotypes, norm, tpm, &stats)
+                let box_plot = box_plot(s, rows, genotypes, &stats);
+                match box_plot.ids.iter().position(|id| *id == s.trait_id) {
+                    None => incomplete.push("no box plot of the trait: no expression values".into()),
+                    Some(i) if [&box_plot.pvalue, &box_plot.beta, &box_plot.se].iter().any(|v| v[i].is_nan()) => {
+                        incomplete.push("no summary statistics of the trait in the box plot".into())
+                    }
+                    _ => {}
+                }
+                box_plot
             }
         };
 
@@ -215,7 +231,29 @@ impl Inputs {
             coverage: coverage_blob(&bins, &means[..3])?,
             exon_stats: exon_table(&exon_stats).to_blob()?,
             box_plot: box_plot.to_blob()?,
+            incomplete,
         }))
+    }
+
+    /// What is missing in the transcript panel.
+    fn not_drawn(&self, s: &Signal, exon_stats: &[Stat], cds: &[Track]) -> Vec<String> {
+        let mut out = vec![];
+        if exon_stats.is_empty() {
+            out.push("no exon summary statistics for the gene".to_string());
+        }
+        let mane = self.mane.get(&s.gene_id).into_iter().flatten().filter(|id| !self.mane_gtf.contains_key(*id));
+        out.extend(mane.map(|id| format!("MANE transcript {id} is not in the annotation file")));
+        if matches!(self.method, Method::Tx | Method::Txrev) {
+            let group = self.phenotypes.get(&s.quant_id).into_iter().flatten();
+            let missing = group.filter(|p| !self.own_gtf.contains_key(&p.id));
+            out.extend(missing.map(|p| format!("transcript {} is not in the annotation file", p.id)));
+        }
+        // The other highlighted tracks are the MANE transcripts
+        let drawn_mane = self.mane_tracks(&s.gene_id).len();
+        if self.method != Method::Ge && cds.len() == drawn_mane {
+            out.push("the trait is not highlighted: its exon or intron is not in the plot".to_string());
+        }
+        out
     }
 
     /// (trait, normalised values, TPM values) of the traits shown in the box plot.
@@ -296,7 +334,7 @@ fn exon_coordinates(trait_id: &str) -> Option<Range> {
 }
 
 /// The `GENE:<name>` track: all exons with summary statistics for this variant.
-fn gene_track(s: &Signal, stats: &[Stat]) -> Result<Option<Track>> {
+fn gene_track(s: &Signal, strand: char, stats: &[Stat]) -> Result<Option<Track>> {
     let Some(first) = stats.first() else { return Ok(None) };
     let exons = stats
         .iter()
@@ -305,7 +343,7 @@ fn gene_track(s: &Signal, stats: &[Stat]) -> Result<Option<Track>> {
     Ok(Some(Track {
         name: format!("GENE:{}", s.gene_name),
         chromosome: first.chromosome.clone(),
-        strand: s.strand,
+        strand,
         exons,
     }))
 }
@@ -364,8 +402,6 @@ fn box_plot(
     s: &Signal,
     mut rows: Vec<BoxRow>,
     genotypes: &[usize],
-    norm: &Matrix,
-    tpm: &Matrix,
     stats: &[Stat],
 ) -> BoxPlot {
     rows.sort_by(|a, b| a.id.cmp(&b.id));
@@ -375,7 +411,7 @@ fn box_plot(
         let value = |f: fn(&Stat) -> f64| stat.map_or(f64::NAN, f);
         for (group, text) in ["genotype_0", "genotype_1", "genotype_2"].into_iter().enumerate() {
             let mut points: Vec<(f64, f64)> = (0..genotypes.len())
-                .filter(|&i| genotypes[i] == group && norm.present[i] && tpm.present[i])
+                .filter(|&i| genotypes[i] == group)
                 .map(|i| (row.norm[i], row.tpm[i]))
                 .filter(|(n, t)| !n.is_nan() && !t.is_nan())
                 .collect();

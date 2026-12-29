@@ -105,7 +105,8 @@ pub struct Signal {
     pub cs_id: String,
     pub group_id: String,
     pub quant_id: String,
-    pub strand: char,
+    /// `None` when the trait is not in the phenotype metadata.
+    pub strand: Option<char>,
     pub sumstats: Vec<PathBuf>,
     pub exon_sumstats: Vec<PathBuf>,
 }
@@ -151,7 +152,7 @@ pub fn read_signals(path: &Path, base: &Path) -> Result<Vec<Signal>> {
                 cs_id: cs_id.value(i).into(),
                 group_id: group_id.value(i).into(),
                 quant_id: quant_id.value(i).into(),
-                strand: if strand.value(i) == 1 { '+' } else { '-' },
+                strand: (!strand.is_null(i)).then(|| if strand.value(i) == 1 { '+' } else { '-' }),
                 sumstats: paths(sumstats.as_list(), i),
                 exon_sumstats: paths(exon_sumstats.as_list(), i),
             });
@@ -165,21 +166,24 @@ pub fn read_signals(path: &Path, base: &Path) -> Result<Vec<Signal>> {
 pub struct Samples {
     pub ids: Vec<String>,
     pub genotype_ids: Vec<String>,
-    /// NaN when the sample has no scaling factor.
     pub scaling: Vec<f64>,
 }
 
 pub fn read_samples(meta: &Path, scaling: &Path, qtl_group: &str) -> Result<Samples> {
     let factors: HashMap<String, f64> = read_tsv(scaling, ["sample_id", "scaling_factors"])?
         .into_iter()
-        .map(|[id, f]| (id, f.parse().unwrap_or(f64::NAN)))
+        .filter_map(|[id, f]| Some((id, f.parse().ok().filter(|f: &f64| f.is_finite())?)))
         .collect();
+    let mut without_factor = vec![];
     let mut out = Samples { ids: vec![], genotype_ids: vec![], scaling: vec![] };
     let is_true = |s: &str| matches!(s, "TRUE" | "True" | "true" | "T");
     let columns = ["sample_id", "genotype_id", "qtl_group", "rna_qc_passed", "genotype_qc_passed"];
     for [sample, genotype, group, rna, geno] in read_tsv(meta, columns)? {
         if is_true(&rna) && is_true(&geno) && group == qtl_group {
-            out.scaling.push(factors.get(&sample).copied().unwrap_or(f64::NAN));
+            match factors.get(&sample) {
+                Some(&f) => out.scaling.push(f),
+                None => without_factor.push(sample.clone()),
+            }
             out.ids.push(sample);
             out.genotype_ids.push(genotype);
         }
@@ -187,7 +191,17 @@ pub fn read_samples(meta: &Path, scaling: &Path, qtl_group: &str) -> Result<Samp
     if out.ids.is_empty() {
         bail!("no samples of {qtl_group} pass QC in {}", meta.display());
     }
+    stop_if_missing(&without_factor, "samples have no scaling factor", scaling)?;
     Ok(out)
+}
+
+/// An error that names the first few missing items, if there are any.
+pub fn stop_if_missing(missing: &[String], what: &str, path: &Path) -> Result<()> {
+    if missing.is_empty() {
+        return Ok(());
+    }
+    let more = if missing.len() > 5 { ", ..." } else { "" };
+    bail!("{} {what} in {}: {}{more}", missing.len(), path.display(), missing[..missing.len().min(5)].join(", "))
 }
 
 /// Alternative allele count (0, 1, 2) per sample; 3 means no genotype.
@@ -201,7 +215,7 @@ pub fn read_genotypes(
 ) -> Result<Genotypes> {
     let mut input = open(path)?;
     let mut line = String::new();
-    let mut columns: Vec<Option<usize>> = vec![];
+    let mut columns: Vec<usize> = vec![];
     let mut out = Genotypes::new();
     loop {
         line.clear();
@@ -222,8 +236,14 @@ pub fn read_genotypes(
                     (n.replace('.', "-"), i)
                 })
                 .collect();
-            columns = samples.genotype_ids.iter().map(|g| names.get(g).copied()).collect();
+            let missing: Vec<String> =
+                samples.genotype_ids.iter().filter(|g| !names.contains_key(*g)).cloned().collect();
+            stop_if_missing(&missing, "samples are not", path)?;
+            columns = samples.genotype_ids.iter().map(|g| names[g]).collect();
             continue;
+        }
+        if columns.is_empty() {
+            bail!("{} has no #CHROM line", path.display());
         }
         let Some(id) = row.splitn(4, '\t').nth(2) else { continue };
         // Only the first row of a variant is used, like column V1 in the R code
@@ -231,7 +251,7 @@ pub fn read_genotypes(
             continue;
         }
         let fields: Vec<&str> = row.split('\t').collect();
-        let dosage = columns.iter().map(|c| c.and_then(|c| allele_count(fields[c])).unwrap_or(3)).collect();
+        let dosage = columns.iter().map(|&c| allele_count(fields[c]).unwrap_or(3)).collect();
         out.insert(id.to_string(), dosage);
         if out.len() == wanted.len() {
             break;
@@ -317,8 +337,6 @@ pub struct Matrix {
     rows: HashMap<String, usize>,
     /// In file order.
     pub ids: Vec<String>,
-    /// False for samples that are not in the file.
-    pub present: Vec<bool>,
     values: Vec<f64>,
     n: usize,
 }
@@ -348,8 +366,10 @@ pub fn read_matrix(path: &Path, samples: &Samples, clean_name: bool) -> Result<M
     let id_at = id_at.ok_or_else(|| anyhow!("{} has no phenotype_id", path.display()))?;
     let mask = ProjectionMask::roots(builder.parquet_schema(), keep);
     let n = samples.ids.len();
-    let mut m = Matrix { rows: HashMap::new(), ids: vec![], present: vec![false; n], values: vec![], n };
-    targets.iter().for_each(|&(_, s)| m.present[s] = true);
+    let mut m = Matrix { rows: HashMap::new(), ids: vec![], values: vec![], n };
+    let missing: Vec<String> =
+        (0..n).filter(|s| targets.iter().all(|t| t.1 != *s)).map(|s| samples.ids[s].clone()).collect();
+    stop_if_missing(&missing, "samples are not", path)?;
     for batch in builder.with_projection(mask).build()? {
         let batch = batch?;
         let ids = cast(batch.column(id_at), &DataType::Utf8)?;
@@ -400,18 +420,17 @@ impl SumStats {
             entry.1.insert(signal.position);
             entry.2.insert(signal.variant.clone());
         }
-        files.retain(|path, _| path.exists());
         SumStats { files }
     }
 
     /// One row per trait for this variant and gene, from all files. Batch files overlap and each has
     /// only some traits of a gene (the R code stopped at the first file with any row, which left
-    /// traits without statistics). Files that don't exist are skipped.
+    /// traits without statistics).
     pub fn lookup(&self, paths: &[PathBuf], variant: &str, gene_id: &str) -> Result<Vec<Stat>> {
         let key = (variant.to_string(), gene_id.to_string());
         let mut found = vec![];
         for path in paths {
-            let Some((cell, positions, variants)) = self.files.get(path) else { continue };
+            let (cell, positions, variants) = &self.files[path];
             let index = cell
                 .get_or_init(|| read_sumstats(path, positions, variants).map_err(|e| format!("{e:#}")))
                 .as_ref()
@@ -646,10 +665,10 @@ mod tests {
             let index = StatIndex::from([(("v".to_string(), "g".to_string()), stats)]);
             (OnceLock::from(Ok(index)), HashSet::new(), HashSet::new())
         };
-        let paths = [PathBuf::from("a"), PathBuf::from("missing"), PathBuf::from("b")];
+        let paths = [PathBuf::from("a"), PathBuf::from("b")];
         let files = HashMap::from([
             (paths[0].clone(), file(vec![stat("t2", 2.0)])),
-            (paths[2].clone(), file(vec![stat("t1", 1.0), stat("t2", 2.0)])),
+            (paths[1].clone(), file(vec![stat("t1", 1.0), stat("t2", 2.0)])),
         ]);
         let found = SumStats { files }.lookup(&paths, "v", "g").unwrap();
         let found: Vec<_> = found.iter().map(|s| (s.trait_id.as_str(), s.beta)).collect();

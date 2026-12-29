@@ -109,6 +109,9 @@ if __name__ == "__main__":
         .group_by("cs_id")
         .agg(pl.all().first())
     )
+    lost = set(df_credible_sets["cs_id"]) - set(highest_pip_vars_per_cs["cs_id"])
+    if lost:
+        raise SystemExit(f"{len(lost)} credible sets have no variant with a position, e.g. {sorted(lost)[:5]}")
     # keep order
     highest_pip_vars_per_cs = highest_pip_vars_per_cs.select(original_columns)
     prepare_study_id_credible_set(df_credible_sets, highest_pip_vars_per_cs, args.study_id, args.dataset_id, args.qtl_group, args.study_name, args.quant_method)

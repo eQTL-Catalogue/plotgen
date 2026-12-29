@@ -134,8 +134,7 @@ fn split_mix(state: &mut u64) -> u64 {
 /// `None`. Group 3 holds the samples without a genotype; it only counts towards `y_limit`.
 pub struct GroupMeans(pub [Option<Vec<f64>>; 4]);
 
-/// Returns `None` when a sample has no coverage rows in the region (the R code fails there and
-/// drops the plot).
+/// Returns `None` when a sample has no coverage rows in the region.
 pub fn mean_coverage(
     coverage: &Coverage,
     chromosome: &str,
@@ -169,10 +168,7 @@ pub fn mean_coverage(
             }
         }
         mean.iter_mut().for_each(|m| *m /= members.len() as f64);
-        // A missing scaling factor makes the whole group NA, and NA rows are dropped
-        if !mean[0].is_nan() {
-            *slot = Some(mean);
-        }
+        *slot = Some(mean);
     }
     Ok(Some(GroupMeans(out)))
 }

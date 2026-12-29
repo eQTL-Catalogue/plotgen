@@ -1,8 +1,8 @@
 process generate_plot_data {
     tag "${dataset_id}_${qtl_group}_${quant_method}"
     label "generate_plot_data_rs"
-    container "quay.io/kerimoff/plotgen-rs:v2"
-    publishDir "${params.outdir}/${dataset_id}_${qtl_group}_${quant_method}", mode: 'copy', overwrite: true, pattern: "*.sqlite"
+    container "quay.io/kerimoff/plotgen-rs:v3"
+    publishDir "${params.outdir}/${dataset_id}_${qtl_group}_${quant_method}", mode: 'copy', overwrite: true, pattern: "*.{sqlite,tsv}"
 
     input:
     tuple val(dataset_id), val(quant_method), val(qtl_group), file(sample_meta), file(coverage_parquet), file(usage_matrix_norm), file(tpm_matrix), path(exon_summ_stats_files, name: "exon_summ_stats_files_input"), path(all_summ_stats_files, name: "all_summ_stats_files_input"), file(phenotype_meta), file(scaling_factors), file(vcf_file), file(vcf_file_index), file(susie_purity_filtered)
@@ -13,6 +13,7 @@ process generate_plot_data {
 
     output:
     path "${dataset_id}.sqlite", emit: sqlite
+    path "${dataset_id}.skipped.tsv", emit: skipped
 
     script:
     vcf_sample_names_correction = params.vcf_sample_names_correction ? "--bad-symbol '${params.vcf_samples_old_string_part}' --replacement-symbol '${params.vcf_samples_new_string_part}'" : ""
