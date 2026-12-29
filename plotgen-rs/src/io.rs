@@ -541,12 +541,11 @@ impl Coverage {
         })
     }
 
-    /// Calls `f(sample, start, end, score)` for the intervals the R filter keeps:
-    /// `end > region start` (strict, so an interval ending on the first base is lost) and
-    /// `start <= region end`.
+    /// Calls `f(sample, start, end, score)` for the intervals that overlap the region. (The R filter
+    /// lost the intervals that end on the first base.)
     pub fn for_each(&self, chromosome: &str, region: Range, mut f: impl FnMut(usize, i64, i64, f64)) -> Result<()> {
         for (g, &(lo, hi)) in self.bounds.iter().enumerate() {
-            if hi <= region.0 || lo > region.1 {
+            if hi < region.0 || lo > region.1 {
                 continue;
             }
             // Without this, a whole-genome file is read at the same position of every chromosome
@@ -561,7 +560,7 @@ impl Coverage {
             let Some(chr) = group.chromosomes.iter().position(|c| c == chromosome) else { continue };
             for i in 0..group.start.len() {
                 let (start, end) = (group.start[i] as i64, group.end[i] as i64);
-                if end > region.0 && start <= region.1 && group.sample[i] != u32::MAX && group.chromosome[i] == chr as i32 {
+                if end >= region.0 && start <= region.1 && group.sample[i] != u32::MAX && group.chromosome[i] == chr as i32 {
                     f(group.sample[i] as usize, start, end, group.score[i]);
                 }
             }
