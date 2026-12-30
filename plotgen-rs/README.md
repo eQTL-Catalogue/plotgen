@@ -72,7 +72,8 @@ highlighted now, as for leafcutter. This changes all majiq plots.
 
 Seen in the chr22 data:
 
-1. **ge box plots are always empty**, because the ge TPM input is a table of medians.
+1. **ge box plots are always empty**, on purpose: they are not shown in the browser. (R did fill them for
+   GTEx, the only study whose ge TPM input has a value per sample instead of a median.)
 2. **Introns shorter than 50 bases still take 50 positions**, and only the first ones have bins.
 3. **majiq expression values are rounded to about 7 digits**, because R turns the matrix into text.
 4. **`exon_index` keeps counting** from the exon rows into the cds rows of the `GENE:` track.
